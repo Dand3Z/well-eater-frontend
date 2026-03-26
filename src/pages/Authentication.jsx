@@ -55,5 +55,5 @@ export async function action({ request }) {
         localStorage.setItem('expiration', expiration.toISOString());
         return redirect(`/diet/${calculateCurrentMonday()}`);
     }
-    return redirect("/auth?action=login");
+    return redirect("/auth?action=login&signup=success");
 }

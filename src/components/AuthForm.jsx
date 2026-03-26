@@ -5,8 +5,10 @@ import {useEffect, useRef, useState} from "react";
 function AuthForm() {
     const [isSubmitActive, setIsSubmitActive] = useState(false);
     const [popupErrorMessage, setPopupErrorMessage] = useState("");
+    const [popupSuccessMessage, setPopupSuccessMessage] = useState("");
     const actionData = useActionData();
     const timerRef = useRef(null);
+    const successTimerRef = useRef(null);
     const [validations, setValidations] = useState({
         'username': {
             isValid: false,
@@ -18,14 +20,28 @@ function AuthForm() {
         },
     });
 
+    const navigation = useNavigation();
+    const [searchParams] = useSearchParams();
+    const isLogin = searchParams.get('action') === 'login';
+    const isSubmitting = navigation.state === 'submitting';
+
     useEffect(() => {
         if (actionData?.error) {
             setPopupErrorMessage(actionData.error);
-            timerRef.current = setTimeout(() => setPopupErrorMessage(""), 3000);
+            timerRef.current = setTimeout(() => setPopupErrorMessage(""), 5000);
         }
 
         return () => clearTimeout(timerRef.current);
     }, [actionData]);
+
+    useEffect(() => {
+        if (searchParams.get('signup') === 'success') {
+            setPopupSuccessMessage("Rejestracja zakończona sukcesem! Możesz teraz zalogować się do systemu");
+            successTimerRef.current = setTimeout(() => setPopupSuccessMessage(""), 5000);
+        }
+
+        return () => clearTimeout(successTimerRef.current);
+    }, [searchParams]);
 
     function isValidFormField(type, value) {
         const result = value !== undefined && value.length > 4;
@@ -51,19 +67,19 @@ function AuthForm() {
         return true;
     }
 
-    const navigation = useNavigation();
-
-    const [searchParams] = useSearchParams();
-    const isLogin = searchParams.get('action') === 'login';
-    const isSubmitting = navigation.state === 'submitting';
     return (
         <>
+            {popupSuccessMessage && (
+                <div className={`${classes.popup} ${classes.successPopup}`}>
+                    {popupSuccessMessage}
+                </div>
+            )}
+            {popupErrorMessage && (
+                <div className={`${classes.popup} ${classes.errorPopup}`}>
+                    {popupErrorMessage}
+                </div>
+            )}
             <Form method="post" className={classes.form}>
-                {popupErrorMessage && (
-                    <div className={classes.errorPopup}>
-                        {popupErrorMessage}
-                    </div>
-                )}
                 <h2 className={classes.heading}>Autoryzacja</h2>
                 <p>
                     <label htmlFor="username">Nazwa użytkownika</label>
