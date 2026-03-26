@@ -24,8 +24,6 @@ export async function action({ request }) {
         password: formData.get("password"),
     };
 
-    console.log(authData);
-
     const response = await fetch(`${getServerUrl()}/api/auth/` + action, {
         method: "POST",
         headers: {
@@ -34,8 +32,12 @@ export async function action({ request }) {
         body: JSON.stringify(authData),
     });
 
-    if (response.status === 422 || response.status === 401) {
-        return response;
+    if (response.status === 401) {
+        return { error: "Wpisane dane są nieprawidłowe. Popraw je i spróbuj ponownie" };
+    }
+
+    if (response.status === 400) {
+        return { error: "Użytkownik o takim loginie już istnieje. Spróbuj innego" };
     }
 
     if (!response.ok) {
@@ -51,6 +53,7 @@ export async function action({ request }) {
         const expiration = new Date();
         expiration.setHours(expiration.getHours() + 12);
         localStorage.setItem('expiration', expiration.toISOString());
+        return redirect(`/diet/${calculateCurrentMonday()}`);
     }
-    return redirect(`/diet/${calculateCurrentMonday()}`);
+    return redirect("/auth?action=login");
 }
