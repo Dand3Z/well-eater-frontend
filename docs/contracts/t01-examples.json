@@ -1,0 +1,22 @@
+{
+  "description": "Docelowe przykłady T01; identyfikatory i token są fikcyjne. To zestaw fixtures, nie pojedynczy response API.",
+  "loginSuccess": {
+    "status": 200,
+    "body": { "token": "EXAMPLE_JWT_REPLACE_IN_TEST", "roles": ["ROLE_USER"], "expiresAt": "2026-10-22T08:00:00Z" }
+  },
+  "historicalFood": {
+    "foodId": 12, "mealFoodId": 91, "name": "Jogurt", "category": "MILK", "foodType": "SIMPLE_PRODUCT", "unit": "G", "amount": 150,
+    "macros": { "kcal": 60, "proteins": 4, "fats": 2, "carbs": 6 }
+  },
+  "archiveSuccess": { "status": 204, "body": null, "note": "Na przewodzie brak body, nie JSON null." },
+  "validationFailure": {
+    "type": "about:blank", "title": "Nieprawidłowe dane", "status": 400, "detail": "Popraw wskazane pola.", "instance": "/api/user/meal/add-food", "code": "VALIDATION_FAILED", "requestId": "example-request-001",
+    "fieldErrors": [{ "field": "amount", "code": "POSITIVE_REQUIRED", "message": "Ilość musi być większa od zera." }]
+  },
+  "invalidToken": {
+    "type": "about:blank", "title": "Wymagane logowanie", "status": 401, "detail": "Zaloguj się ponownie.", "instance": "/api/user/diet-day/get/1", "code": "INVALID_TOKEN", "requestId": "example-request-002", "fieldErrors": []
+  },
+  "productUnavailable": {
+    "type": "about:blank", "title": "Produkt niedostępny", "status": 409, "detail": "Wybierz inny produkt.", "instance": "/api/user/meal/add-food", "code": "PRODUCT_UNAVAILABLE", "requestId": "example-request-003", "fieldErrors": []
+  }
+}
