@@ -103,7 +103,7 @@ Kroki 1–8 przygotowują środowisko i automatyczne sprawdzanie. Kroki 9–21 s
 
 ### Krok 05 · T02 · Uruchomić testy komponentów frontendu
 
-- [ ] Ukończone
+- [x] Ukończone — Vitest + Testing Library + jsdom, MSW i fake timers; npm test: 3 testy przeszły; npm run build: sukces.
 - **Repo / rozmiar:** FE / S. **Zależy od:** brak.
 - **Zakres:** package.json, konfiguracja testów, src/test; jeden test renderowania i interakcji.
 - **Odbiór:** Testy działają jednorazowo bez watch; dostępne mocki HTTP i timerów. Bez poprawiania całej aplikacji.

@@ -32,7 +32,7 @@ npm run build
 npm run preview -- --host localhost --port 4173 --strictPort
 ```
 
-Preview udostępnia wynik builda pod `http://localhost:4173`; zmiana adresu API wymaga ponownego builda. Hosting SPA musi kierować nieznane ścieżki, np. `/diet/...`, do `index.html`. Lint ma obecnie istniejące błędy opisane w review; naprawia je T04. Testy komponentów wprowadza T02.
+Preview udostępnia wynik builda pod `http://localhost:4173`; zmiana adresu API wymaga ponownego builda. Hosting SPA musi kierować nieznane ścieżki, np. `/diet/...`, do `index.html`. Lint ma obecnie istniejące błędy opisane w review; naprawia je T04. Testy komponentów uruchomisz przez `npm test` (opis poniżej).
 
 ## Problemy
 
@@ -42,3 +42,24 @@ Preview udostępnia wynik builda pod `http://localhost:4173`; zmiana adresu API 
 - Po zmianie kluczy JWT wyloguj się i zaloguj ponownie.
 
 Plan prac znajduje się w [docs/refactor-plan.md](docs/refactor-plan.md).
+
+## Testy komponentów
+
+```sh
+npm test
+npm run test:watch
+```
+
+`npm test` wykonuje testy raz i kończy proces (również w CI). Tryb watch uruchamiaj jawnie podczas pracy. Po pobraniu zmian wykonaj `npm ci`. Testy nie potrzebują backendu, Dockera ani prywatnego `.env.local`.
+
+Vitest korzysta z konfiguracji Vite/React i środowiska jsdom, które udostępnia DOM w Node. Testing Library renderuje komponenty, a user-event symuluje interakcje. Testy `*.test.jsx` leżą obok komponentów. jsdom nie sprawdza rzeczywistego layoutu ani responsywności — do tego potrzebne będą E2E.
+
+W `src/test/setup.js` skonfigurowane są asercje DOM i sprzątanie po każdym teście: odmontowanie komponentów, reset handlerów HTTP, powrót do prawdziwych timerów oraz czyszczenie storage. MSW przechwytuje HTTP; nieobsłużone żądanie jest błędem, aby test przypadkiem nie korzystał z prawdziwego API. Adres backendu w testach jest stały, niezależny od lokalnego env.
+
+Przykłady do kolejnych tasków:
+
+- `DatePicker.test.jsx`: renderowanie i klikanie poprzedniego/następnego tygodnia.
+- `ProductsView.test.jsx`: `server.use(http.get(...))` z `src/test/server.js`, odpowiedź z fixtures i wybór znalezionego produktu przez UI. Nowe handlery rejestruj w danym teście, nie globalnie.
+- `AuthForm.test.jsx`: `vi.useFakeTimers()` i przesunięcie czasu przez `act(() => vi.advanceTimersByTime(...))`. Nie czekamy naprawdę pięciu sekund. Przy łączeniu user-event i sztucznych timerów używaj `userEvent.setup({ advanceTimers: vi.advanceTimersByTime })`.
+
+Dokumentacja: [React Testing Library — setup](https://testing-library.com/docs/react-testing-library/setup/). Istniejące zgłoszenia lint pozostają do naprawy w T04; CI frontendu jest osobnym T36.
