@@ -1,0 +1,35 @@
+# GitHub reads this file only from the default branch (master).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: WELL-EATER_2_0_DEV
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Warsaw
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+    ignore:
+      # Major upgrades are separate, planned tasks (e.g. React Router 7).
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      # 0.5 requires ESLint 9; remove this entry after upgrading ESLint.
+      - dependency-name: eslint-plugin-react-refresh
+        update-types: ['version-update:semver-minor']
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: WELL-EATER_2_0_DEV
+    schedule:
+      interval: weekly
+      day: monday
+      time: '06:00'
+      timezone: Europe/Warsaw
+    groups:
+      github-actions:
+        patterns: ['*']
