@@ -65,6 +65,19 @@ Przykłady do kolejnych tasków:
 
 Dokumentacja: [React Testing Library — setup](https://testing-library.com/docs/react-testing-library/setup/).
 
+## Testy E2E
+
+```sh
+npx playwright install chromium   # raz, po instalacji lub aktualizacji Playwrighta
+npm run test:e2e
+```
+
+Wymagany jest działający Docker, JDK 17 i repozytorium `well-eater-backend` obok frontendu (inną lokalizację wskaż w `E2E_BACKEND_DIR`). Nic nie trzeba uruchamiać ręcznie: Playwright startuje jednorazowy MySQL, buduje i uruchamia backend oraz frontend, wgrywa dane z `e2e/seed.sql`, a na końcu wszystko usuwa. Używa osobnych portów 18090 i 14190, świeżych kluczy JWT i bazy bez wolumenu, więc nie dotyka lokalnej ani produkcyjnej bazy.
+
+Testy leżą w `e2e/*.spec.js`. Po błędzie zrzut ekranu i ślad trafiają do `test-results/`; ślad otworzysz przez `npx playwright show-trace <plik trace.zip>`. Jeśli przerwane siłowo testy zostawią kontener `well-eater-e2e-db`, następny przebieg usunie go sam.
+
+W CI testy uruchamia [e2e.yml](.github/workflows/e2e.yml) z backendem z gałęzi `WELL-EATER_2_0_DEV`. Inną gałąź ustaw w zmiennej repozytorium `E2E_BACKEND_REF`. Jeśli repozytorium backendu jest prywatne, checkout wymaga dodatkowo tokenu z prawem odczytu.
+
 ## Lint i kontrakty komponentów
 
 `npm run lint` sprawdza również reguły hooków i Fast Refresh. Nie wyłączamy ich, aby ukryć zgłoszenia. Komponenty mają kontrakty `propTypes`, a wspólne kształty danych są w `src/util/propTypes.js`. PropTypes ostrzegają podczas developmentu — nie zastępują walidacji odpowiedzi API ani danych na backendzie.
