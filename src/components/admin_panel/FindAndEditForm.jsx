@@ -1,9 +1,8 @@
-import classes from './FindAndEditForm.module.css'
+import classes from './FindAndEditForm.module.css';
 import {useEffect, useState} from "react";
-import {searchFoodBySubstring} from "../product_base/ProductsView.jsx";
+import {searchFoodBySubstring} from "../product_base/ProductsView.api.js";
 import {Form} from "react-router-dom";
 import ProductForm from "../my_products/ProductForm.jsx";
-import DeleteProductForm from "../my_products/DeleteProductForm.jsx";
 import ActionModal from "./ActionModal.jsx";
 
 function FindAndEditForm() {
@@ -21,7 +20,6 @@ function FindAndEditForm() {
         if (searchText.length > 2) {
             searchFoodBySubstring(searchText, currentPage, 4)
                 .then(results => {
-                    console.log(results);
                     setSearchResults(results.content);
                     setIsFirstPage(results.first);
                     setIsLastPage(results.last);

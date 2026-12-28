@@ -1,13 +1,10 @@
+import PropTypes from 'prop-types';
+import {productType} from "../../util/propTypes.js";
 import classes from './ProductForm.module.css';
 import {getAuthToken} from "../../util/auth.js";
 import {Form, json} from "react-router-dom";
 import {useState} from "react";
-import {
-    categoryMapper,
-    typeMapper,
-    unitMapperForDescription,
-    unitMapperForProductForm
-} from "../../util/nameMappers.js";
+import {categoryMapper, typeMapper, unitMapperForDescription, unitMapperForProductForm} from "../../util/nameMappers.js";
 import {getServerUrl} from "../../util/url.js";
 
 function ProductForm({ product, onCancel, action }) {
@@ -241,3 +238,8 @@ async function keepAndEditFood(foodData, foodId) {
         return response.ok;
     }
 }
+ProductForm.propTypes = {
+    product: productType,
+    onCancel: PropTypes.func.isRequired,
+    action: PropTypes.oneOf(['KEEP', 'ADD_EDIT']).isRequired
+};

@@ -1,11 +1,16 @@
+import PropTypes from 'prop-types';
+import {mealType} from "../../../../util/propTypes.js";
 import classes from './MealContent.module.css';
 import {Link} from "react-router-dom";
 import {categoryMapper, mealTypeMapper} from "../../../../util/nameMappers.js";
 import {useState} from "react";
-import EditFoodForm, {editFoodAction} from './EditFoodForm.jsx';
+import EditFoodForm from "./EditFoodForm.jsx";
+import {editFoodAction} from "./EditFoodForm.api.js";
 import {calculateMacro} from "../../../../util/food.js";
-import DeleteFoodForm, {deleteFoodAction} from "./DeleteFoodForm.jsx";
-import AddFoodForm, {addFoodAction} from "./AddFoodForm.jsx";
+import DeleteFoodForm from "./DeleteFoodForm.jsx";
+import {deleteFoodAction} from "./DeleteFoodForm.api.js";
+import AddFoodForm from "./AddFoodForm.jsx";
+import {addFoodAction} from "./AddFoodForm.api.js";
 import Icon from "../../../general/ImportIcons.jsx";
 
 function MealContent( {...props } ) {
@@ -177,3 +182,8 @@ export default MealContent;
 function sortFoodsInMeal(mealData) {
     mealData.foods.sort((a, b) => a.name.localeCompare(b.name));
 }
+MealContent.propTypes = {
+    responseData: mealType.isRequired,
+    mondayDate: PropTypes.string.isRequired,
+    dietDayId: PropTypes.string.isRequired
+};

@@ -110,14 +110,14 @@ Kroki 1–8 przygotowują środowisko i automatyczne sprawdzanie. Kroki 9–21 s
 
 ### Krok 06 · T04 · Uporządkować lint frontendu
 
-- [ ] Ukończone
+- [x] Ukończone — lint: 0 błędów i ostrzeżeń; 7 testów przeszło; build poprawny. Dodano kontrakty props, rozdzielono eksporty komponentów i API, poprawiono i przetestowano efekty paginacji.
 - **Repo / rozmiar:** FE / M. **Zależy od:** T02.
 - **Zakres:** ESLint, nieużywane importy, kontrakty props i efekty zgłaszane przez lint.
 - **Odbiór:** npm run lint oraz build przechodzą; brak globalnego wyłączania reguł dla ukrycia błędów. Zmiany zależności efektów sprawdzone pod kątem pętli.
 
 ### Krok 07 · T36 · Dodać CI frontendu
 
-- [ ] Ukończone
+- [ ] Workflow i dokumentacja gotowe; lokalnie instalacja z lockfile, lint, 7 testów i build przeszły. Do domknięcia: push, pierwszy przebieg GitHub Actions i włączenie wymaganego checka w ochronie gałęzi zgodnie z README.
 - **Repo / rozmiar:** FE / S. **Zależy od:** T02, T04.
 - **Zakres:** Workflow: instalacja z lockfile, lint, testy i build.
 - **Odbiór:** Nieudany lint/test/build blokuje merge; środowisko i zmienne build są jawne.

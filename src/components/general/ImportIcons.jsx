@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import classes from "./Icon.module.css";
 
 const iconBasePath = "/icons/";
@@ -101,3 +102,9 @@ const Icon = ({ type, value, className }) => {
 };
 
 export default Icon;
+
+Icon.propTypes = {
+    type: PropTypes.oneOf(Object.keys(iconsSelector)).isRequired,
+    value: PropTypes.string.isRequired,
+    className: PropTypes.string
+};

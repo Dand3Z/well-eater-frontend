@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import classes from './HomeContent.module.css';
 
 function HomeContent({ heading }) {
@@ -40,3 +41,6 @@ function HomeContent({ heading }) {
 }
 
 export default HomeContent;
+HomeContent.propTypes = {
+    heading: PropTypes.string.isRequired
+};

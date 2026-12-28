@@ -1,10 +1,10 @@
+import PropTypes from 'prop-types';
+import {searchFoodBySubstring} from "./AddFoodForm.api.js";
 import classes from './AddFoodForm.module.css';
-import {Form, json} from "react-router-dom";
+import {Form} from "react-router-dom";
 import {useEffect, useState} from "react";
-import {getAuthToken} from "../../../../util/auth.js";
 import {unitMapperForDescription} from "../../../../util/nameMappers.js";
 import {calculateMacro} from "../../../../util/food.js";
-import {getServerUrl} from "../../../../util/url.js";
 
 function AddFoodForm({ mealId, onSubmit, onCancel }) {
     const [amount, setAmount] = useState(0);
@@ -20,7 +20,6 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
         if (searchText.length > 2) {
             searchFoodBySubstring(searchText, currentPage, 6)
                 .then(results => {
-                    console.log(results);
                     setSearchResults(results.content);
                     setIsFirstPage(results.first);
                     setIsLastPage(results.last);
@@ -48,18 +47,18 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
         setSearchText(value);
         setNotFound(false);
         if (currentPage !== 0 || prevSearchText !== value) setCurrentPage(0);
-        console.log('handleSearchChange invoked');
+
     };
 
     const handleSelectFood = (food) => {
         setSelectedFood(food);
         setSearchText('');
         setSearchResults([]);
-        console.log('handleSelectFood invoked');
+
     };
 
     const handleChangeCurrentPage = (move) => {
-        console.log('handleChangeCurrentPage invoked');
+
         setCurrentPage(prevPage => prevPage + move);
     }
 
@@ -161,50 +160,8 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
 
 export default AddFoodForm;
 
-export async function addFoodAction(mealId, foodId, amount) {
-    const token = getAuthToken();
-    const requestData = {
-        mealId: mealId,
-        foodId: foodId,
-        amount: amount,
-    };
-
-    const response = await fetch(`${getServerUrl()}/api/user/meal/add-food`, {
-        method: 'POST',
-        headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestData),
-    });
-
-    if (!response.ok) {
-        throw json(
-            {message: "Error during adding new food"},
-            {status: 500}
-        );
-    } else {
-        return await response.json();
-    }
-}
-
-async function searchFoodBySubstring(substring, page, size = 10) {
-    const token = getAuthToken();
-    const response = await fetch(`${getServerUrl()}/api/user/food/search/by-text?text=${substring}&page=${page}&size=${size}`, {
-        method: 'GET',
-        headers: {
-            Authorization: `Bearer ${token}`,
-        }
-    });
-
-    if (!response.ok) {
-        throw json(
-            {message: "Error during searching foods"},
-            {status: 500}
-        );
-    } else {
-        const data = await response.json();
-        console.log(data);
-        return data;
-    }
-}
+AddFoodForm.propTypes = {
+    mealId: PropTypes.number.isRequired,
+    onSubmit: PropTypes.func.isRequired,
+    onCancel: PropTypes.func.isRequired
+};

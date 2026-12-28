@@ -1,10 +1,10 @@
+import PropTypes from 'prop-types';
+import {mealFoodType} from "../../../../util/propTypes.js";
 import classes from './EditFoodForm.module.css';
-import {Form, json} from "react-router-dom";
+import {Form} from "react-router-dom";
 import {useState} from "react";
-import {getAuthToken} from "../../../../util/auth.js";
 import {calculateMacro} from "../../../../util/food.js";
 import {unitMapperForDescription} from "../../../../util/nameMappers.js";
-import {getServerUrl} from "../../../../util/url.js";
 
 function EditFoodForm({ food, onSubmit, onCancel }) {
     const [amount, setAmount] = useState(food.amount);
@@ -73,27 +73,8 @@ function EditFoodForm({ food, onSubmit, onCancel }) {
 
 export default EditFoodForm;
 
-export async function editFoodAction(mealFoodId, newAmount) {
-    const token = getAuthToken();
-    const requestData = {
-        amount: newAmount,
-    };
-
-    const response = await fetch(`${getServerUrl()}/api/user/meal/edit-food/${mealFoodId}`, {
-        method: 'PATCH',
-        headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestData),
-    });
-
-    if (!response.ok) {
-        throw json(
-            {message: "Error getting diet"},
-            {status: 500}
-        );
-    } else {
-        return await response.json();
-    }
-}
+EditFoodForm.propTypes = {
+    food: mealFoodType.isRequired,
+    onSubmit: PropTypes.func.isRequired,
+    onCancel: PropTypes.func.isRequired
+};

@@ -1,8 +1,9 @@
+import PropTypes from 'prop-types';
+import {productType} from "../../util/propTypes.js";
 import classes from "./DeleteProductForm.module.css";
 import {Form, json} from "react-router-dom";
 import {getAuthToken} from "../../util/auth.js";
 import {getServerUrl} from "../../util/url.js";
-
 
 function DeleteProductForm({ product, onCancel }) {
 
@@ -48,3 +49,7 @@ async function deleteFoodByUser(foodId) {
         return response.ok;
     }
 }
+DeleteProductForm.propTypes = {
+    product: productType.isRequired,
+    onCancel: PropTypes.func.isRequired
+};

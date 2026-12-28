@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import classes from "./DatePicker.module.css";
 import {formatDate} from '../../util/date.js';
 
@@ -14,6 +15,12 @@ function DatePicker({ currentMonday, currentSunday, onClick }) {
             <button className={classes.arrow} onClick={() => onClick('next')}>&rarr;</button>
         </div>
     );
-};
+}
 
 export default DatePicker;
+
+DatePicker.propTypes = {
+    currentMonday: PropTypes.string.isRequired,
+    currentSunday: PropTypes.string.isRequired,
+    onClick: PropTypes.func.isRequired
+};

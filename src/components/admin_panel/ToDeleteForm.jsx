@@ -1,37 +1,40 @@
+import PropTypes from 'prop-types';
+import {productPageType} from "../../util/propTypes.js";
 import {useEffect, useState} from "react";
 import classes from "./ToDeleteForm.module.css";
 import {categoryMapper, typeMapper, unitMapperForProductForm} from "../../util/nameMappers.js";
 import ActionModal from "./ActionModal.jsx";
 import ProductForm from "../my_products/ProductForm.jsx";
 
-
 function ToDeleteForm({ initData, loadPageFunc }) {
     const [deleteProducts, setDeleteProducts] = useState(initData.content);
-    const [currentPage, setCurrentPage] = useState(0);
+    const [currentPage, setCurrentPage] = useState(null);
     const [isFirstPage, setIsFirstPage] = useState(initData.first);
     const [isLastPage, setIsLastPage] = useState(initData.last);
-    const [isInitialLoad, setIsInitialLoad] = useState(true);
     const [currentProduct, setCurrentProduct] = useState(null);
     const [showActionModal, setShowActionModal] = useState(false);
     const [showEditForm, setShowEditForm] = useState(false);
     const [currentAction, setCurrentAction] = useState('');
 
     useEffect(() => {
-        if (isInitialLoad) {
-            setIsInitialLoad(false);
+        if (currentPage === null) {
             return;
         }
 
+        let active = true;
         loadPageFunc(currentPage)
             .then(results => {
-                console.log(results);
+                if (!active) return;
+
                 setDeleteProducts(results.content);
                 setIsFirstPage(results.first);
                 setIsLastPage(results.last);
             })
             .catch(error => {
+                if (!active) return;
                 console.error('Error fetching to delete products:', error);
             })
+        return () => { active = false; };
     }, [currentPage, loadPageFunc]);
 
     function handleKeepActionClick(product) {
@@ -87,12 +90,12 @@ function ToDeleteForm({ initData, loadPageFunc }) {
             <div className={classes.navigationButtons}>
                 {!isFirstPage &&
                     <button className={`${classes.pageBtn} ${classes.prevBtn}`}
-                            type={"button"} onClick={() => setCurrentPage((prev) => prev - 1)}>
+                            type={"button"} onClick={() => setCurrentPage((prev) => Math.max(0, (prev ?? 0) - 1))}>
                         &larr;
                     </button>}
                 {!isLastPage &&
                     <button className={`${classes.pageBtn} ${classes.nextBtn}`}
-                            type={"button"} onClick={() => setCurrentPage((prev) => prev + 1)}>
+                            type={"button"} onClick={() => setCurrentPage((prev) => (prev ?? 0) + 1)}>
                         &rarr;
                     </button>}
             </div>
@@ -118,3 +121,7 @@ function ToDeleteForm({ initData, loadPageFunc }) {
 }
 
 export default ToDeleteForm;
+ToDeleteForm.propTypes = {
+    initData: productPageType.isRequired,
+    loadPageFunc: PropTypes.func.isRequired
+};

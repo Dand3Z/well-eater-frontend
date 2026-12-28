@@ -1,8 +1,8 @@
+import PropTypes from 'prop-types';
+import {dietDayType} from "../../util/propTypes.js";
 import classes from './DietDayGeneral.module.css';
 import {dayWeekMapper} from '../../util/nameMappers.js';
-import {Form, json, Link, useNavigate, useOutletContext, useSubmit} from "react-router-dom";
-import {getAuthToken} from "../../util/auth.js";
-import {getServerUrl} from "../../util/url.js";
+import {Form, Link, useOutletContext, useSubmit} from "react-router-dom";
 
 // date, dietDayId, dietDay[], stats: date, stats: carbs, fats, kcal, proteins
 function DietDayGeneral({ day, data, date }) {
@@ -38,29 +38,8 @@ function DietDayGeneral({ day, data, date }) {
 
 export default DietDayGeneral;
 
-export async function initDietDayAction({ params, request }) {
-    const token = getAuthToken();
-    const formData = await request.formData();
-    const requestBody = {
-        dietDate: formData.get("date"),
-    };
-
-    const response = await fetch(`${getServerUrl()}/api/user/diet-day/create`, {
-        method: 'POST',
-        headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(requestBody),
-    });
-
-    if (!response.ok) {
-        throw json(
-            {message: "Error during initial new diet day"},
-            {status: 500}
-        );
-    } else {
-        const responseData = await response.json();
-        return responseData;
-    }
-}
+DietDayGeneral.propTypes = {
+    day: PropTypes.string.isRequired,
+    data: dietDayType,
+    date: PropTypes.string.isRequired
+};

@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+import {dietDayType} from "../../util/propTypes.js";
 import classes from './DietDaysSummary.module.css';
 import Icon from "../general/ImportIcons.jsx";
 import PieChart from "../general/PieChart.jsx";
@@ -46,3 +48,6 @@ function DietDaysSummary({dietDays}) {
 }
 
 export default DietDaysSummary;
+DietDaysSummary.propTypes = {
+    dietDays: PropTypes.arrayOf(dietDayType).isRequired
+};

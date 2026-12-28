@@ -1,4 +1,4 @@
-import classes from './DietDays.module.css'
+import classes from './DietDays.module.css';
 import DietDayGeneral from "./DietDayGeneral.jsx";
 import {useOutletContext} from "react-router-dom";
 import {calculateDate} from "../../util/date.js";
@@ -10,7 +10,7 @@ function getDayData(dietDays, currentMonday, move) {
 }
 
 function DietDays() {
-    const { currentMonday, currentSunday, dietDays } = useOutletContext();
+    const { currentMonday, dietDays } = useOutletContext();
     return (
         <>
             <div className={classes.dietContainer}>

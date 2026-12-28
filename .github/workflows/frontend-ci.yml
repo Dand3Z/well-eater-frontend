@@ -1,0 +1,41 @@
+name: Frontend CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: frontend-ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, test and build (Node 22)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      # Validation build only; this workflow does not deploy the application.
+      VITE_WELL_EATER_BACKEND_URL: http://localhost:8080
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Install dependencies from lockfile
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Component tests
+        run: npm test
+      - name: Production build
+        run: npm run build

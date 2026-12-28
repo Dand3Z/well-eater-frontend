@@ -1,9 +1,11 @@
+import PropTypes from 'prop-types';
+import {mealType} from "../../../util/propTypes.js";
 import classes from './MealGeneral.module.css';
 import {mealTypeMapper} from "../../../util/nameMappers.js";
 import {Link} from "react-router-dom";
 import Icon from "../../general/ImportIcons.jsx";
 
-function MealGeneral({ data, monday, meal }) {
+function MealGeneral({ data, meal }) {
     return (
         <div className={`${classes[meal]} ${classes.meal}`}>
             <div className={classes.dishType}>
@@ -40,3 +42,7 @@ function MealGeneral({ data, monday, meal }) {
 }
 
 export default MealGeneral;
+MealGeneral.propTypes = {
+    data: mealType.isRequired,
+    meal: PropTypes.string.isRequired
+};

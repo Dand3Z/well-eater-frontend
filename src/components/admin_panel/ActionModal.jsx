@@ -1,10 +1,11 @@
+import PropTypes from 'prop-types';
+import {productType} from "../../util/propTypes.js";
 import classes from './ActionModal.module.css';
 import {Form, json} from "react-router-dom";
 import {getAuthToken} from "../../util/auth.js";
 import {getServerUrl} from "../../util/url.js";
 
 function ActionModal({ product, onCancel, action }) {
-
 
     const actionMap = {
         'DELETE': deleteFood
@@ -13,7 +14,7 @@ function ActionModal({ product, onCancel, action }) {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            console.log(product.id);
+
             const func = actionMap[action];
             await func(product.id);
             window.location.reload();
@@ -56,3 +57,8 @@ async function deleteFood(foodId) {
         return response.ok;
     }
 }
+ActionModal.propTypes = {
+    product: productType.isRequired,
+    onCancel: PropTypes.func.isRequired,
+    action: PropTypes.oneOf(['DELETE']).isRequired
+};

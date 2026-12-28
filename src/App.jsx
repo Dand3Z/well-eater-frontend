@@ -1,21 +1,21 @@
 import "./App.css";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import {createBrowserRouter, RouterProvider} from "react-router-dom";
 import RootLayout from "./pages/Root.jsx";
 import HomePage from "./pages/Home.jsx";
-import DietWeekPage, {loadDiet} from "./pages/DietWeek.jsx";
-import AuthenticationPage, {
-  action as authAction,
-} from "./pages/Authentication.jsx";
-import { action as logoutAction } from "./pages/Logout.jsx";
-import { tokenLoader } from "./util/auth.js";
-import { loader as dietDayLoader } from "./pages/DietDay.jsx";
-import { loader as mealLoader} from "./pages/Meal.jsx";
-import { loader as myProductsLoader } from "./pages/MyProducts.jsx";
-import { loader as adminPageLoader } from "./pages/Admin.jsx";
+import DietWeekPage from "./pages/DietWeek.jsx";
+import {loadDiet} from "./pages/DietWeek.api.js";
+import AuthenticationPage from "./pages/Authentication.jsx";
+import {action as authAction} from "./pages/Authentication.api.js";
+import {action as logoutAction} from "./pages/Logout.jsx";
+import {tokenLoader} from "./util/auth.js";
+import {loader as dietDayLoader} from "./pages/DietDay.api.js";
+import {loader as mealLoader} from "./pages/Meal.api.js";
+import {loader as myProductsLoader} from "./pages/MyProducts.api.js";
+import {loader as adminPageLoader} from "./pages/Admin.api.js";
 import DietDays from "./components/diet/DietDays.jsx";
 import DietDayPage from "./pages/DietDay.jsx";
 import MealPage from "./pages/Meal.jsx";
-import {initDietDayAction} from "./components/diet/DietDayGeneral.jsx";
+import {initDietDayAction} from "./components/diet/DietDayGeneral.api.js";
 import MyProductsPage from "./pages/MyProducts.jsx";
 import ProductBase from "./pages/ProductBase.jsx";
 import AdminPage from "./pages/Admin.jsx";

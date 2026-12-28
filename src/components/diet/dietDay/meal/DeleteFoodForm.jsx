@@ -1,7 +1,7 @@
+import PropTypes from 'prop-types';
+import {mealFoodType} from "../../../../util/propTypes.js";
 import classes from './DeleteFoodForm.module.css';
-import {getAuthToken} from "../../../../util/auth.js";
-import {Form, json} from "react-router-dom";
-import {getServerUrl} from "../../../../util/url.js";
+import {Form} from "react-router-dom";
 
 function DeleteFoodForm({ food, onSubmit, onCancel }) {
 
@@ -23,21 +23,8 @@ function DeleteFoodForm({ food, onSubmit, onCancel }) {
 
 export default DeleteFoodForm;
 
-export async function deleteFoodAction(mealFoodId) {
-    const token = getAuthToken();
-
-    const response = await fetch(`${getServerUrl()}/api/user/meal/delete-food/${mealFoodId}`, {
-        method: 'DELETE',
-        headers: {
-            Authorization: `Bearer ${token}`,
-        }
-    });
-
-    if (!response.ok) {
-        throw json(
-            {message: "Error while deleting food from meal"},
-        )
-    } else {
-        return await response.json();
-    }
-}
+DeleteFoodForm.propTypes = {
+    food: mealFoodType.isRequired,
+    onSubmit: PropTypes.func.isRequired,
+    onCancel: PropTypes.func.isRequired
+};

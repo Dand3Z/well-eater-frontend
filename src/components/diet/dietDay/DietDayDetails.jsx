@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+import {dietDayType} from "../../../util/propTypes.js";
 import classes from './DietDayDetails.module.css';
 import MealGeneral from "./MealGeneral.jsx";
 import {Link} from "react-router-dom";
@@ -28,14 +30,18 @@ function DietDayDetails( {...props } ) {
                 </div>
             </div>
             <div className={classes.dayContainer}>
-                <MealGeneral meal="breakfast" monday={mondayDate} data={getMealData(data, "BREAKFAST")}/>
-                <MealGeneral meal="lunch" monday={mondayDate} data={getMealData(data, "LUNCH")}/>
-                <MealGeneral meal="dinner" monday={mondayDate} data={getMealData(data, "DINNER")}/>
-                <MealGeneral meal="snack" monday={mondayDate} data={getMealData(data, "SNACK")}/>
-                <MealGeneral meal="supper" monday={mondayDate} data={getMealData(data, "SUPPER")}/>
+                <MealGeneral meal="breakfast" data={getMealData(data, "BREAKFAST")}/>
+                <MealGeneral meal="lunch" data={getMealData(data, "LUNCH")}/>
+                <MealGeneral meal="dinner" data={getMealData(data, "DINNER")}/>
+                <MealGeneral meal="snack" data={getMealData(data, "SNACK")}/>
+                <MealGeneral meal="supper" data={getMealData(data, "SUPPER")}/>
             </div>
         </>
     );
 }
 
 export default DietDayDetails;
+DietDayDetails.propTypes = {
+    mondayDate: PropTypes.string.isRequired,
+    data: dietDayType.isRequired
+};

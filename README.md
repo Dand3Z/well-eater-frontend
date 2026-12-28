@@ -1,6 +1,6 @@
 # Well Eater — frontend
 
-React 18, JavaScript i Vite. Wymagany Node.js 22 LTS z npm oraz działający backend. Repozytoria mogą leżeć obok siebie: `well-eater-frontend` i `well-eater-backend`.
+React 18, JavaScript i Vite. Wymagany Node.js 22 z npm (wersja zapisana również w `.nvmrc`) oraz działający backend. Repozytoria mogą leżeć obok siebie: `well-eater-frontend` i `well-eater-backend`.
 
 ## Uruchomienie lokalne
 
@@ -28,11 +28,12 @@ Zmienne `VITE_*` są publiczne i trafiają do przeglądarki — nie umieszczaj t
 
 ```sh
 npm run lint
+npm test
 npm run build
 npm run preview -- --host localhost --port 4173 --strictPort
 ```
 
-Preview udostępnia wynik builda pod `http://localhost:4173`; zmiana adresu API wymaga ponownego builda. Hosting SPA musi kierować nieznane ścieżki, np. `/diet/...`, do `index.html`. Lint ma obecnie istniejące błędy opisane w review; naprawia je T04. Testy komponentów uruchomisz przez `npm test` (opis poniżej).
+Preview udostępnia wynik builda pod `http://localhost:4173`; zmiana adresu API wymaga ponownego builda. Hosting SPA musi kierować nieznane ścieżki, np. `/diet/...`, do `index.html`. Lint sprawdza cały frontend i wymaga zera błędów oraz ostrzeżeń. Testy komponentów uruchomisz przez `npm test` (opis poniżej).
 
 ## Problemy
 
@@ -62,4 +63,27 @@ Przykłady do kolejnych tasków:
 - `ProductsView.test.jsx`: `server.use(http.get(...))` z `src/test/server.js`, odpowiedź z fixtures i wybór znalezionego produktu przez UI. Nowe handlery rejestruj w danym teście, nie globalnie.
 - `AuthForm.test.jsx`: `vi.useFakeTimers()` i przesunięcie czasu przez `act(() => vi.advanceTimersByTime(...))`. Nie czekamy naprawdę pięciu sekund. Przy łączeniu user-event i sztucznych timerów używaj `userEvent.setup({ advanceTimers: vi.advanceTimersByTime })`.
 
-Dokumentacja: [React Testing Library — setup](https://testing-library.com/docs/react-testing-library/setup/). Istniejące zgłoszenia lint pozostają do naprawy w T04; CI frontendu jest osobnym T36.
+Dokumentacja: [React Testing Library — setup](https://testing-library.com/docs/react-testing-library/setup/).
+
+## Lint i kontrakty komponentów
+
+`npm run lint` sprawdza również reguły hooków i Fast Refresh. Nie wyłączamy ich, aby ukryć zgłoszenia. Komponenty mają kontrakty `propTypes`, a wspólne kształty danych są w `src/util/propTypes.js`. PropTypes ostrzegają podczas developmentu — nie zastępują walidacji odpowiedzi API ani danych na backendzie.
+
+Pliki `.jsx` eksportują komponenty, natomiast towarzyszące im pliki `.api.js` zawierają wydzielone funkcje pobierania danych i akcje routera. Przy zmianie importów zachowuj ten podział, aby Fast Refresh działał poprawnie.
+
+`Pagination.test.jsx` sprawdza obie listy produktów w StrictMode: wykorzystanie danych z loadera bez dodatkowego zapytania, przejście na następną stronę i powrót oraz ignorowanie spóźnionej odpowiedzi starszego zapytania.
+
+## CI frontendu
+
+Workflow [frontend-ci.yml](.github/workflows/frontend-ci.yml) uruchamia się na push, pull request oraz ręcznie (`workflow_dispatch`). Na Ubuntu 24.04 instaluje Node 22 z `.nvmrc`, następnie wykonuje kolejno:
+
+1. `npm ci` — instalacja dokładnie z `package-lock.json` (cache npm przyspiesza pobieranie, nie zastępuje instalacji).
+2. `npm run lint` — zero błędów i ostrzeżeń.
+3. `npm test` — jednorazowe testy komponentów.
+4. `npm run build` — kompilacja aplikacji.
+
+Błąd któregokolwiek kroku oznacza niepowodzenie checka. Nowszy push anuluje wcześniejszy przebieg dla tego samego PR/brancha. CI nie wymaga backendu, Dockera ani sekretów; jawnie ustawia `VITE_WELL_EATER_BACKEND_URL=http://localhost:8080`. Jest to build kontrolny, nie wdrożenie. Build przeznaczony do publikacji musi mieć adres właściwego API.
+
+Po wypchnięciu zmian sprawdź pierwszy przebieg **Frontend CI** w zakładce Actions. Aby nieudany lint, test lub build rzeczywiście blokował merge, w ustawieniach repozytorium GitHub dodaj regułę ochrony głównej gałęzi (branch protection albo ruleset), włącz **Require status checks to pass before merging** i wybierz check **Lint, test and build (Node 22)**. Check będzie dostępny po pierwszym przebiegu. Sam plik workflow nie włącza ochrony gałęzi; uprawnienia bypass również mogą pozwalać ją ominąć.
+
+Dokumentacja: [GitHub Actions — Node.js](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs), [setup-node](https://github.com/actions/setup-node).

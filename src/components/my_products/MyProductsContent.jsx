@@ -1,3 +1,5 @@
+import PropTypes from 'prop-types';
+import {productPageType} from "../../util/propTypes.js";
 import {useEffect, useState} from "react";
 import classes from './MyProductsContent.module.css';
 import {unitMapperForDescription} from "../../util/nameMappers.js";
@@ -7,29 +9,31 @@ import Icon from "../general/ImportIcons.jsx";
 
 function MyProductsContent({ initData, loadPageFunc }) {
     const [products, setProducts] = useState(initData.content);
-    const [currentPage, setCurrentPage] = useState(0);
+    const [currentPage, setCurrentPage] = useState(null);
     const [isFirstPage, setIsFirstPage] = useState(initData.first);
     const [isLastPage, setIsLastPage] = useState(initData.last);
-    const [isInitialLoad, setIsInitialLoad] = useState(true);
     const [showAddEditForm, setShowAddEditForm] = useState(false);
     const [showDeleteForm, setShowDeleteForm] = useState(false);
     const [currentProduct, setCurrentProduct] = useState(null);
 
     useEffect(() => {
-        if (isInitialLoad) {
-            setIsInitialLoad(false);
+        if (currentPage === null) {
             return;
         }
 
+        let active = true;
         loadPageFunc(currentPage)
             .then(results => {
+                if (!active) return;
                 setProducts(results.content);
                 setIsFirstPage(results.first);
                 setIsLastPage(results.last);
             })
             .catch(error => {
+                if (!active) return;
                 console.error('Error fetching search results:', error);
             })
+        return () => { active = false; };
     }, [currentPage, loadPageFunc]);
 
     function handleAddEditClick(product = null) {
@@ -94,12 +98,12 @@ function MyProductsContent({ initData, loadPageFunc }) {
             <div className={classes.navigationButtons}>
                 {!isFirstPage &&
                     <button className={`${classes.pageBtn} ${classes.prevBtn}`}
-                            type={"button"} onClick={() => setCurrentPage((prev) => prev - 1)}>
+                            type={"button"} onClick={() => setCurrentPage((prev) => Math.max(0, (prev ?? 0) - 1))}>
                         &larr;
                     </button>}
                 {!isLastPage &&
                     <button className={`${classes.pageBtn} ${classes.nextBtn}`}
-                            type={"button"} onClick={() => setCurrentPage((prev) => prev + 1)}>
+                            type={"button"} onClick={() => setCurrentPage((prev) => (prev ?? 0) + 1)}>
                         &rarr;
                     </button>}
             </div>
@@ -123,3 +127,7 @@ function MyProductsContent({ initData, loadPageFunc }) {
 }
 
 export default MyProductsContent;
+MyProductsContent.propTypes = {
+    initData: productPageType.isRequired,
+    loadPageFunc: PropTypes.func.isRequired
+};
