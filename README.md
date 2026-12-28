@@ -100,3 +100,11 @@ Błąd któregokolwiek kroku oznacza niepowodzenie checka. Nowszy push anuluje w
 Po wypchnięciu zmian sprawdź pierwszy przebieg **Frontend CI** w zakładce Actions. Aby nieudany lint, test lub build rzeczywiście blokował merge, w ustawieniach repozytorium GitHub dodaj regułę ochrony głównej gałęzi (branch protection albo ruleset), włącz **Require status checks to pass before merging** i wybierz check **Lint, test and build (Node 22)**. Check będzie dostępny po pierwszym przebiegu. Sam plik workflow nie włącza ochrony gałęzi; uprawnienia bypass również mogą pozwalać ją ominąć.
 
 Dokumentacja: [GitHub Actions — Node.js](https://docs.github.com/en/actions/tutorials/build-and-test-code/nodejs), [setup-node](https://github.com/actions/setup-node).
+
+## Aktualizacje zależności (Dependabot)
+
+[dependabot.yml](.github/dependabot.yml) co poniedziałek tworzy na gałąź `WELL-EATER_2_0_DEV` najwyżej dwa pull requesty: jeden z drobnymi aktualizacjami bibliotek (minor i patch), drugi z aktualizacjami GitHub Actions. Scalaj je dopiero po przejściu CI.
+
+GitHub czyta ten plik **tylko z domyślnej gałęzi** (`master`), więc zmiany w nim muszą trafić także tam. Po scaleniu wersji 2.0 do `master` usuń oba wpisy `target-branch`.
+
+Duże aktualizacje (major) są pomijane, bo wymagają zmian w kodzie i mają osobne zadania. Pomijany jest też `eslint-plugin-react-refresh` 0.5+, bo wymaga ESLinta 9.
