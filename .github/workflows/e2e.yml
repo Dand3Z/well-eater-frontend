@@ -22,20 +22,20 @@ jobs:
         working-directory: well-eater-frontend
     steps:
       - name: Checkout frontend
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: well-eater-frontend
           persist-credentials: false
       # Works without a token only while the backend repository is public.
       - name: Checkout backend
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: ${{ github.repository_owner }}/well-eater-backend
           ref: ${{ vars.E2E_BACKEND_REF || 'WELL-EATER_2_0_DEV' }}
           path: well-eater-backend
           persist-credentials: false
       - name: Set up Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
@@ -55,7 +55,7 @@ jobs:
         run: npm run test:e2e
       - name: Upload report and traces
         if: ${{ failure() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-report-${{ github.run_attempt }}
           path: |
