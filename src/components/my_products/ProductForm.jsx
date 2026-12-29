@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import Dialog from "../general/Dialog.jsx";
+import FormActions from "../general/FormActions.jsx";
 import RequestError from "../general/RequestError.jsx";
 import {productType} from "../../util/propTypes.js";
 import classes from './ProductForm.module.css';
@@ -64,22 +65,22 @@ function ProductForm({ product, onSaved, onCancel, action }) {
         }
     }
 
-    function renderInput(field, label, message, options) {
+    function renderInput(field, label, message, options, wide = false) {
         return (
-            <div className={classes.formGroup} key={field}>
+            <div className={`${classes.field} ${wide ? classes.wide : ''}`} key={field}>
                 <label htmlFor={id + field}>{label}</label>
-                <input id={id + field} name={field} className={classes.formInput} value={values[field]}
+                <input id={id + field} name={field} value={values[field]}
                        onChange={handleChange} required {...options}/>
                 {changed[field] && !isValid(field) && (<span className={classes.errorDesc}>{message}</span>)}
             </div>
         );
     }
 
-    function renderSelect(field, label, options, mapper) {
+    function renderSelect(field, label, options, mapper, wide = false) {
         return (
-            <div className={classes.formGroup}>
+            <div className={`${classes.field} ${wide ? classes.wide : ''}`}>
                 <label htmlFor={id + field}>{label}</label>
-                <select id={id + field} name={field} className={classes.formSelect} value={values[field]}
+                <select id={id + field} name={field} value={values[field]}
                         onChange={handleChange} required>
                     {options.map(option => (
                         <option key={option} value={option}>{mapper(option)}</option>
@@ -90,21 +91,21 @@ function ProductForm({ product, onSaved, onCancel, action }) {
     }
 
     return (
-        <Dialog title={product ? 'Edytuj produkt' : 'Dodaj nowy produkt'} onClose={onCancel} locked={isSaving}>
+        <Dialog title={product ? 'Edytuj produkt' : 'Dodaj nowy produkt'} fullScreen onClose={onCancel} locked={isSaving}>
             <Form onSubmit={handleSubmit} className={classes.form}>
-                {renderInput('name', 'Nazwa', 'Podaj nazwę produktu', {maxLength: 60})}
-                {renderSelect('category', 'Kategoria', CATEGORIES, categoryMapper)}
-                {renderSelect('type', 'Typ', TYPES, typeMapper)}
-                {renderSelect('unit', 'Jednostka', UNITS, unitMapperForProductForm)}
-                <h6 className={classes.description}>Wartości kaloryczne w 100 {unitMapperForDescription(values.unit)}:</h6>
-                {Object.entries(MACROS).map(([field, label]) =>
-                    renderInput(field, label, 'Podaj liczbę, np. 12,5', {inputMode: 'decimal'}))}
+                <div className={classes.fields}>
+                    {renderInput('name', 'Nazwa', 'Podaj nazwę produktu', {maxLength: 60}, true)}
+                    {renderSelect('category', 'Kategoria', CATEGORIES, categoryMapper, true)}
+                    {renderSelect('type', 'Typ', TYPES, typeMapper)}
+                    {renderSelect('unit', 'Jednostka', UNITS, unitMapperForProductForm)}
+                </div>
+                <p className={classes.description}>Wartości kaloryczne w 100 {unitMapperForDescription(values.unit)}:</p>
+                <div className={classes.fields}>
+                    {Object.entries(MACROS).map(([field, label]) =>
+                        renderInput(field, label, 'Podaj liczbę, np. 12,5', {inputMode: 'decimal'}))}
+                </div>
                 <RequestError error={error}/>
-                <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"}
-                        disabled={!isFormValid || isSaving}>{product ? 'Zapisz' : 'Dodaj'}</button>
-                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"}
-                        onClick={onCancel} disabled={isSaving}>Anuluj
-                </button>
+                <FormActions submitLabel={product ? 'Zapisz' : 'Dodaj'} onCancel={onCancel} isSaving={isSaving} disabled={!isFormValid}/>
             </Form>
         </Dialog>);
 }

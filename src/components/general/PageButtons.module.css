@@ -1,0 +1,25 @@
+.buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-block: var(--space-sm);
+}
+
+.buttons button {
+    min-width: 4rem;
+    min-height: var(--touch-target);
+    border: none;
+    border-radius: 0.5rem;
+    background-color: var(--color-primary);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.buttons button:hover {
+    background-color: var(--color-secondary);
+}
+
+.next {
+    margin-left: auto;
+}

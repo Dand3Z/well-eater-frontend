@@ -1,87 +1,71 @@
-.productList {
+.intro {
+    line-height: 1.4;
+}
+
+/* As many columns as fit: one on a phone, five on a wide screen. */
+.products {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+    gap: var(--space-md);
 }
 
-.listItem {
+.product {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 15px;
-    height: 15.25rem;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border-radius: 1rem;
+    background-color: #e6f7c8;
 }
 
-.productItem {
-    background-color: #E6F7C8;
-}
-
-.addProduct {
-    background: radial-gradient(circle, #c6ed83, #add469);
-    border: none;
-    cursor: pointer;
-}
-
-.addProduct:hover {
-    background: radial-gradient(circle, #add469, #c6ed83);
-}
-
-.productHeader {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    font-size: var(--text-2xl);
-    text-align: center;
-    overflow: hidden;
-}
-
-.productHeader p{
+.product p {
     margin: 0;
-    display: inline;
-    flex-shrink: 1;
-    flex-basis: 0;
-    width: 12rem;
 }
 
-.productDescription {
-    font-size: var(--text-xs);
+.header {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: var(--space-sm);
 }
 
-.macros {
-    display: flex;
-    flex-direction: column;
+.header h2 {
+    margin: 0;
+    min-width: 0;
+    font-size: var(--text-xl);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.header img {
+    flex-shrink: 0;
+}
+
+.description {
+    font-size: var(--text-xs);
+    text-align: center;
 }
 
 .kcal {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-bottom: 0.8rem;
-}
-
-.kcal div {
-    background-color: #fd7e14;
-    padding: 0.4rem 1rem;
+    align-self: center;
+    padding: var(--space-sm) var(--space-md);
     border-radius: 1rem;
+    background-color: #fd7e14;
 }
 
 .stats {
-    display: flex;
-    gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-sm);
+    text-align: center;
 }
 
 .stats div {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+    display: grid;
+    gap: var(--space-xs);
+    padding-block: var(--space-sm);
     border-radius: 1rem;
+    font-size: var(--text-sm);
 }
 
 .carbs {
@@ -96,53 +80,46 @@
     background-color: #ffc078;
 }
 
-.stats div p {
-    margin: 0;
-    padding: 0.3rem 0;
-}
-
-.navigationButtons {
+.actions {
     display: flex;
-    margin: 0.5rem 0 3rem 0;
+    gap: var(--space-sm);
+    margin-top: auto;
 }
 
-.pageBtn {
-    padding: 10px 20px;
-    margin-top: 10px;
-    cursor: pointer;
-    font: inherit;
-    border: none;
-    background-color: #f0be39;
-    border-radius: 0.5rem;
-}
-
-.prevBtn {
-    margin-right: auto;
-}
-
-.nextBtn {
-    margin-left: auto;
-}
-
-.actionButtons {
-    display: flex;
-    gap: 0.3rem;
-    justify-content: center;
-    align-items: center;
-    margin-top: 1rem;
-}
-
-.actionButtons button {
-    width: 4rem;
-    height: 2.4rem;
-    font: inherit;
-    cursor: pointer;
+.actions button {
+    flex: 1;
+    min-height: var(--touch-target);
     border: none;
     border-radius: 0.3rem;
     background-color: #e1cdb4;
-    transition: all 0.3s;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color 0.3s;
 }
 
-.actionButtons button:hover {
+.actions button:hover {
     background-color: #efd9be;
+}
+
+/* Always visible, also under a long list. */
+.add {
+    position: sticky;
+    bottom: var(--space-sm);
+    display: block;
+    width: 100%;
+    max-width: 40rem;
+    min-height: var(--touch-target);
+    margin: var(--space-md) auto;
+    border: none;
+    border-radius: 1rem;
+    background-color: #add469;
+    color: inherit;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add:hover {
+    background-color: #c6ed83;
 }

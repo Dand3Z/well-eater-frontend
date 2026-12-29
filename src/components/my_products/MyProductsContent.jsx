@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import PageButtons from "../general/PageButtons.jsx";
 import RequestError from "../general/RequestError.jsx";
 import {productPageType} from "../../util/propTypes.js";
 import {useState} from "react";
@@ -33,66 +34,39 @@ function MyProductsContent({ initData, loadPageFunc }) {
 
     return (
         <>
-            <h3>Moje Produkty to sekcja w której możesz dodać produkty, których nie znalazłeś dotąd w naszej aktualnej bazie.
+            <h1>Moje produkty</h1>
+            <p className={classes.intro}>
+                Możesz tu dodać produkty, których nie znalazłeś dotąd w naszej aktualnej bazie.
                 Wszystkie dodane przez Ciebie pozycje trafią do naszej ogólnej bazy i będą mogły zostać wykorzystane przez innych użytkowników.
-            </h3>
-            <ul className={classes.productList}>
+            </p>
+            {pages.products.length === 0 && <p>Nie masz jeszcze własnych produktów.</p>}
+            <ul className={classes.products}>
                 {pages.products.map((product) => (
-                    <li className={`${classes.listItem} ${classes.productItem}`} key={product.id}>
-                        <div className={classes.productHeader}>
-                            <p>{product.name}</p>
+                    <li className={classes.product} key={product.id}>
+                        <div className={classes.header}>
+                            <h2>{product.name}</h2>
                             {product.category !== 'OTHER' && <Icon className={'smallIcon'} type={'CATEGORY'} value={product.category} label={categoryMapper(product.category)}/>}
                         </div>
-                        <div className={classes.macros}>
-                            <p className={classes.productDescription}>
-                                Wartości kaloryczne w 100 {unitMapperForDescription(product.unit)}
-                            </p>
-                            <div className={classes.kcal}>
-                                <div>{product.macros.kcal}</div>
-                            </div>
-                            <div className={classes.stats}>
-                                <div className={classes.carbs}>
-                                    <p>Węgl.</p>
-                                    <p>{product.macros.carbs}</p>
-                                </div>
-                                <div className={classes.fats}>
-                                    <p>Tłu.</p>
-                                    <p>{product.macros.fats}</p>
-                                </div>
-                                <div className={classes.proteins}>
-                                    <p>Biał.</p>
-                                    <p>{product.macros.proteins}</p>
-                                </div>
-                            </div>
+                        <p className={classes.description}>
+                            Wartości kaloryczne w 100 {unitMapperForDescription(product.unit)}
+                        </p>
+                        <p className={classes.kcal}>{product.macros.kcal} kcal</p>
+                        <div className={classes.stats}>
+                            <div className={classes.carbs}><p>Węgl.</p><p>{product.macros.carbs}</p></div>
+                            <div className={classes.fats}><p>Tłu.</p><p>{product.macros.fats}</p></div>
+                            <div className={classes.proteins}><p>Biał.</p><p>{product.macros.proteins}</p></div>
                         </div>
-                        <div className={classes.actionButtons}>
-                            <button type={"button"} onClick={() => handleAddEditClick(product)}>
-                                Edytuj
-                            </button>
-                            <button type={"button"} onClick={() => handleDeleteClick(product)}>
-                                Usuń
-                            </button>
+                        <div className={classes.actions}>
+                            <button type="button" onClick={() => handleAddEditClick(product)}>Edytuj</button>
+                            <button type="button" onClick={() => handleDeleteClick(product)}>Usuń</button>
                         </div>
                     </li>
                 ))}
-                <button type={"button"}
-                        onClick={() => handleAddEditClick()} className={`${classes.listItem} ${classes.addProduct}`}>
-                    <li>+</li>
-                </button>
             </ul>
             <RequestError error={pages.error}/>
-            <div className={classes.navigationButtons}>
-                {!pages.isFirstPage &&
-                    <button className={`${classes.pageBtn} ${classes.prevBtn}`}
-                            type={"button"} onClick={pages.previousPage}>
-                        &larr;
-                    </button>}
-                {!pages.isLastPage &&
-                    <button className={`${classes.pageBtn} ${classes.nextBtn}`}
-                            type={"button"} onClick={pages.nextPage}>
-                        &rarr;
-                    </button>}
-            </div>
+            <PageButtons isFirstPage={pages.isFirstPage} isLastPage={pages.isLastPage}
+                         onPrevious={pages.previousPage} onNext={pages.nextPage}/>
+            <button type="button" className={classes.add} onClick={() => handleAddEditClick()}>+ Dodaj produkt</button>
             {showAddEditForm && (
                 <ProductForm
                     product={currentProduct}

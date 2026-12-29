@@ -1,6 +1,8 @@
 import PropTypes from 'prop-types';
 import Dialog from "../../../general/Dialog.jsx";
+import FormActions from "../../../general/FormActions.jsx";
 import RequestError from "../../../general/RequestError.jsx";
+import ProductResults from "../../../general/ProductResults.jsx";
 import {useProductSearch} from "../../../../util/useProductSearch.js";
 import classes from './FoodForm.module.css';
 import MacroTable from "./MacroTable.jsx";
@@ -39,27 +41,8 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                     placeholder="Wyszukaj produkt"
                     aria-label="Wyszukaj produkt"
                 />
-                {search.notFound && (
-                    <h6>Produkt nie został znaleziony. Może chciałbyś go sam dodać? Możesz to zrobić z poziomu sekcji Moje Produkty</h6>
-                )}
-                {search.error && <h6 role="alert">{search.error}</h6>}
-                {search.products.length > 0 && (
-                    <>
-                        <ul className={classes.searchResults}>
-                            {search.products.map((food) => (
-                                <li key={food.id}>
-                                    <button type="button" onClick={() => handleSelectFood(food)}>{food.name}</button>
-                                </li>
-                            ))}
-                        </ul>
-                        <div className={classes.pageBtns}>
-                            {!search.isFirstPage && (<button className={classes.pageBtn} type={"button"}
-                                                      onClick={() => search.changePage(-1)}>&larr;</button>)}
-                            {!search.isLastPage && (<button className={`${classes.pageBtn} ${classes.nextPageBtn}`} type={"button"}
-                                                     onClick={() => search.changePage(1)}>&rarr;</button>)}
-                        </div>
-                    </>
-                )}
+                <ProductResults search={search} onSelect={handleSelectFood}
+                                notFoundText="Produkt nie został znaleziony. Może chciałbyś go sam dodać? Możesz to zrobić z poziomu sekcji Moje Produkty"/>
                 {selectedFood && (
                     <>
                         <p className={classes.selectedFood}>Wybrano: {selectedFood.name}</p>
@@ -83,10 +66,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                     </>
                 )}
                 <RequestError error={error} messages={{RESOURCE_CONFLICT: 'Ten produkt jest już w tym posiłku. Zmień jego ilość, zamiast dodawać go ponownie.'}}/>
-                <div className={classes.actions}>
-                    <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving || !selectedFood}>Zapisz</button>
-                    <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel} disabled={isSaving}>Anuluj</button>
-                </div>
+                <FormActions submitLabel="Zapisz" onCancel={onCancel} isSaving={isSaving} disabled={!selectedFood}/>
             </Form>
         </Dialog>
     )

@@ -62,7 +62,7 @@ const formClosed = () => vi.waitFor(() => expect(screen.queryByRole('button', { 
 
 it('refreshes the current page after changing own product', async () => {
   const user = showMine();
-  await user.click(screen.getByRole('button', { name: '→' }));
+  await user.click(screen.getByRole('button', { name: 'Następna strona' }));
   await user.click(await within((await screen.findByText('Mleko')).closest('li')).findByRole('button', { name: 'Edytuj' }));
   await user.clear(screen.getByLabelText('Nazwa'));
   await user.type(screen.getByLabelText('Nazwa'), 'Mleko 2%');
@@ -74,7 +74,7 @@ it('refreshes the current page after changing own product', async () => {
 
 it('shows a new product without loading the whole page', async () => {
   const user = showMine();
-  await user.click(screen.getByRole('button', { name: '+' }));
+  await user.click(screen.getByRole('button', { name: '+ Dodaj produkt' }));
   await user.type(screen.getByLabelText('Nazwa'), 'Twaróg');
   await user.click(screen.getByRole('button', { name: 'Dodaj' }));
   expect(await screen.findByText('Twaróg')).toBeVisible();
@@ -83,13 +83,13 @@ it('shows a new product without loading the whole page', async () => {
 
 it('returns to the previous page after removing the last product of a page', async () => {
   const user = showMine();
-  await user.click(screen.getByRole('button', { name: '→' }));
+  await user.click(screen.getByRole('button', { name: 'Następna strona' }));
   await screen.findByText('Mleko');
   await user.click(screen.getByRole('button', { name: 'Usuń' }));
   await user.click(lastButton('Usuń'));
   expect(await screen.findByText('Jogurt')).toBeVisible();
   expect(screen.queryByText('Mleko')).toBeNull();
-  expect(screen.queryByRole('button', { name: '→' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Następna strona' })).toBeNull();
 });
 
 it('refreshes reported products after each decision', async () => {
@@ -135,12 +135,12 @@ it('explains a failed save in the form and hides the message during the next att
 it.each([['own', showMine], ['reported', showAdmin]])('explains a failed change of page of %s products', async (_, open) => {
   const user = open();
   failure = HttpResponse.error();
-  await user.click(screen.getByRole('button', { name: '→' }));
+  await user.click(screen.getByRole('button', { name: 'Następna strona' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('Nie udało się połączyć z serwerem');
   expect(screen.getByText('Jogurt')).toBeVisible();
 
   failure = null;
-  await user.click(screen.getByRole('button', { name: '→' }));
+  await user.click(screen.getByRole('button', { name: 'Następna strona' }));
   expect(await screen.findByText('Mleko')).toBeVisible();
   await act(async () => {});
   expect(screen.queryByRole('alert')).toBeNull();

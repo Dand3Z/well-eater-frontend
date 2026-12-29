@@ -28,12 +28,12 @@ describe.each([
     expect(screen.getByText(yogurt.name)).toBeInTheDocument();
     expect(loadPage).not.toHaveBeenCalled();
 
-    await user.click(screen.getByRole('button', { name: '→' }));
+    await user.click(screen.getByRole('button', { name: 'Następna strona' }));
     expect(await screen.findByText('Kefir')).toBeInTheDocument();
     expect(loadPage).toHaveBeenCalledTimes(1);
     expect(loadPage).toHaveBeenLastCalledWith(1);
 
-    await user.click(screen.getByRole('button', { name: '←' }));
+    await user.click(screen.getByRole('button', { name: 'Poprzednia strona' }));
     expect(await screen.findByText(yogurt.name)).toBeInTheDocument();
     expect(loadPage).toHaveBeenCalledTimes(2);
     expect(loadPage).toHaveBeenLastCalledWith(0);
@@ -50,8 +50,8 @@ describe.each([
     const element = <Component initData={firstPage} loadPageFunc={loadPage} />;
     render(<StrictMode><RouterProvider router={createMemoryRouter([{ path: '/', element }])} /></StrictMode>);
 
-    await user.click(screen.getByRole('button', { name: '→' }));
-    await user.click(screen.getByRole('button', { name: '→' }));
+    await user.click(screen.getByRole('button', { name: 'Następna strona' }));
+    await user.click(screen.getByRole('button', { name: 'Następna strona' }));
     expect(await screen.findByText('Mleko')).toBeInTheDocument();
     await act(async () => { resolveOlder(secondPage); });
 

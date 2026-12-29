@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import classes from './FindAndEditForm.module.css';
 import {useRef, useState} from "react";
+import ProductResults from "../general/ProductResults.jsx";
 import {useProductSearch} from "../../util/useProductSearch.js";
 import {Form} from "react-router-dom";
 import ProductForm from "../my_products/ProductForm.jsx";
@@ -59,25 +60,8 @@ function FindAndEditForm({ onSaved }) {
                     onChange={(e) => search.changeText(e.target.value)}
                     placeholder="Wpisz co najmniej 3 znaki..."
                 />
-                {search.notFound && <h6>Nie znaleziono produktu</h6>}
-                {search.error && <h6 role="alert">{search.error}</h6>}
-                {search.products.length > 0 && (
-                    <>
-                        <ul className={classes.searchResults}>
-                            {search.products.map((food) => (
-                                <li key={food.id}>
-                                    <button type="button" onClick={() => handleSelectFood(food)}>{food.name}</button>
-                                </li>
-                            ))}
-                        </ul>
-                        <div className={classes.pageButtons}>
-                            {!search.isFirstPage && (<button className={`${classes.pageBtn} ${classes.prevBtn}`} type={"button"}
-                                                      onClick={() => search.changePage(-1)}>&larr;</button>)}
-                            {!search.isLastPage && (<button className={`${classes.pageBtn} ${classes.nextBtn}`} type={"button"}
-                                                     onClick={() => search.changePage(1)}>&rarr;</button>)}
-                        </div>
-                    </>
-                )}
+                <ProductResults search={search} onSelect={handleSelectFood}
+                                notFoundText="Nie znaleziono produktu"/>
             </Form>
             {confirmation && <p role="status">{confirmation}</p>}
             {showEditForm && (

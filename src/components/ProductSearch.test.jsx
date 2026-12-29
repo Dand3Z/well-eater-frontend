@@ -76,15 +76,15 @@ describe.each([
     write('jog');
     await sent(1);
     requests[0].answer(['Jogurt 1'], false);
-    const next = await screen.findByRole('button', { name: '→' });
+    const next = await screen.findByRole('button', { name: 'Następna strona' });
     fireEvent.click(next);
     fireEvent.click(next);
     await sent(2);
     expect(requests[1].page).toBe('1');
     requests[1].answer(['Jogurt 2'], true);
     expect(await screen.findByText('Jogurt 2')).toBeVisible();
-    expect(screen.queryByRole('button', { name: '→' })).toBeNull();
-    expect(screen.getByRole('button', { name: '←' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Następna strona' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Poprzednia strona' })).toBeVisible();
 
     write('kefir');
     await sent(3);

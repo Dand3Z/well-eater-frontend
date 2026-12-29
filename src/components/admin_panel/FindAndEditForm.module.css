@@ -22,32 +22,6 @@
     border: 1px solid #f0be39;
 }
 
-.searchResults {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    background: white;
-    border: 1px solid #f0be39;
-    border-radius: 0.5rem;
-    max-height: 200px;
-    overflow-y: auto;
-}
-
-.searchResults button {
-    width: 100%;
-    padding: 8px;
-    border: none;
-    background: none;
-    color: inherit;
-    font: inherit;
-    text-align: start;
-    cursor: pointer;
-}
-
-.searchResults button:hover {
-    background: #fff4e6;
-}
-
 .selectedFood {
     margin-bottom: 10px;
     font-weight: bold;
@@ -91,30 +65,3 @@
     align-items: center;
 }
 
-.pageButtons {
-    display: flex;
-}
-
-.pageBtn {
-    padding: 10px 20px;
-    margin-top: 10px;
-    cursor: pointer;
-    font: inherit;
-    border: none;
-    background-color: #f0be39;
-    border-radius: 0.5rem;
-}
-
-.pageBtn:hover,
-.pageBtn:active {
-    background-color: #ffd43b;
-    transition: all 0.5s;
-}
-
-.prevBtn {
-    margin-right: auto;
-}
-
-.nextBtn {
-    margin-left: auto;
-}

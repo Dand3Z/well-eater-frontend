@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import PageButtons from "../general/PageButtons.jsx";
 import RequestError from "../general/RequestError.jsx";
 import {productType} from "../../util/propTypes.js";
 import {useState} from "react";
@@ -67,18 +68,8 @@ function ToDeleteForm({ pages }) {
                 </tbody>
             </table>
             <RequestError error={pages.error}/>
-            <div className={classes.navigationButtons}>
-                {!pages.isFirstPage &&
-                    <button className={`${classes.pageBtn} ${classes.prevBtn}`}
-                            type={"button"} onClick={pages.previousPage}>
-                        &larr;
-                    </button>}
-                {!pages.isLastPage &&
-                    <button className={`${classes.pageBtn} ${classes.nextBtn}`}
-                            type={"button"} onClick={pages.nextPage}>
-                        &rarr;
-                    </button>}
-            </div>
+            <PageButtons isFirstPage={pages.isFirstPage} isLastPage={pages.isLastPage}
+                         onPrevious={pages.previousPage} onNext={pages.nextPage}/>
             {showActionModal && (
                 <ActionModal
                     product={currentProduct}

@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types';
 import Dialog from "../../../general/Dialog.jsx";
+import FormActions from "../../../general/FormActions.jsx";
 import RequestError from "../../../general/RequestError.jsx";
 import {mealFoodType} from "../../../../util/propTypes.js";
 import classes from './FoodForm.module.css';
@@ -30,10 +31,7 @@ function EditFoodForm({ food, onSubmit, onCancel }) {
                 <MacroTable title="Wartości dla zadanej ilości" macros={calculateMacros(food.macros, amount)} highlighted/>
                 <MacroTable title={`Wartości referencyjne dla 100 ${food.unit.toLowerCase()}`} macros={food.macros}/>
                 <RequestError error={error}/>
-                <div className={classes.actions}>
-                    <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving}>Zapisz</button>
-                    <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel} disabled={isSaving}>Anuluj</button>
-                </div>
+                <FormActions submitLabel="Zapisz" onCancel={onCancel} isSaving={isSaving}/>
             </Form>
         </Dialog>
     )
