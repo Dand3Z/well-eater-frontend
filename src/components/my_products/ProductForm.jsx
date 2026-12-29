@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import RequestError from "../general/RequestError.jsx";
 import {productType} from "../../util/propTypes.js";
 import classes from './ProductForm.module.css';
 import {Form} from "react-router-dom";
@@ -25,7 +26,7 @@ function parseMacro(text) {
     return /^(\d+\.?\d*|\.\d+)$/.test(value) && Number.isFinite(Number(value)) ? Number(value) : null;
 }
 
-function ProductForm({ product, onCancel, action }) {
+function ProductForm({ product, onSaved, onCancel, action }) {
     const id = useId();
     const [values, setValues] = useState({
         name: product?.name ?? '',
@@ -38,9 +39,9 @@ function ProductForm({ product, onCancel, action }) {
         kcal: String(product?.macros.kcal ?? 0),
     });
     const [changed, setChanged] = useState({});
-    const [save, isSaving] = useSaving(async (foodData) => {
+    const [save, isSaving, error] = useSaving(async (foodData) => {
         await SAVE[action](foodData, product?.id);
-        window.location.reload();
+        onSaved();
     });
 
     // Calculated from the visible values on every render, so they can never disagree.
@@ -98,6 +99,7 @@ function ProductForm({ product, onCancel, action }) {
                 <h6 className={classes.description}>Wartości kaloryczne w 100 {unitMapperForDescription(values.unit)}:</h6>
                 {Object.entries(MACROS).map(([field, label]) =>
                     renderInput(field, label, 'Podaj liczbę, np. 12,5', {inputMode: 'decimal'}))}
+                <RequestError error={error}/>
                 <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"}
                         disabled={!isFormValid || isSaving}>{product ? 'Zapisz' : 'Dodaj'}</button>
                 <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"}
@@ -111,6 +113,7 @@ export default ProductForm;
 
 ProductForm.propTypes = {
     product: productType,
+    onSaved: PropTypes.func.isRequired,
     onCancel: PropTypes.func.isRequired,
     action: PropTypes.oneOf(['KEEP', 'ADD_EDIT']).isRequired
 };

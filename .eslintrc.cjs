@@ -12,6 +12,9 @@ module.exports = {
   settings: { react: { version: 'detect' } },
   plugins: ['react-refresh'],
   rules: {
+    // Failures belong on the screen, and saved data is refreshed without loading the page again.
+    'no-console': 'error',
+    'no-restricted-syntax': ['error', { selector: "MemberExpression[property.name='reload']:matches([object.name='location'], [object.property.name='location'])", message: 'Refresh only the data.' }],
     'no-restricted-globals': ['error', { name: 'fetch', message: 'Use request() from src/util/http.js.' }],
     'react/jsx-no-target-blank': 'off',
     'react-refresh/only-export-components': [
@@ -19,5 +22,5 @@ module.exports = {
       { allowConstantExport: true },
     ],
   },
-  overrides: [{ files: ['src/util/http.js'], rules: { 'no-restricted-globals': 'off' } }, { files: ['e2e/**/*.js', 'config/**/*.js', '*.config.js'], env: { node: true, browser: false, es2022: true } }],
+  overrides: [{ files: ['src/util/http.js'], rules: { 'no-restricted-globals': 'off' } }, { files: ['e2e/**/*.js', 'config/**/*.js', '*.config.js'], env: { node: true, browser: false, es2022: true }, rules: { 'no-console': 'off' } }],
 }

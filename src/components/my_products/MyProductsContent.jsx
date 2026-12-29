@@ -1,40 +1,25 @@
 import PropTypes from 'prop-types';
+import RequestError from "../general/RequestError.jsx";
 import {productPageType} from "../../util/propTypes.js";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import classes from './MyProductsContent.module.css';
 import {unitMapperForDescription} from "../../util/nameMappers.js";
+import {useProductPages} from "../../util/useProductPages.js";
 import ProductForm from "./ProductForm.jsx";
 import DeleteProductForm from "./DeleteProductForm.jsx";
 import Icon from "../general/ImportIcons.jsx";
 
 function MyProductsContent({ initData, loadPageFunc }) {
-    const [products, setProducts] = useState(initData.content);
-    const [currentPage, setCurrentPage] = useState(null);
-    const [isFirstPage, setIsFirstPage] = useState(initData.first);
-    const [isLastPage, setIsLastPage] = useState(initData.last);
+    const pages = useProductPages(initData, loadPageFunc);
     const [showAddEditForm, setShowAddEditForm] = useState(false);
     const [showDeleteForm, setShowDeleteForm] = useState(false);
     const [currentProduct, setCurrentProduct] = useState(null);
 
-    useEffect(() => {
-        if (currentPage === null) {
-            return;
-        }
-
-        let active = true;
-        loadPageFunc(currentPage)
-            .then(results => {
-                if (!active) return;
-                setProducts(results.content);
-                setIsFirstPage(results.first);
-                setIsLastPage(results.last);
-            })
-            .catch(error => {
-                if (!active) return;
-                console.error('Error fetching search results:', error);
-            })
-        return () => { active = false; };
-    }, [currentPage, loadPageFunc]);
+    function handleSaved() {
+        setShowAddEditForm(false);
+        setShowDeleteForm(false);
+        pages.refresh();
+    }
 
     function handleAddEditClick(product = null) {
         setCurrentProduct(product);
@@ -52,7 +37,7 @@ function MyProductsContent({ initData, loadPageFunc }) {
                 Wszystkie dodane przez Ciebie pozycje trafią do naszej ogólnej bazy i będą mogły zostać wykorzystane przez innych użytkowników.
             </h3>
             <ul className={classes.productList}>
-                {products.map((product) => (
+                {pages.products.map((product) => (
                     <li className={`${classes.listItem} ${classes.productItem}`} key={product.id}>
                         <div className={classes.productHeader}>
                             <p>{product.name}</p>
@@ -95,15 +80,16 @@ function MyProductsContent({ initData, loadPageFunc }) {
                     <li>+</li>
                 </button>
             </ul>
+            <RequestError error={pages.error}/>
             <div className={classes.navigationButtons}>
-                {!isFirstPage &&
+                {!pages.isFirstPage &&
                     <button className={`${classes.pageBtn} ${classes.prevBtn}`}
-                            type={"button"} onClick={() => setCurrentPage((prev) => Math.max(0, (prev ?? 0) - 1))}>
+                            type={"button"} onClick={pages.previousPage}>
                         &larr;
                     </button>}
-                {!isLastPage &&
+                {!pages.isLastPage &&
                     <button className={`${classes.pageBtn} ${classes.nextBtn}`}
-                            type={"button"} onClick={() => setCurrentPage((prev) => (prev ?? 0) + 1)}>
+                            type={"button"} onClick={pages.nextPage}>
                         &rarr;
                     </button>}
             </div>
@@ -112,6 +98,7 @@ function MyProductsContent({ initData, loadPageFunc }) {
                     <ProductForm
                         product={currentProduct}
                         action={'ADD_EDIT'}
+                        onSaved={handleSaved}
                         onCancel={() => setShowAddEditForm(false)} />
                 </div>
             )}
@@ -119,6 +106,7 @@ function MyProductsContent({ initData, loadPageFunc }) {
                 <div className={classes.modalBackdrop}>
                     <DeleteProductForm
                         product={currentProduct}
+                        onSaved={handleSaved}
                         onCancel={() => setShowDeleteForm(false)} />
                 </div>
             )}

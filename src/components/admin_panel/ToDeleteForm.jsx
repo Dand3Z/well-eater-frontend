@@ -1,40 +1,22 @@
 import PropTypes from 'prop-types';
-import {productPageType} from "../../util/propTypes.js";
-import {useEffect, useState} from "react";
+import RequestError from "../general/RequestError.jsx";
+import {productType} from "../../util/propTypes.js";
+import {useState} from "react";
 import classes from "./ToDeleteForm.module.css";
 import {categoryMapper, typeMapper, unitMapperForProductForm} from "../../util/nameMappers.js";
 import ActionModal from "./ActionModal.jsx";
 import ProductForm from "../my_products/ProductForm.jsx";
 
-function ToDeleteForm({ initData, loadPageFunc }) {
-    const [deleteProducts, setDeleteProducts] = useState(initData.content);
-    const [currentPage, setCurrentPage] = useState(null);
-    const [isFirstPage, setIsFirstPage] = useState(initData.first);
-    const [isLastPage, setIsLastPage] = useState(initData.last);
+function ToDeleteForm({ pages }) {
     const [currentProduct, setCurrentProduct] = useState(null);
     const [showActionModal, setShowActionModal] = useState(false);
     const [showEditForm, setShowEditForm] = useState(false);
 
-    useEffect(() => {
-        if (currentPage === null) {
-            return;
-        }
-
-        let active = true;
-        loadPageFunc(currentPage)
-            .then(results => {
-                if (!active) return;
-
-                setDeleteProducts(results.content);
-                setIsFirstPage(results.first);
-                setIsLastPage(results.last);
-            })
-            .catch(error => {
-                if (!active) return;
-                console.error('Error fetching to delete products:', error);
-            })
-        return () => { active = false; };
-    }, [currentPage, loadPageFunc]);
+    function handleSaved() {
+        setShowActionModal(false);
+        setShowEditForm(false);
+        pages.refresh();
+    }
 
     function handleKeepActionClick(product) {
         setCurrentProduct(product);
@@ -65,7 +47,7 @@ function ToDeleteForm({ initData, loadPageFunc }) {
                 </tr>
                 </thead>
                 <tbody>
-                {deleteProducts.map((product) => (
+                {pages.products.map((product) => (
                     <tr key={product.id} className={classes.tableItem}>
                         <td>{product.id}</td>
                         <td>{product.name}</td>
@@ -84,15 +66,16 @@ function ToDeleteForm({ initData, loadPageFunc }) {
                 ))}
                 </tbody>
             </table>
+            <RequestError error={pages.error}/>
             <div className={classes.navigationButtons}>
-                {!isFirstPage &&
+                {!pages.isFirstPage &&
                     <button className={`${classes.pageBtn} ${classes.prevBtn}`}
-                            type={"button"} onClick={() => setCurrentPage((prev) => Math.max(0, (prev ?? 0) - 1))}>
+                            type={"button"} onClick={pages.previousPage}>
                         &larr;
                     </button>}
-                {!isLastPage &&
+                {!pages.isLastPage &&
                     <button className={`${classes.pageBtn} ${classes.nextBtn}`}
-                            type={"button"} onClick={() => setCurrentPage((prev) => (prev ?? 0) + 1)}>
+                            type={"button"} onClick={pages.nextPage}>
                         &rarr;
                     </button>}
             </div>
@@ -100,6 +83,7 @@ function ToDeleteForm({ initData, loadPageFunc }) {
                 <div className={classes.modalBackdrop}>
                     <ActionModal
                         product={currentProduct}
+                        onSaved={handleSaved}
                         onCancel={() => setShowActionModal(false)}
                     />
                 </div>
@@ -109,6 +93,7 @@ function ToDeleteForm({ initData, loadPageFunc }) {
                     <ProductForm
                         product={currentProduct}
                         action={'KEEP'}
+                        onSaved={handleSaved}
                         onCancel={() => setShowEditForm(false)} />
                 </div>
             )}
@@ -118,6 +103,13 @@ function ToDeleteForm({ initData, loadPageFunc }) {
 
 export default ToDeleteForm;
 ToDeleteForm.propTypes = {
-    initData: productPageType.isRequired,
-    loadPageFunc: PropTypes.func.isRequired
+    pages: PropTypes.shape({
+        products: PropTypes.arrayOf(productType).isRequired,
+        isFirstPage: PropTypes.bool.isRequired,
+        isLastPage: PropTypes.bool.isRequired,
+        error: PropTypes.object,
+        previousPage: PropTypes.func.isRequired,
+        nextPage: PropTypes.func.isRequired,
+        refresh: PropTypes.func.isRequired,
+    }).isRequired
 };

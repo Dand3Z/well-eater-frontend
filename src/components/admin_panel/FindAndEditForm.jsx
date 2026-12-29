@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types';
 import classes from './FindAndEditForm.module.css';
 import {useState} from "react";
 import {useProductSearch} from "../../util/useProductSearch.js";
@@ -5,17 +6,26 @@ import {Form} from "react-router-dom";
 import ProductForm from "../my_products/ProductForm.jsx";
 import ActionModal from "./ActionModal.jsx";
 
-function FindAndEditForm() {
+function FindAndEditForm({ onSaved }) {
     const search = useProductSearch(4);
     const [selectedFood, setSelectedFood] = useState(null);
     const [showEditForm, setShowEditForm] = useState(false);
     const [showDeleteForm, setShowDeleteForm] = useState(false);
+    const [confirmation, setConfirmation] = useState(null);
     const [currentAction, setCurrentAction] = useState('EDIT');
 
     const handleSelectFood = (food) => {
         setSelectedFood(food);
+        setConfirmation(null);
         search.clear();
         actions[currentAction](true);
+    };
+
+    const handleSaved = () => {
+        setConfirmation(showDeleteForm ? `Usunięto produkt: ${selectedFood.name}` : `Zapisano zmiany produktu: ${selectedFood.name}`);
+        setShowEditForm(false);
+        setShowDeleteForm(false);
+        onSaved();
     };
 
     const actions = {
@@ -64,11 +74,13 @@ function FindAndEditForm() {
                     </>
                 )}
             </Form>
+            {confirmation && <p role="status">{confirmation}</p>}
             {showEditForm && (
                 <div className={classes.modalBackdrop}>
                     <ProductForm
                         product={selectedFood}
                         action={'ADD_EDIT'}
+                        onSaved={handleSaved}
                         onCancel={() => setShowEditForm(false)} />
                 </div>
             )}
@@ -76,6 +88,7 @@ function FindAndEditForm() {
                 <div className={classes.modalBackdrop}>
                     <ActionModal
                         product={selectedFood}
+                        onSaved={handleSaved}
                         onCancel={() => setShowDeleteForm(false)}
                     />
                 </div>
@@ -85,4 +98,6 @@ function FindAndEditForm() {
 }
 
 export default FindAndEditForm;
-
+FindAndEditForm.propTypes = {
+    onSaved: PropTypes.func.isRequired
+};

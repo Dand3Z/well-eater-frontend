@@ -1,9 +1,10 @@
 import { StrictMode } from 'react';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import MyProductsContent from './MyProductsContent.jsx';
-import ToDeleteForm from '../admin_panel/ToDeleteForm.jsx';
+import AdminView from '../admin_panel/AdminView.jsx';
 import { yogurt, yogurtPage } from '../../test/fixtures.js';
 
 const firstPage = { ...yogurtPage, last: false };
@@ -16,12 +17,13 @@ const secondPage = {
 // Both lists receive their initial page from a route loader.
 describe.each([
   ['MyProductsContent', MyProductsContent],
-  ['ToDeleteForm', ToDeleteForm],
+  ['AdminView', AdminView],
 ])('%s pagination', (_name, Component) => {
   it('uses loader data without fetching again and loads next/previous pages once', async () => {
     const user = userEvent.setup();
     const loadPage = vi.fn().mockResolvedValueOnce(secondPage).mockResolvedValueOnce(firstPage);
-    render(<StrictMode><Component initData={firstPage} loadPageFunc={loadPage} /></StrictMode>);
+    const element = <Component initData={firstPage} loadPageFunc={loadPage} />;
+    render(<StrictMode><RouterProvider router={createMemoryRouter([{ path: '/', element }])} /></StrictMode>);
 
     expect(screen.getByText(yogurt.name)).toBeInTheDocument();
     expect(loadPage).not.toHaveBeenCalled();
@@ -45,7 +47,8 @@ describe.each([
       ...secondPage,
       content: [{ ...yogurt, id: 14, name: 'Mleko' }],
     });
-    render(<StrictMode><Component initData={firstPage} loadPageFunc={loadPage} /></StrictMode>);
+    const element = <Component initData={firstPage} loadPageFunc={loadPage} />;
+    render(<StrictMode><RouterProvider router={createMemoryRouter([{ path: '/', element }])} /></StrictMode>);
 
     await user.click(screen.getByRole('button', { name: '→' }));
     await user.click(screen.getByRole('button', { name: '→' }));

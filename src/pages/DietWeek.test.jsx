@@ -5,7 +5,7 @@ import { createMemoryRouter, NavLink, Outlet, RouterProvider } from 'react-route
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import DietDays from '../components/diet/DietDays.jsx';
 import { server } from '../test/server.js';
-import { loadDiet } from './DietWeek.api.js';
+import { initDietDayAction, loadDiet } from './DietWeek.api.js';
 import DietWeekPage from './DietWeek.jsx';
 
 // jsdom has no canvas.
@@ -91,4 +91,11 @@ it.each([
   expect(router.state.location.pathname).toBe(expected);
   expect(ranges).toHaveLength(1);
   expect(ranges[0].slice(0, 10)).toBe(expected.slice(6, 16));
+});
+
+it('shows a day that was created meanwhile in another tab', async () => {
+  server.use(http.post('http://localhost:8080/api/user/diet-day/create', () => HttpResponse.json({ code: 'RESOURCE_CONFLICT' }, { status: 409 })));
+  open('/diet/2026-12-28');
+  const request = { formData: async () => new Map([['date', '2026-12-28']]) };
+  expect(await initDietDayAction({ request })).toBeNull();
 });

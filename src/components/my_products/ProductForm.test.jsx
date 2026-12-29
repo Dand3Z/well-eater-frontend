@@ -9,20 +9,21 @@ import ActionModal from '../admin_panel/ActionModal.jsx';
 import DeleteProductForm from './DeleteProductForm.jsx';
 import ProductForm from './ProductForm.jsx';
 
+let saved;
 let sent;
 let respond;
 
 beforeEach(() => {
   sent = [];
   vi.spyOn(console, 'error').mockImplementation(() => {});
-  vi.stubGlobal('location', { ...window.location, reload: vi.fn() });
+  saved = vi.fn();
   server.use(http.all('http://localhost:8080/*', async ({ request }) => {
     const text = await request.text();
     sent.push({ line: `${request.method} ${new URL(request.url).pathname}`, body: text && JSON.parse(text) });
     return new Promise((resolve) => { respond = (status) => act(async () => { resolve(new HttpResponse(null, { status })); await new Promise((done) => setTimeout(done, 20)); }); });
   }));
 });
-afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+afterEach(() => { vi.restoreAllMocks(); });
 
 function show(element) {
   render(<RouterProvider router={createMemoryRouter([{ path: '/', element }])} />);
@@ -36,7 +37,7 @@ async function type(user, label, value) {
 }
 
 it('checks what is currently visible in the fields', async () => {
-  const user = show(<ProductForm product={null} action="ADD_EDIT" onCancel={vi.fn()} />);
+  const user = show(<ProductForm product={null} action="ADD_EDIT" onSaved={saved} onCancel={vi.fn()} />);
   expect(button('Dodaj')).toBeDisabled();
   await type(user, 'Nazwa', 'J');
   expect(button('Dodaj')).toBeEnabled();
@@ -52,19 +53,19 @@ it('checks what is currently visible in the fields', async () => {
   expect(sent).toEqual([{ line: 'POST /api/user/food/create',
     body: { name: 'Jogurt', category: 'VEGETABLE', type: 'SIMPLE_PRODUCT', unit: 'G', carbs: 6.25, fats: 2.5, proteins: 4, kcal: 60 } }]);
   await respond(200);
-  expect(window.location.reload).toHaveBeenCalledOnce();
+  expect(saved).toHaveBeenCalledOnce();
 });
 
 it('lets the administrator keep a reported product without changing it', async () => {
-  const user = show(<ProductForm product={yogurt} action="KEEP" onCancel={vi.fn()} />);
+  const user = show(<ProductForm product={yogurt} action="KEEP" onSaved={saved} onCancel={vi.fn()} />);
   await user.click(button('Zapisz'));
   expect(sent.map(({ line }) => line)).toEqual(['PUT /api/admin/food/to-delete/unmark/12']);
 });
 
 const FORMS = [
-  ['product', <ProductForm key="p" product={yogurt} action="ADD_EDIT" onCancel={() => cancel()} />, 'Zapisz'],
-  ['reporting', <DeleteProductForm key="r" product={yogurt} onCancel={() => cancel()} />, 'Usuń'],
-  ['archiving', <ActionModal key="a" product={yogurt} onCancel={() => cancel()} />, 'Usuń'],
+  ['product', <ProductForm key="p" product={yogurt} action="ADD_EDIT" onSaved={() => saved()} onCancel={() => cancel()} />, 'Zapisz'],
+  ['reporting', <DeleteProductForm key="r" product={yogurt} onSaved={() => saved()} onCancel={() => cancel()} />, 'Usuń'],
+  ['archiving', <ActionModal key="a" product={yogurt} onSaved={() => saved()} onCancel={() => cancel()} />, 'Usuń'],
 ];
 let cancel;
 
@@ -86,10 +87,11 @@ it.each(FORMS)('sends %s once and allows another attempt after a failure', async
   expect(button('Anuluj')).toBeDisabled();
 
   await respond(500);
-  expect(window.location.reload).not.toHaveBeenCalled();
+  expect(screen.getByRole('alert')).toHaveTextContent('Coś poszło nie tak');
+  expect(saved).not.toHaveBeenCalled();
   await user.click(button(save));
   expect(sent).toHaveLength(2);
   await respond(200);
-  expect(window.location.reload).toHaveBeenCalledOnce();
+  expect(saved).toHaveBeenCalledOnce();
   expect(button(save)).toBeDisabled();
 });

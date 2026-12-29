@@ -1,16 +1,16 @@
 import PropTypes from 'prop-types';
 import {productPageType} from "../../util/propTypes.js";
+import {useProductPages} from "../../util/useProductPages.js";
 import ToDeleteForm from "./ToDeleteForm.jsx";
 import FindAndEditForm from "./FindAndEditForm.jsx";
 
 function AdminView({ initData, loadPageFunc }) {
+    const pages = useProductPages(initData, loadPageFunc);
 
     return (
         <>
-            <ToDeleteForm
-                initData={initData}
-                loadPageFunc={loadPageFunc} />
-            <FindAndEditForm />
+            <ToDeleteForm pages={pages} />
+            <FindAndEditForm onSaved={pages.refresh} />
         </>
     )
 }

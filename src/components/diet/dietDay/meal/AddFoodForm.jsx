@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import RequestError from "../../../general/RequestError.jsx";
 import {useProductSearch} from "../../../../util/useProductSearch.js";
 import classes from './AddFoodForm.module.css';
 import {Form} from "react-router-dom";
@@ -8,7 +9,7 @@ import {unitMapperForDescription} from "../../../../util/nameMappers.js";
 import {calculateMacro} from "../../../../util/food.js";
 
 function AddFoodForm({ mealId, onSubmit, onCancel }) {
-    const [save, isSaving] = useSaving(onSubmit);
+    const [save, isSaving, error] = useSaving(onSubmit);
     const [amount, setAmount] = useState(0);
     const search = useProductSearch(6);
     const [selectedFood, setSelectedFood] = useState(null);
@@ -115,6 +116,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                         </div>
                     </>
                 )}
+                <RequestError error={error} messages={{RESOURCE_CONFLICT: 'Ten produkt jest już w tym posiłku. Zmień jego ilość, zamiast dodawać go ponownie.'}}/>
                 <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving || !selectedFood}>Zapisz</button>
                 <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel} disabled={isSaving}>Anuluj</button>
             </Form>

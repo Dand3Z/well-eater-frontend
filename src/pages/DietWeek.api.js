@@ -20,5 +20,13 @@ export async function loadDiet({ params, request }) {
 
 export async function initDietDayAction({ request }) {
     const formData = await request.formData();
-    return createDay(formData.get("date"));
+    try {
+        return await createDay(formData.get("date"));
+    } catch (error) {
+        if (error.code === "RESOURCE_CONFLICT") {
+            // Created meanwhile in another tab; the refreshed week will show it.
+            return null;
+        }
+        throw error;
+    }
 }

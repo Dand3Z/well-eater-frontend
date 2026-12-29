@@ -44,6 +44,7 @@ it.each([['Edytuj', 'Zapisz', 'PATCH'], ['Usuń', 'Usuń', 'DELETE']])('sends %s
   expect(sent).toEqual([method]);
   expect(button('Anuluj')).toBeDisabled();
   await respond(new HttpResponse(null, { status: 500 }));
+  expect(screen.getByRole('alert')).toHaveTextContent('Coś poszło nie tak');
 
   await user.click(button(save));
   expect(sent).toEqual([method, method]);
@@ -65,4 +66,20 @@ it('adds a selected product once', async () => {
   await respond(HttpResponse.json(meal([position])));
   expect(screen.getByText('Ilość: 150 g')).toBeVisible();
   expect(screen.queryByRole('button', { name: 'Anuluj' })).toBeNull();
+});
+
+it.each([
+  [HttpResponse.json({ code: 'RESOURCE_CONFLICT' }, { status: 409 }), 'Ten produkt jest już w tym posiłku'],
+  [HttpResponse.json({ code: 'PRODUCT_UNAVAILABLE' }, { status: 409 }), 'Ten produkt jest już niedostępny'],
+  [HttpResponse.error(), 'Nie udało się połączyć z serwerem'],
+])('explains why a product was not added', async (response, message) => {
+  const user = show([]);
+  await user.click(button('+'));
+  await user.type(screen.getByPlaceholderText('Wyszukaj produkt'), 'jogurt');
+  await user.click(await screen.findByText(yogurt.name));
+  await user.clear(screen.getByRole('spinbutton'));
+  await user.type(screen.getByRole('spinbutton'), '150');
+  await user.click(button('Zapisz'));
+  await respond(response);
+  expect(screen.getByRole('alert')).toHaveTextContent(message);
 });
