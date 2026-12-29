@@ -2,22 +2,15 @@ import "./App.css";
 import {createBrowserRouter, RouterProvider} from "react-router-dom";
 import RootLayout from "./pages/Root.jsx";
 import HomePage from "./pages/Home.jsx";
-import DietWeekPage from "./pages/DietWeek.jsx";
 import {initDietDayAction, loadDiet} from "./pages/DietWeek.api.js";
-import AuthenticationPage from "./pages/Authentication.jsx";
 import {action as authAction} from "./pages/Authentication.api.js";
 import {action as logoutAction} from "./pages/Logout.jsx";
+import {lazyPage} from "./util/lazyPage.js";
 import {tokenLoader} from "./util/auth.js";
 import {loader as dietDayLoader} from "./pages/DietDay.api.js";
 import {loader as mealLoader} from "./pages/Meal.api.js";
 import {loader as myProductsLoader} from "./pages/MyProducts.api.js";
 import {loader as adminPageLoader} from "./pages/Admin.api.js";
-import DietDays from "./components/diet/DietDays.jsx";
-import DietDayPage from "./pages/DietDay.jsx";
-import MealPage from "./pages/Meal.jsx";
-import MyProductsPage from "./pages/MyProducts.jsx";
-import ProductBase from "./pages/ProductBase.jsx";
-import AdminPage from "./pages/Admin.jsx";
 import Error from "./pages/Error.jsx";
 
 const router = createBrowserRouter([
@@ -34,27 +27,27 @@ const router = createBrowserRouter([
       },
       {
         path: "auth",
-        element: <AuthenticationPage />,
+        lazy: lazyPage(() => import("./pages/Authentication.jsx")),
         action: authAction,
       },
       {
         path: "products",
-        element: <ProductBase />
+        lazy: lazyPage(() => import("./pages/ProductBase.jsx"))
       },
       {
         path: "diet/:date?",
-        element: <DietWeekPage />,
+        lazy: lazyPage(() => import("./pages/DietWeek.jsx")),
         loader: loadDiet,
         action: initDietDayAction,
         shouldRevalidate: () => true,
         children: [
           {
             index: true,
-            element: <DietDays />
+            lazy: lazyPage(() => import("./components/diet/DietDays.jsx"))
           },
           {
             path: "day/:dietDayId",
-            element: <DietDayPage />,
+            lazy: lazyPage(() => import("./pages/DietDay.jsx")),
             loader: dietDayLoader,
             shouldRevalidate: () => true,
             children: [
@@ -63,7 +56,7 @@ const router = createBrowserRouter([
               },
               {
                 path: "meal/:mealId",
-                element: <MealPage />,
+                lazy: lazyPage(() => import("./pages/Meal.jsx")),
                 loader: mealLoader,
               }
             ]
@@ -72,12 +65,12 @@ const router = createBrowserRouter([
       },
       {
         path: "my-products",
-        element: <MyProductsPage />,
+        lazy: lazyPage(() => import("./pages/MyProducts.jsx")),
         loader: myProductsLoader,
       },
       {
         path: "admin-panel",
-        element: <AdminPage />,
+        lazy: lazyPage(() => import("./pages/Admin.jsx")),
         loader: adminPageLoader,
       },
       {
