@@ -1,50 +1,20 @@
 import classes from './FindAndEditForm.module.css';
-import {useEffect, useState} from "react";
-import {searchProducts} from "../../api/products.js";
+import {useState} from "react";
+import {useProductSearch} from "../../util/useProductSearch.js";
 import {Form} from "react-router-dom";
 import ProductForm from "../my_products/ProductForm.jsx";
 import ActionModal from "./ActionModal.jsx";
 
 function FindAndEditForm() {
-    const [searchText, setSearchText] = useState("");
-    const [searchResults, setSearchResults] = useState([]);
+    const search = useProductSearch(4);
     const [selectedFood, setSelectedFood] = useState(null);
-    const [currentPage, setCurrentPage] = useState(0);
-    const [isFirstPage, setIsFirstPage] = useState(true);
-    const [isLastPage, setIsLastPage] = useState(true);
     const [showEditForm, setShowEditForm] = useState(false);
     const [showDeleteForm, setShowDeleteForm] = useState(false);
     const [currentAction, setCurrentAction] = useState('EDIT');
 
-    useEffect(() => {
-        if (searchText.length > 2) {
-            searchProducts(searchText, currentPage, 4)
-                .then(results => {
-                    setSearchResults(results.content);
-                    setIsFirstPage(results.first);
-                    setIsLastPage(results.last);
-                })
-                .catch(error => {
-                    console.error('Error fetching search results:', error);
-                });
-        } else {
-            setSearchResults([]);
-            setIsFirstPage(true);
-            setIsLastPage(true);
-        }
-    }, [searchText, currentPage]);
-
-    const handleSearchChange = (e) => {
-        const value = e.target.value;
-        const prevSearchText = searchText;
-        setSearchText(value);
-        if (currentPage !== 0 || prevSearchText !== value) setCurrentPage(0);
-    };
-
     const handleSelectFood = (food) => {
         setSelectedFood(food);
-        setSearchText('');
-        setSearchResults([]);
+        search.clear();
         actions[currentAction](true);
     };
 
@@ -52,10 +22,6 @@ function FindAndEditForm() {
         'EDIT': setShowEditForm,
         'DELETE': setShowDeleteForm
     };
-
-    const handleChangeCurrentPage = (move) => {
-        setCurrentPage(prevPage => prevPage + move);
-    }
 
     return (
         <div>
@@ -74,27 +40,26 @@ function FindAndEditForm() {
                 <input
                     type="text"
                     maxLength={60}
-                    value={searchText}
-                    onChange={handleSearchChange}
+                    value={search.text}
+                    onChange={(e) => search.changeText(e.target.value)}
                     placeholder="Wpisz co najmniej 3 znaki..."
                 />
-                {searchResults.length > 0 && (
+                {search.notFound && <h6>Nie znaleziono produktu</h6>}
+                {search.error && <h6 role="alert">{search.error}</h6>}
+                {search.products.length > 0 && (
                     <>
                         <ul className={classes.searchResults}>
-                            {searchResults.map((food) => (
-                                <li key={food.id} onClick={() => {
-                                    setCurrentPage(0);
-                                    handleSelectFood(food);
-                                }}>
+                            {search.products.map((food) => (
+                                <li key={food.id} onClick={() => handleSelectFood(food)}>
                                     {food.name}
                                 </li>
                             ))}
                         </ul>
                         <div className={classes.pageButtons}>
-                            {!isFirstPage && (<button className={`${classes.pageBtn} ${classes.prevBtn}`} type={"button"}
-                                                      onClick={() => handleChangeCurrentPage(-1)}>&larr;</button>)}
-                            {!isLastPage && (<button className={`${classes.pageBtn} ${classes.nextBtn}`} type={"button"}
-                                                     onClick={() => handleChangeCurrentPage(1)}>&rarr;</button>)}
+                            {!search.isFirstPage && (<button className={`${classes.pageBtn} ${classes.prevBtn}`} type={"button"}
+                                                      onClick={() => search.changePage(-1)}>&larr;</button>)}
+                            {!search.isLastPage && (<button className={`${classes.pageBtn} ${classes.nextBtn}`} type={"button"}
+                                                     onClick={() => search.changePage(1)}>&rarr;</button>)}
                         </div>
                     </>
                 )}

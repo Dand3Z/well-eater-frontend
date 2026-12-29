@@ -1,54 +1,16 @@
-import {searchProducts} from "../../api/products.js";
+import {useProductSearch} from "../../util/useProductSearch.js";
 import classes from "./ProductsView.module.css";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {Form} from "react-router-dom";
 
 function ProductsView() {
-    const [searchText, setSearchText] = useState("");
-    const [searchResults, setSearchResults] = useState([]);
+    const search = useProductSearch(6);
     const [selectedFood, setSelectedFood] = useState(null);
-    const [notFound, setNotFound] = useState(false);
-    const [currentPage, setCurrentPage] = useState(0);
-    const [isFirstPage, setIsFirstPage] = useState(true);
-    const [isLastPage, setIsLastPage] = useState(true);
-
-    useEffect(() => {
-        if (searchText.length > 2) {
-            searchProducts(searchText, currentPage, 6)
-                .then(results => {
-                    setSearchResults(results.content);
-                    setIsFirstPage(results.first);
-                    setIsLastPage(results.last);
-                    setNotFound(results.content.length === 0);
-                })
-                .catch(error => {
-                    console.error('Error fetching search results:', error);
-                    setNotFound(true);
-                });
-        } else {
-            setSearchResults([]);
-            setIsFirstPage(true);
-            setIsLastPage(true);
-        }
-    }, [searchText, currentPage]);
-
-    const handleSearchChange = (e) => {
-        const value = e.target.value;
-        const prevSearchText = searchText;
-        setSearchText(value);
-        setNotFound(false);
-        if (currentPage !== 0 || prevSearchText !== value) setCurrentPage(0);
-    };
 
     const handleSelectFood = (food) => {
         setSelectedFood(food);
-        setSearchText('');
-        setSearchResults([]);
+        search.clear();
     };
-
-    const handleChangeCurrentPage = (move) => {
-        setCurrentPage(prevPage => prevPage + move);
-    }
 
     return (
         <div className={classes.modal}>
@@ -57,30 +19,28 @@ function ProductsView() {
                 <input
                     type="text"
                     maxLength={60}
-                    value={searchText}
-                    onChange={handleSearchChange}
+                    value={search.text}
+                    onChange={(e) => search.changeText(e.target.value)}
                     placeholder="Wpisz co najmniej 3 znaki..."
                 />
-                {notFound && (
+                {search.notFound && (
                     <h6>Niestety nie znaleźliśmy szukanego przez Ciebie produktu. Może chciałbyś go sam dodać? Możesz to zrobić z poziomu sekcji Moje Produkty widocznej po zalogowaniu :)</h6>
                 )}
-                {searchResults.length > 0 && (
+                {search.error && <h6 role="alert">{search.error}</h6>}
+                {search.products.length > 0 && (
                     <>
                         <ul className={classes.searchResults}>
-                            {searchResults.map((food) => (
-                                <li key={food.id} onClick={() => {
-                                    setCurrentPage(0);
-                                    handleSelectFood(food);
-                                }}>
+                            {search.products.map((food) => (
+                                <li key={food.id} onClick={() => handleSelectFood(food)}>
                                     {food.name}
                                 </li>
                             ))}
                         </ul>
                         <div className={classes.buttons}>
-                            {!isFirstPage && (<button className={`${classes.actionBtn} ${classes.prevBtn}`} type={"button"}
-                                                      onClick={() => handleChangeCurrentPage(-1)}>&larr;</button>)}
-                            {!isLastPage && (<button className={`${classes.actionBtn} ${classes.nextBtn}`} type={"button"}
-                                                     onClick={() => handleChangeCurrentPage(1)}>&rarr;</button>)}
+                            {!search.isFirstPage && (<button className={`${classes.actionBtn} ${classes.prevBtn}`} type={"button"}
+                                                      onClick={() => search.changePage(-1)}>&larr;</button>)}
+                            {!search.isLastPage && (<button className={`${classes.actionBtn} ${classes.nextBtn}`} type={"button"}
+                                                     onClick={() => search.changePage(1)}>&rarr;</button>)}
                         </div>
                     </>
                 )}

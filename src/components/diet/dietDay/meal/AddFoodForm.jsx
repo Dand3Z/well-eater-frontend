@@ -1,68 +1,27 @@
 import PropTypes from 'prop-types';
-import {searchProducts} from "../../../../api/products.js";
+import {useProductSearch} from "../../../../util/useProductSearch.js";
 import classes from './AddFoodForm.module.css';
 import {Form} from "react-router-dom";
 import {useSaving} from "../../../../util/useSaving.js";
-import {useEffect, useState} from "react";
+import {useState} from "react";
 import {unitMapperForDescription} from "../../../../util/nameMappers.js";
 import {calculateMacro} from "../../../../util/food.js";
 
 function AddFoodForm({ mealId, onSubmit, onCancel }) {
     const [save, isSaving] = useSaving(onSubmit);
     const [amount, setAmount] = useState(0);
-    const [searchText, setSearchText] = useState("");
-    const [searchResults, setSearchResults] = useState([]);
+    const search = useProductSearch(6);
     const [selectedFood, setSelectedFood] = useState(null);
-    const [currentPage, setCurrentPage] = useState(0);
-    const [isFirstPage, setIsFirstPage] = useState(true);
-    const [isLastPage, setIsLastPage] = useState(true);
-    const [notFound, setNotFound] = useState(false);
-
-    useEffect(() => {
-        if (searchText.length > 2) {
-            searchProducts(searchText, currentPage, 6)
-                .then(results => {
-                    setSearchResults(results.content);
-                    setIsFirstPage(results.first);
-                    setIsLastPage(results.last);
-                    setNotFound(results.content.length === 0);
-                })
-                .catch(error => {
-                    console.error('Error fetching search results:', error);
-                    setNotFound(true);
-                });
-        } else {
-            setSearchResults([]);
-            setIsFirstPage(true);
-            setIsLastPage(true);
-        }
-    }, [searchText, currentPage]);
 
     const handleSubmit = (e) => {
         e.preventDefault();
         save(mealId, selectedFood.id, amount);
     }
 
-    const handleSearchChange = (e) => {
-        const value = e.target.value;
-        const prevSearchText = searchText;
-        setSearchText(value);
-        setNotFound(false);
-        if (currentPage !== 0 || prevSearchText !== value) setCurrentPage(0);
-
-    };
-
     const handleSelectFood = (food) => {
         setSelectedFood(food);
-        setSearchText('');
-        setSearchResults([]);
-
+        search.clear();
     };
-
-    const handleChangeCurrentPage = (move) => {
-
-        setCurrentPage(prevPage => prevPage + move);
-    }
 
     return (
         <div className={classes.modal}>
@@ -71,31 +30,29 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                 <input
                     type="text"
                     maxLength={60}
-                    value={searchText}
-                    onChange={handleSearchChange}
+                    value={search.text}
+                    onChange={(e) => search.changeText(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
                     placeholder="Wyszukaj produkt"
                 />
-                {notFound && (
+                {search.notFound && (
                     <h6>Produkt nie został znaleziony. Może chciałbyś go sam dodać? Możesz to zrobić z poziomu sekcji Moje Produkty</h6>
                 )}
-                {searchResults.length > 0 && (
+                {search.error && <h6 role="alert">{search.error}</h6>}
+                {search.products.length > 0 && (
                     <>
                         <ul className={classes.searchResults}>
-                            {searchResults.map((food) => (
-                                <li key={food.id} onClick={() => {
-                                    setCurrentPage(0);
-                                    handleSelectFood(food);
-                                }}>
+                            {search.products.map((food) => (
+                                <li key={food.id} onClick={() => handleSelectFood(food)}>
                                     {food.name}
                                 </li>
                             ))}
                         </ul>
                         <div className={classes.pageBtns}>
-                            {!isFirstPage && (<button className={`${classes.pageBtn} ${classes.prevPageBtn}`} type={"button"}
-                                                      onClick={() => handleChangeCurrentPage(-1)}>&larr;</button>)}
-                            {!isLastPage && (<button className={`${classes.pageBtn} ${classes.nextPageBtn}`} type={"button"}
-                                                     onClick={() => handleChangeCurrentPage(1)}>&rarr;</button>)}
+                            {!search.isFirstPage && (<button className={`${classes.pageBtn} ${classes.prevPageBtn}`} type={"button"}
+                                                      onClick={() => search.changePage(-1)}>&larr;</button>)}
+                            {!search.isLastPage && (<button className={`${classes.pageBtn} ${classes.nextPageBtn}`} type={"button"}
+                                                     onClick={() => search.changePage(1)}>&rarr;</button>)}
                         </div>
                     </>
                 )}
