@@ -1,6 +1,6 @@
 # ADR 0001: kontrakty pierwszego etapu refaktoryzacji
 
-Data: 2026-10-21. Status: przyjęty do realizacji w T06–T27; nie opisuje jeszcze wdrożonego API.
+Data: 2026-10-21. Status: przyjęty do realizacji w T06–T27. W kodzie backendu 2.0 działa część „Błędy HTTP” (T06); pozostałe opisują stan docelowy.
 
 ## Kontekst
 
@@ -30,11 +30,11 @@ Odpowiedź produktu może otrzymać addytywne archived; nie zmieniamy istniejąc
 
 Content-Type: application/problem+json. Pola: type (na razie about:blank), title, status, detail, instance (ścieżka bez query), code, requestId oraz fieldErrors (zawsze tablica obiektów field/code/message). Żadnych stack trace, tokenów, haseł ani odrzuconych wartości. requestId generuje serwer; pojawia się też w logach i nagłówku X-Request-ID. Walidacja może zwrócić wiele błędów; klient nie zakłada ich kolejności. Klient podejmuje decyzje po status i code, a komunikaty lokalizuje po kodzie; detail jest bezpiecznym opisem pomocniczym.
 
-- 400 VALIDATION_FAILED: niepoprawne dane; MALFORMED_REQUEST: nieczytelny JSON lub niepoprawny typ/enum.
+- 400 VALIDATION_FAILED: niepoprawne dane; MALFORMED_REQUEST: nieczytelny JSON, niepoprawny typ/enum lub brak parametru. Ten sam kod mają inne odrzucone żądania, np. 405 i 415, z właściwym statusem HTTP.
 - 401 AUTHENTICATION_REQUIRED: brak sesji; INVALID_TOKEN: nieważny, wygasły lub uszkodzony bearer. Bez ujawniania przyczyny kryptograficznej. Nagłówek WWW-Authenticate: Bearer.
 - 403 ACCESS_DENIED: brak roli do operacji administracyjnej.
 - 404 RESOURCE_NOT_FOUND: brak zasobu albo cudzy dzień/posiłek/produkt przy próbie niedozwolonej modyfikacji. Nie ujawniamy jego istnienia.
-- 409 RESOURCE_CONFLICT: duplikat dnia lub produktu w posiłku; USERNAME_TAKEN: zajęty login; PRODUCT_UNAVAILABLE: archiwalny/zgłoszony produkt.
+- 409 RESOURCE_CONFLICT: duplikat dnia lub produktu w posiłku; USERNAME_TAKEN: zajęty lub zastrzeżony login; PRODUCT_UNAVAILABLE: archiwalny/zgłoszony produkt.
 - 500 INTERNAL_ERROR: nieoczekiwany błąd, ogólny komunikat i requestId.
 
 Błędne logowanie zawsze daje 401 INVALID_CREDENTIALS bez rozróżniania nieistniejącego konta i hasła. Konflikt rejestracji przechodzi z obecnego 400 na 409; frontend w okresie migracji rozumie oba statusy.

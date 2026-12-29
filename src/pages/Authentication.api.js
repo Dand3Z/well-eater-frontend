@@ -28,8 +28,13 @@ export async function action({ request }) {
         return { error: "Wpisane dane są nieprawidłowe. Popraw je i spróbuj ponownie" };
     }
 
-    if (response.status === 400) {
-        return { error: "Użytkownik o takim loginie już istnieje. Spróbuj innego" };
+    if (response.status === 400 && await isValidationProblem(response)) {
+        return { error: "Wpisz nazwę użytkownika i hasło" };
+    }
+
+    // Backend 1.0 reports a taken username as 400, backend 2.0 as 409.
+    if (response.status === 409 || response.status === 400) {
+        return { error: "Ta nazwa użytkownika jest niedostępna. Spróbuj innej" };
     }
 
     if (!response.ok) {
@@ -48,4 +53,9 @@ export async function action({ request }) {
         return redirect(`/diet/${calculateCurrentMonday()}`);
     }
     return redirect("/auth?action=login&signup=success");
+}
+
+async function isValidationProblem(response) {
+    const problem = await response.json().catch(() => null);
+    return problem?.code === "VALIDATION_FAILED";
 }
