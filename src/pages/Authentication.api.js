@@ -28,6 +28,12 @@ export async function action({ request }) {
         return { error: "Wpisane dane są nieprawidłowe. Popraw je i spróbuj ponownie" };
     }
 
+    if (response.status === 429) {
+        const seconds = Number(response.headers.get("Retry-After"));
+        const time = seconds > 0 ? `za ${Math.ceil(seconds / 60)} min` : "za kilka minut";
+        return { error: `Zbyt wiele nieudanych prób logowania. Spróbuj ponownie ${time}` };
+    }
+
     if (response.status === 400 && await isValidationProblem(response)) {
         return { error: action === "signup"
             ? "Nazwa użytkownika musi mieć od 5 do 50 znaków, a hasło co najmniej 8"

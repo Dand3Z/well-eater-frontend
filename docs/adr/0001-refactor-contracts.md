@@ -35,9 +35,10 @@ Content-Type: application/problem+json. Pola: type (na razie about:blank), title
 - 403 ACCESS_DENIED: brak roli do operacji administracyjnej.
 - 404 RESOURCE_NOT_FOUND: brak zasobu albo cudzy dzień/posiłek/produkt przy próbie niedozwolonej modyfikacji. Nie ujawniamy jego istnienia.
 - 409 RESOURCE_CONFLICT: duplikat dnia lub produktu w posiłku; USERNAME_TAKEN: zajęty lub zastrzeżony login; PRODUCT_UNAVAILABLE: archiwalny/zgłoszony produkt.
+- 429 TOO_MANY_ATTEMPTS: zbyt wiele nieudanych logowań (N12); czas oczekiwania w sekundach podaje nagłówek Retry-After.
 - 500 INTERNAL_ERROR: nieoczekiwany błąd, ogólny komunikat i requestId.
 
-Błędne logowanie zawsze daje 401 INVALID_CREDENTIALS bez rozróżniania nieistniejącego konta i hasła. Konflikt rejestracji przechodzi z obecnego 400 na 409; frontend w okresie migracji rozumie oba statusy.
+Błędne logowanie przed przekroczeniem limitu zawsze daje 401 INVALID_CREDENTIALS bez rozróżniania nieistniejącego konta i hasła. Konflikt rejestracji przechodzi z obecnego 400 na 409; frontend w okresie migracji rozumie oba statusy.
 
 Nowe konto (N11): nazwa po trim ma 5–50 znaków i jest zapisywana małymi literami, hasło ma co najmniej 8 znaków i najwyżej 72 bajty UTF-8. Logowanie nie sprawdza tych limitów, bo starsze konta mogą ich nie spełniać.
 

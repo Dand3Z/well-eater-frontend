@@ -24,6 +24,8 @@ describe('authentication errors', () => {
     ['taken name in backend 1.0', 'signup', new HttpResponse('Username is already in use', { status: 400 }), TAKEN],
     ['invalid data', 'signup', problem(400, 'VALIDATION_FAILED'), 'Nazwa użytkownika musi mieć od 5 do 50 znaków, a hasło co najmniej 8'],
     ['wrong credentials', 'login', problem(401, 'INVALID_CREDENTIALS'), 'Wpisane dane są nieprawidłowe. Popraw je i spróbuj ponownie'],
+    ['blocked login', 'login', new HttpResponse(null, { status: 429, headers: { 'Retry-After': '841' } }), 'Zbyt wiele nieudanych prób logowania. Spróbuj ponownie za 15 min'],
+    ['blocked login without time', 'login', new HttpResponse(null, { status: 429 }), 'Zbyt wiele nieudanych prób logowania. Spróbuj ponownie za kilka minut'],
   ])('explains %s', async (_, mode, response, message) => {
     expect(await submit(mode, response)).toEqual({ error: message });
   });
