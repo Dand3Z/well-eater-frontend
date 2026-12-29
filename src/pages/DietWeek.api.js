@@ -1,3 +1,4 @@
+import {redirect} from "react-router-dom";
 import {createDay, getDays} from "../api/diet.js";
 import {checkAuthLoader} from "../util/auth.js";
 import {calculateCurrentMonday, calculateCurrentSunday} from "../util/date.js";
@@ -7,7 +8,12 @@ export async function loadDiet({ params, request }) {
     if (authResult) {
         return authResult;
     }
-    const currentMonday = calculateCurrentMonday(params.date || new Date());
+    const currentMonday = calculateCurrentMonday(params.date);
+    if (params.date !== currentMonday) {
+        // One address for each week; the day and meal, if any, stay in it.
+        const rest = params.dietDayId ? new URL(request.url).pathname.replace(/^.*?(?=\/day\/)/, '') : '';
+        return redirect(`/diet/${currentMonday}${rest}`);
+    }
     const days = await getDays(currentMonday, calculateCurrentSunday(currentMonday), request.signal);
     return { currentMonday, days };
 }

@@ -6,7 +6,7 @@ function MealPage() {
     const loaderData = useLoaderData();
 
     const data = loaderData.responseData;
-    return <MealContent responseData={data} mondayDate={loaderData.date} dietDayId={loaderData.dietDayId}/>
+    return <MealContent key={data.mealId} responseData={data} mondayDate={loaderData.date} dietDayId={loaderData.dietDayId}/>
 }
 
 export default MealPage;

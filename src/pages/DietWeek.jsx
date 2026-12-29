@@ -1,31 +1,31 @@
-import {calculateCurrentSunday, calculateDate} from "../util/date.js";
-import {useState} from "react";
-import {Outlet, useLoaderData, useMatch, useNavigate} from "react-router-dom";
+import {calculateCurrentMonday, calculateCurrentSunday, calculateDate} from "../util/date.js";
+import {matchPath, Outlet, useLoaderData, useMatch, useNavigate, useNavigation} from "react-router-dom";
 
 import DietNavMenu from "../components/diet/DietNavMenu.jsx";
 
+/** The week comes only from the address; the loader makes sure that it is a Monday. */
 function DietWeekPage() {
-  const data = useLoaderData();
-  const [currentMonday, setCurrentMonday] = useState(data.currentMonday);
+  const { currentMonday, days } = useLoaderData();
+  const currentSunday = calculateCurrentSunday(currentMonday);
   const navigate = useNavigate();
+  const navigation = useNavigation();
   const match = useMatch('diet/:date?');
 
   function handleCurrentWeekChange(motionDirection) {
-    const newDate = calculateDate(currentMonday, motionDirection === "previous" ? -7 : 7);
-    if (newDate !== currentMonday) {
-      setCurrentMonday(newDate);
-      navigate(`/diet/${newDate}`);
-    }
+    // The next click counts from the week that is still loading.
+    const pending = matchPath('/diet/:date', navigation.location?.pathname ?? '');
+    const monday = pending ? calculateCurrentMonday(pending.params.date) : currentMonday;
+    navigate(`/diet/${calculateDate(monday, motionDirection === "previous" ? -7 : 7)}`);
   }
 
   return (
       <>
         {match && (
           <DietNavMenu currentMonday={currentMonday}
-                       currentSunday={calculateCurrentSunday(currentMonday)}
+                       currentSunday={currentSunday}
                        onClick={handleCurrentWeekChange}/>
         )}
-        <Outlet context={{ currentMonday, currentSunday: calculateCurrentSunday(currentMonday), dietDays: data.days }}/>
+        <Outlet context={{ currentMonday, currentSunday, dietDays: days }}/>
       </>
   );
 }

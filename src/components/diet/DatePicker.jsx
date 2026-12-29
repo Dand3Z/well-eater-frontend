@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
 import classes from "./DatePicker.module.css";
-import {formatDate} from '../../util/date.js';
+import {formatDate, parseDate} from '../../util/date.js';
 
 function DatePicker({ currentMonday, currentSunday, onClick }) {
 
     const updateWeekDisplay = () => {
-        return `${formatDate(new Date(currentMonday))} - ${formatDate(new Date(currentSunday))}`;
+        return `${formatDate(parseDate(currentMonday))} - ${formatDate(parseDate(currentSunday))}`;
     };
 
     return (

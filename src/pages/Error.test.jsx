@@ -15,7 +15,7 @@ it.each([
   localStorage.setItem('expiration', new Date(Date.now() + 60_000).toISOString());
   server.use(http.get('http://localhost:8080/api/user/diet-day/get/by-date', response));
 
-  const router = createMemoryRouter([{ id: 'root', path: '/', loader: loadDiet, element: null, errorElement: <ErrorPage /> }]);
+  const router = createMemoryRouter([{ id: 'root', path: '/diet/:date', loader: loadDiet, element: null, errorElement: <ErrorPage /> }], { initialEntries: ['/diet/2026-12-28'] });
   render(<RouterProvider router={router} />);
 
   expect(await screen.findByText(message)).toBeVisible();
