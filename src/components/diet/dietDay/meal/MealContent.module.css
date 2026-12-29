@@ -16,7 +16,7 @@
     display: block;
 }
 .mealContainer {
-    width: 40rem;
+    max-width: 40rem;
     background-color: #fff5ea;
     box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
     margin: 1rem auto 3rem auto;
@@ -34,7 +34,7 @@
 }
 
 .mealHeader h3 {
-    font-size: 1.6rem;
+    font-size: var(--text-3xl);
 }
 
 .foods {
@@ -67,11 +67,11 @@
 }
 
 .foodName h4{
-    font-size: 1.3rem;
+    font-size: var(--text-2xl);
 }
 
 .foodName p {
-    font-size: 1.2rem;
+    font-size: var(--text-xl);
 }
 
 .macros {
@@ -142,7 +142,7 @@
 }
 
 .categoryHeading {
-    font-size: 1.1rem;
+    font-size: var(--text-lg);
 }
 
 .icon {
@@ -163,7 +163,7 @@
     height: 2.4rem;
     width: 2.4rem;
     border: none;
-    font-size: 1.1rem;
+    font-size: var(--text-lg);
     border-radius: 50%;
     background-color: #ffe8cc;
     transition: all 0.3s;

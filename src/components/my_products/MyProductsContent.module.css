@@ -32,7 +32,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    font-size: 1.3rem;
+    font-size: var(--text-2xl);
     text-align: center;
     overflow: hidden;
 }
@@ -46,7 +46,7 @@
 }
 
 .productDescription {
-    font-size: 0.85rem;
+    font-size: var(--text-xs);
     display: flex;
     align-items: center;
     justify-content: center;

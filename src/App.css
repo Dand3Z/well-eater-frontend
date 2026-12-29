@@ -1,6 +1,7 @@
 .main-container{
-    width: 80rem;
+    max-width: calc(var(--content-width) + 2 * var(--page-gutter));
     margin: auto;
+    padding-inline: var(--page-gutter);
 }
 button:disabled {
     opacity: 0.6;

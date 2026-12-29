@@ -1,4 +1,4 @@
 .chartContainer {
-    width: 25rem;
-    height: 25rem;
+    width: min(25rem, 100%);
+    aspect-ratio: 1;
 }

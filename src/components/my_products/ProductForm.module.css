@@ -11,7 +11,7 @@
 .heading {
     display: flex;
     justify-content: center;
-    font-size: 1.4rem;
+    font-size: var(--text-2xl);
 }
 
 .formGroup {
@@ -23,7 +23,7 @@
 
 .description {
     margin: 0.4rem 0 0.3rem 0;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
 }
 
 .form {
@@ -120,11 +120,11 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 1.1rem;
+    font-size: var(--text-lg);
 }
 
 .errorDesc {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: #e8590c;
     margin-left: 0.1rem
 }

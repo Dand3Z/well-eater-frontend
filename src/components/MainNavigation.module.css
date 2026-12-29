@@ -2,20 +2,27 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin: auto;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding-block: var(--space-md);
 }
 
 .list {
     display: flex;
-    gap: 2rem;
-    padding: 3rem 4.8rem;
-    border-radius: 3rem;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-xl);
+}
+
+@media (min-width: 64rem) {
+    .list {
+        padding: var(--space-xl) 4.8rem;
+    }
 }
 
 .list a {
     text-decoration: none;
     color: #000000;
-    font-size: 1.5rem;
+    font-size: var(--text-3xl);
     font-weight: bold;
 }
 
@@ -39,7 +46,7 @@
 .auth a,
 .auth form{
     text-decoration: none;
-    font-size: 1.2rem;
+    font-size: var(--text-xl);
     color: #000000;
     font-weight: bold;
     cursor: pointer;
