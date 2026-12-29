@@ -3,7 +3,6 @@ import classes from './FindAndEditForm.module.css';
 import {useRef, useState} from "react";
 import ProductResults from "../general/ProductResults.jsx";
 import {useProductSearch} from "../../util/useProductSearch.js";
-import {Form} from "react-router-dom";
 import ProductForm from "../my_products/ProductForm.jsx";
 import ActionModal from "./ActionModal.jsx";
 
@@ -38,19 +37,14 @@ function FindAndEditForm({ onSaved }) {
     };
 
     return (
-        <div>
-            <div>
-                <div className={classes.formLabel}>
-                    <h3 className={classes.heading}>{`Znajdź i ${currentAction === 'EDIT' ? 'edytuj' : 'usuń'} produkt`}</h3>
-                    <button className={classes.changeActionBtn} type={'button'} onClick={() => setCurrentAction(
-                        currentAction === 'EDIT' ? 'DELETE' : 'EDIT')}>
-                        {currentAction === 'EDIT' ? 'Zmień na usuwanie' : 'Zmień na edycję'}
-                    </button>
-                </div>
-
+        <section>
+            <div className={classes.header}>
+                <h2>{`Znajdź i ${currentAction === 'EDIT' ? 'edytuj' : 'usuń'} produkt`}</h2>
+                <button type="button" onClick={() => setCurrentAction(currentAction === 'EDIT' ? 'DELETE' : 'EDIT')}>
+                    {currentAction === 'EDIT' ? 'Zmień na usuwanie' : 'Zmień na edycję'}
+                </button>
             </div>
-
-            <Form onSubmit={(e) => e.preventDefault()} className={classes.form}>
+            <div className={classes.search}>
                 <input
                     ref={searchInput}
                     type="text"
@@ -62,8 +56,8 @@ function FindAndEditForm({ onSaved }) {
                 />
                 <ProductResults search={search} onSelect={handleSelectFood}
                                 notFoundText="Nie znaleziono produktu"/>
-            </Form>
-            {confirmation && <p role="status">{confirmation}</p>}
+                {confirmation && <p role="status">{confirmation}</p>}
+            </div>
             {showEditForm && (
                 <ProductForm
                     product={selectedFood}
@@ -78,7 +72,7 @@ function FindAndEditForm({ onSaved }) {
                     onCancel={() => setShowDeleteForm(false)}
                 />
             )}
-        </div>
+        </section>
     )
 }
 

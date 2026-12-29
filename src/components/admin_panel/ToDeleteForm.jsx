@@ -8,6 +8,18 @@ import {categoryMapper, typeMapper, unitMapperForProductForm} from "../../util/n
 import ActionModal from "./ActionModal.jsx";
 import ProductForm from "../my_products/ProductForm.jsx";
 
+const COLUMNS = [
+    ['ID', (product) => product.id],
+    ['Nazwa', (product) => product.name],
+    ['Kategoria', (product) => categoryMapper(product.category)],
+    ['Typ', (product) => typeMapper(product.type)],
+    ['Jednostka', (product) => unitMapperForProductForm(product.unit)],
+    ['Węglowodany', (product) => product.macros.carbs],
+    ['Tłuszcze', (product) => product.macros.fats],
+    ['Białka', (product) => product.macros.proteins],
+    ['Kcal', (product) => product.macros.kcal],
+];
+
 function ToDeleteForm({ pages }) {
     const [currentProduct, setCurrentProduct] = useState(null);
     const [showActionModal, setShowActionModal] = useState(false);
@@ -31,42 +43,33 @@ function ToDeleteForm({ pages }) {
 
     return (
         <>
-            <h3>Produkty do usunięcia</h3>
-            <table className={classes.table}>
-                <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Nazwa</th>
-                    <th>Kategoria</th>
-                    <th>Typ</th>
-                    <th>Jednostka</th>
-                    <th>Węglowodany</th>
-                    <th>Tłuszcze</th>
-                    <th>Białka</th>
-                    <th>Kcal</th>
-                    <th>Akcje</th>
-                </tr>
-                </thead>
-                <tbody>
-                {pages.products.map((product) => (
-                    <tr key={product.id} className={classes.tableItem}>
-                        <td>{product.id}</td>
-                        <td>{product.name}</td>
-                        <td>{categoryMapper(product.category)}</td>
-                        <td>{typeMapper(product.type)}</td>
-                        <td>{unitMapperForProductForm(product.unit)}</td>
-                        <td>{product.macros.carbs}</td>
-                        <td>{product.macros.fats}</td>
-                        <td>{product.macros.proteins}</td>
-                        <td>{product.macros.kcal}</td>
-                        <td className={classes.actionBtns}>
-                            <button className={classes.actionBtn} type={"button"} onClick={() => handleKeepActionClick(product)}>Zachowaj</button>
-                            <button className={classes.actionBtn} type={"button"} onClick={() => handleDeleteActionClick(product)}>Usuń</button>
-                        </td>
+            <h2>Produkty do usunięcia</h2>
+            {pages.products.length === 0 ? <p>Brak zgłoszonych produktów.</p> : (
+                // Explicit roles, because some browsers forget them when a table is displayed as cards.
+                <table role="table" className={classes.table}>
+                    <thead role="rowgroup">
+                    <tr role="row">
+                        {COLUMNS.map(([label]) => <th role="columnheader" key={label}>{label}</th>)}
+                        <th role="columnheader">Akcje</th>
                     </tr>
-                ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody role="rowgroup">
+                    {pages.products.map((product) => (
+                        <tr role="row" key={product.id}>
+                            {COLUMNS.map(([label, getValue]) => (
+                                <td role="cell" key={label} data-label={label}><span>{getValue(product)}</span></td>
+                            ))}
+                            <td role="cell">
+                                <div className={classes.actions}>
+                                    <button type="button" onClick={() => handleKeepActionClick(product)}>Zachowaj</button>
+                                    <button type="button" onClick={() => handleDeleteActionClick(product)}>Usuń</button>
+                                </div>
+                            </td>
+                        </tr>
+                    ))}
+                    </tbody>
+                </table>
+            )}
             <RequestError error={pages.error}/>
             <PageButtons isFirstPage={pages.isFirstPage} isLastPage={pages.isLastPage}
                          onPrevious={pages.previousPage} onNext={pages.nextPage}/>

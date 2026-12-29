@@ -113,7 +113,7 @@ it('confirms a change of a found product and refreshes the reported ones', async
   await user.type(screen.getByLabelText('Nazwa'), 'Jogurt grecki');
   await user.click(screen.getByRole('button', { name: 'Zapisz' }));
   expect(await screen.findByRole('status')).toHaveTextContent('Zapisano zmiany produktu');
-  expect(await screen.findByText('Jogurt grecki', { selector: 'td' })).toBeVisible();
+  expect(await screen.findByText('Jogurt grecki', { selector: 'td span' })).toBeVisible();
 });
 
 it('explains a failed save in the form and hides the message during the next attempt', async () => {

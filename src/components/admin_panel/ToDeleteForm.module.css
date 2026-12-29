@@ -1,54 +1,117 @@
-.table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-.table th {
-    padding-top: 12px;
-    padding-bottom: 12px;
-    color: white;
-    text-align: center;
-}
-
-.table td {
-    text-align: left;
-}
-
-.table th,
-.table td {
-    border: 1px solid #ddd;
-    padding: 8px;
-}
-
-.table tr:nth-child(even) {
-    background-color: #f9f9f9;
-}
-
-.table tr:hover {
-    background-color: #f1f1f1;
-}
-
-.table th {
-    padding-top: 12px;
-    padding-bottom: 12px;
-    background-color: #4CAF50;
-    color: white;
-}
-
-.actionBtns {
+.actions {
     display: flex;
-    gap: 0.2rem;
-    justify-content: center;
-    align-items: center;
+    width: 100%;
+    gap: var(--space-sm);
 }
 
-.actionBtn{
-    padding: 0.2rem 0.4rem;
-    cursor: pointer;
-    font: inherit;
-    border: none;
-    box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px, #e6d7c6 0px 0px 0px 1px;
+.actions button {
+    flex: 1;
+    min-height: var(--touch-target);
+    padding-inline: var(--space-sm);
+    border: 1px solid #e6d7c6;
     border-radius: 0.25rem;
     background-color: #ffe8cc;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
 }
 
+.actions button:hover {
+    background-color: #ffd8a8;
+}
+
+/* Up to the desktop every row is a card, with names of the columns next to the values. */
+.table,
+.table tbody {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+}
+
+.table thead {
+    /* Hidden from the eyes, but not from screen readers. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.table tbody tr {
+    display: grid;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    border-radius: 0.5rem;
+    background-color: white;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+}
+
+.table td {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: 0;
+}
+
+/* Only a name may be one long word; numbers and buttons stay whole. */
+.table td[data-label="Nazwa"] {
+    overflow-wrap: anywhere;
+}
+
+.table td[data-label]::before {
+    /* Read with the header of the column, so without an alternative text. */
+    content: attr(data-label) / "";
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+@media (min-width: 48rem) {
+    .table tbody {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 64rem) {
+    .table {
+        display: table;
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .table thead {
+        display: table-header-group;
+        position: static;
+        clip-path: none;
+    }
+
+    .table tbody {
+        display: table-row-group;
+    }
+
+    .table tbody tr {
+        display: table-row;
+        background-color: transparent;
+        box-shadow: none;
+    }
+
+    .table tbody tr:nth-child(even) {
+        background-color: #f1f1f1;
+    }
+
+    .table th,
+    .table td {
+        display: table-cell;
+        padding: var(--space-sm);
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    .table th {
+        background-color: #2b7a30;
+        color: white;
+    }
+
+    .table td[data-label]::before {
+        content: none;
+    }
+}

@@ -9,6 +9,7 @@ function AdminView({ initData, loadPageFunc }) {
 
     return (
         <>
+            <h1>Panel administratora</h1>
             <ToDeleteForm pages={pages} />
             <FindAndEditForm onSaved={pages.refresh} />
         </>
