@@ -3,54 +3,93 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: var(--space-md);
     padding-block: var(--space-md);
 }
 
-.list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md) var(--space-xl);
-}
-
-@media (min-width: 64rem) {
-    .list {
-        padding: var(--space-xl) 4.8rem;
-    }
-}
-
-.list a {
-    text-decoration: none;
-    color: #000000;
-    font-size: var(--text-3xl);
-    font-weight: bold;
-}
-
-.list a:hover,
-.list a.active {
-    color: #f0be39;
-    transition: all 0.3s;
-}
-
+.menuButton,
 .auth {
-    padding: 1rem;
-    background-color: #f0be39;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: var(--touch-target);
+    padding: var(--space-xs) var(--space-md);
+    border: none;
     border-radius: 1rem;
-    transition: all 1s;
-}
-
-.auth:hover {
-    background-color: #ffd43b;
-}
-
-.auth a,
-.auth form{
-    text-decoration: none;
+    color: inherit;
+    font: inherit;
     font-size: var(--text-xl);
-    color: #000000;
     font-weight: bold;
+    text-decoration: none;
     cursor: pointer;
 }
 
+.menuButton {
+    background-color: var(--color-gray-200);
+}
 
+.auth {
+    background-color: var(--color-primary);
+    transition: background-color 0.3s;
+}
 
+.auth:hover {
+    background-color: var(--color-secondary);
+}
+
+.links {
+    display: none;
+    /* Below the row with both buttons. */
+    order: 1;
+    width: 100%;
+    padding-top: var(--space-sm);
+}
+
+.links.open {
+    display: block;
+}
+
+.list a {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding-inline: var(--space-sm);
+    border-left: 0.25rem solid transparent;
+    color: inherit;
+    font-size: var(--text-xl);
+    font-weight: bold;
+    text-decoration: none;
+    transition: border-color 0.3s;
+}
+
+.list a:hover,
+.list a:global(.active) {
+    border-color: var(--color-primary);
+}
+
+@media (min-width: 64rem) {
+    .header {
+        padding-block: var(--space-xl);
+    }
+
+    .menuButton {
+        display: none;
+    }
+
+    .links {
+        display: block;
+        order: 0;
+        width: auto;
+        padding-top: 0;
+    }
+
+    .list {
+        display: flex;
+        gap: var(--space-lg);
+    }
+
+    .list a {
+        border-left: none;
+        border-bottom: 0.25rem solid transparent;
+        font-size: var(--text-2xl);
+    }
+}

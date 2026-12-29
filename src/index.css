@@ -51,6 +51,8 @@
    *   @media (min-width: 48rem)  tablet, 768 px
    *   @media (min-width: 64rem)  desktop, 1024 px
    */
+  /* The smallest comfortable height of a button or link on a phone. */
+  --touch-target: 2.75rem;
   --content-width: 80rem;
   --page-gutter: clamp(0.75rem, 3vw, 2rem);
 }

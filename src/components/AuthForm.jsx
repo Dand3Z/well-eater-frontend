@@ -28,33 +28,35 @@ function AuthForm() {
     return (
         <>
             {infoVisible && success && (
-                <div className={`${classes.popup} ${classes.successPopup}`}>
+                <div role="status" className={`${classes.popup} ${classes.successPopup}`}>
                     Rejestracja zakończona sukcesem! Możesz teraz zalogować się do systemu
                 </div>
             )}
             {infoVisible && expired && !actionData?.error && (
-                <div className={`${classes.popup} ${classes.errorPopup}`}>
+                <div role="alert" className={`${classes.popup} ${classes.errorPopup}`}>
                     Twoja sesja wygasła. Zaloguj się ponownie
                 </div>
             )}
             {errorVisible && actionData?.error && (
-                <div className={`${classes.popup} ${classes.errorPopup}`}>
+                <div role="alert" className={`${classes.popup} ${classes.errorPopup}`}>
                     {actionData.error}
                 </div>
             )}
             <Form method="post" className={classes.form}>
-                <h2 className={classes.heading}>Autoryzacja</h2>
+                <h1 className={classes.heading}>{isLogin ? 'Witaj ponownie' : 'Nowe konto'}</h1>
                 <p>
                     <label htmlFor="username">Nazwa użytkownika</label>
-                    <input id="username" type="text" name="username" onChange={handleChange} required/>
+                    <input id="username" type="text" name="username" autoComplete="username" autoCapitalize="none"
+                           aria-describedby="username-error" onChange={handleChange} required/>
                     {values.username !== null && errors.username && (
-                        <span className={classes.errorDesc}>{errors.username}</span>)}
+                        <span id="username-error" className={classes.errorDesc}>{errors.username}</span>)}
                 </p>
                 <p>
                     <label htmlFor="password">Hasło</label>
-                    <input id="password" type="password" name="password" onChange={handleChange} required/>
+                    <input id="password" type="password" name="password" autoComplete={isLogin ? 'current-password' : 'new-password'}
+                           aria-describedby="password-error" onChange={handleChange} required/>
                     {values.password !== null && errors.password && (
-                        <span className={classes.errorDesc}>{errors.password}</span>)}
+                        <span id="password-error" className={classes.errorDesc}>{errors.password}</span>)}
                 </p>
                 <div className={classes.actions}>
                     <Link to={`?action=${isLogin ? 'signup' : 'login'}`}>

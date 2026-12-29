@@ -1,16 +1,7 @@
 import { expect, test } from '@playwright/test';
+import { logInAsNewUser } from './users.js';
 
-test.beforeEach(async ({ page }) => {
-  const user = `dialog${Date.now()}`;
-  await page.goto('/auth?action=signup');
-  for (const button of ['Zarejestruj się', 'Zaloguj się']) {
-    await page.getByLabel('Nazwa użytkownika').fill(user);
-    await page.getByLabel('Hasło').fill('test-password');
-    await page.getByRole('button', { name: button }).click();
-    await expect(page.getByText('Rejestracja zakończona sukcesem!')).toBeVisible({ visible: button === 'Zarejestruj się' });
-  }
-  await expect(page).toHaveURL(/\/diet\//);
-});
+test.beforeEach(({ page }) => logInAsNewUser(page));
 
 test('a product is added to a meal and removed with the keyboard only', async ({ page }) => {
   await page.getByRole('button', { name: /zainicjalizować/ }).first().click();
