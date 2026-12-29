@@ -1,13 +1,15 @@
 import { expect } from '@playwright/test';
 
 /** Links, buttons and fields smaller than a finger. */
-export const tooSmall = (container) => container.evaluate((element) => [...element.querySelectorAll('a, button, input, select')]
+export const tooSmall = (container) => container.evaluate((element) => [...element.querySelectorAll('a, button, input:not([type=hidden]), select')]
   .map((control) => ({ name: control.textContent || control.getAttribute('aria-label') || control.id, box: control.getBoundingClientRect() }))
   .filter(({ box }) => box.width < 44 || box.height < 44)
   .map(({ name, box }) => `${name} ${Math.round(box.width)}x${Math.round(box.height)}`));
 
 /** Cards that stick out of their list, and anything that sticks out of its card. */
 const sticksOut = (page) => page.getByRole('main').evaluate((main) => [...main.querySelectorAll('li, li *')]
+  // Hidden fields of forms have no box.
+  .filter((element) => element.getClientRects().length > 0)
   .filter((element) => {
     const card = element.parentElement.closest('li, ul').getBoundingClientRect();
     const box = element.getBoundingClientRect();

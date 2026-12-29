@@ -17,7 +17,11 @@ export default defineConfig({
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
-  projects: [{ name: 'desktop', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
+    // A touch screen; the other tests set the size of the screen on their own.
+    { name: 'phone', testMatch: /(smoke|journey)\.spec\.js$/, use: { ...devices['Pixel 7'] } },
+  ],
   // Dedicated ports and no reuse, so tests never run against a developer's own instance.
   webServer: [
     {
