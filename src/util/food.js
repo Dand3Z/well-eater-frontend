@@ -3,6 +3,16 @@ export function calculateMacro(macroValue, amount) {
     return roundResult(value);
 }
 
+/** All four values of the given amount. */
+export function calculateMacros(macros, amount) {
+    return {
+        carbs: calculateMacro(macros.carbs, amount),
+        fats: calculateMacro(macros.fats, amount),
+        proteins: calculateMacro(macros.proteins, amount),
+        kcal: calculateMacro(macros.kcal, amount),
+    };
+}
+
 function roundResult(value) {
     return Math.round(value * 100) / 100.0;
 }

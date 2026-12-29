@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import Dialog from "../../../general/Dialog.jsx";
 import RequestError from "../../../general/RequestError.jsx";
 import {mealFoodType} from "../../../../util/propTypes.js";
-import classes from './DeleteFoodForm.module.css';
+import classes from './FoodForm.module.css';
 import {Form} from "react-router-dom";
 import {useSaving} from "../../../../util/useSaving.js";
 
@@ -17,8 +17,10 @@ function DeleteFoodForm({ food, onSubmit, onCancel }) {
         <Dialog title={`Usuń produkt: ${food.name}`} onClose={onCancel} locked={isSaving}>
             <Form onSubmit={handleSubmit} className={classes.form}>
                 <RequestError error={error}/>
-                <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving}>Usuń</button>
-                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} data-autofocus onClick={onCancel} disabled={isSaving}>Anuluj</button>
+                <div className={classes.actions}>
+                    <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving}>Usuń</button>
+                    <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} data-autofocus onClick={onCancel} disabled={isSaving}>Anuluj</button>
+                </div>
             </Form>
         </Dialog>
     )

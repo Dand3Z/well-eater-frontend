@@ -55,7 +55,7 @@ it.each([['Edytuj', 'Zapisz', 'PATCH'], ['Usuń', 'Usuń', 'DELETE']])('sends %s
 
 it('adds a selected product once', async () => {
   const user = show([]);
-  await user.click(button('+'));
+  await user.click(button('+ Dodaj produkt'));
   await user.type(screen.getByPlaceholderText('Wyszukaj produkt'), 'jogurt{Enter}');
   expect(button('Zapisz')).toBeDisabled();
   await user.click(await screen.findByText(yogurt.name));
@@ -74,7 +74,7 @@ it.each([
   [HttpResponse.error(), 'Nie udało się połączyć z serwerem'],
 ])('explains why a product was not added', async (response, message) => {
   const user = show([]);
-  await user.click(button('+'));
+  await user.click(button('+ Dodaj produkt'));
   await user.type(screen.getByPlaceholderText('Wyszukaj produkt'), 'jogurt');
   await user.click(await screen.findByText(yogurt.name));
   await user.clear(screen.getByRole('spinbutton'));

@@ -1,0 +1,152 @@
+/* Shared by adding, editing and removing a product of a meal. */
+.form {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.form p {
+    margin: 0;
+}
+
+.field label {
+    display: block;
+    margin-bottom: var(--space-xs);
+}
+
+.form input {
+    width: 100%;
+    min-height: var(--touch-target);
+    padding: var(--space-sm);
+    border: 1px solid #f0be39;
+    border-radius: 0.25rem;
+    background-color: #fffdfc;
+    /* Phones zoom in on fields with smaller text. */
+    font: inherit;
+}
+
+.searchResults {
+    max-height: 50dvh;
+    overflow-y: auto;
+    border: 1px solid #f0be39;
+    border-radius: 0.5rem;
+    background: white;
+}
+
+.searchResults button {
+    width: 100%;
+    min-height: var(--touch-target);
+    padding: var(--space-sm);
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+
+.searchResults button:hover {
+    background: #fff4e6;
+}
+
+.pageBtns {
+    display: flex;
+    justify-content: space-between;
+}
+
+.pageBtn {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    border: none;
+    border-radius: 0.5rem;
+    background-color: var(--color-primary);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.pageBtn:hover {
+    background-color: var(--color-secondary);
+}
+
+.nextPageBtn {
+    margin-left: auto;
+}
+
+.selectedFood {
+    font-weight: bold;
+}
+
+.stats {
+    padding: var(--space-sm);
+    border: 0.2rem dotted rgba(153, 143, 132, 0.34);
+    border-radius: 1rem;
+}
+
+.highlighted {
+    border-color: #ffa94d;
+}
+
+.form .statsTitle {
+    margin-bottom: var(--space-sm);
+    text-align: center;
+}
+
+.statsValues {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: space-between;
+    gap: var(--space-sm);
+    font-size: var(--text-sm);
+}
+
+/* At the bottom of the dialog, in the reach of a thumb, also when the content scrolls. */
+.actions {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: auto;
+    padding-block: var(--space-sm);
+    background-color: #fffaf5;
+}
+
+.actionBtn {
+    flex: 1;
+    min-height: var(--touch-target);
+    border: 1px solid #e6d7c6;
+    border-radius: 0.25rem;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.saveBtn {
+    background-color: #ffd8a8;
+}
+
+.saveBtn:hover {
+    background-color: #ffc078;
+}
+
+.cancelBtn {
+    background-color: inherit;
+}
+
+.cancelBtn:hover {
+    background-color: #fff4e6;
+}
+
+@media (min-width: 48rem) {
+    .statsValues {
+        grid-template-columns: repeat(4, 1fr);
+        font-size: var(--text-md);
+    }
+
+    .statsValues p {
+        display: grid;
+        justify-items: center;
+        gap: var(--space-sm);
+    }
+}

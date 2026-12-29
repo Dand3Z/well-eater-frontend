@@ -93,12 +93,12 @@ const iconsSelector = {
   }
 };
 
-const Icon = ({ type, value, className }) => {
+const Icon = ({ type, value, className, label = '' }) => {
   const icons = iconsSelector[type].icons;
   const typePath = iconsSelector[type].path;
   const valuePath = icons[value];
   const fullPath = `${typePath}${valuePath}`;
-  return <img className={classes[className]} src={fullPath} alt={value} />;
+  return <img className={classes[className]} src={fullPath} alt={label} />;
 };
 
 export default Icon;
@@ -106,5 +106,7 @@ export default Icon;
 Icon.propTypes = {
     type: PropTypes.oneOf(Object.keys(iconsSelector)).isRequired,
     value: PropTypes.string.isRequired,
-    className: PropTypes.string
+    className: PropTypes.string,
+    /** Only for an icon without a text next to it. */
+    label: PropTypes.string
 };

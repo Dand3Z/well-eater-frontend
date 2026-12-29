@@ -1,36 +1,22 @@
-.dayContainer {
-    margin-top: 1.2rem;
-    display: grid;
-    grid-template-columns: repeat(11, 1fr);
-    column-gap: 0.5rem;
-    row-gap: 3rem;
-}
-
-.backward {
-    padding: 0.3rem;
-    border-radius: 1rem;
-    background-color: #f0be39;
-    transition: all 0.3s;
-}
-
-.backward:hover {
-    background-color: #ffd43b;
-}
-
-.dayHeader {
+.meals {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-block: var(--space-lg) var(--space-2xl);
 }
 
-.dayHeader a {
-    margin: auto 0;
+.meals li {
+    flex: 0 1 100%;
 }
 
-.totalStats{
-    display: flex;
-    gap: 0.6rem;
-}
+@media (min-width: 48rem) {
+    .meals {
+        gap: var(--space-xl);
+    }
 
-.totalStats p {
-    display: block;
+    /* Two meals in a row on a tablet, three on a wide screen. */
+    .meals li {
+        flex-basis: 18rem;
+    }
 }

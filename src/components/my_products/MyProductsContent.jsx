@@ -3,7 +3,7 @@ import RequestError from "../general/RequestError.jsx";
 import {productPageType} from "../../util/propTypes.js";
 import {useState} from "react";
 import classes from './MyProductsContent.module.css';
-import {unitMapperForDescription} from "../../util/nameMappers.js";
+import {categoryMapper, unitMapperForDescription} from "../../util/nameMappers.js";
 import {useProductPages} from "../../util/useProductPages.js";
 import ProductForm from "./ProductForm.jsx";
 import DeleteProductForm from "./DeleteProductForm.jsx";
@@ -41,7 +41,7 @@ function MyProductsContent({ initData, loadPageFunc }) {
                     <li className={`${classes.listItem} ${classes.productItem}`} key={product.id}>
                         <div className={classes.productHeader}>
                             <p>{product.name}</p>
-                            {product.category !== 'OTHER' && <Icon className={'smallIcon'} type={'CATEGORY'} value={product.category}/>}
+                            {product.category !== 'OTHER' && <Icon className={'smallIcon'} type={'CATEGORY'} value={product.category} label={categoryMapper(product.category)}/>}
                         </div>
                         <div className={classes.macros}>
                             <p className={classes.productDescription}>
