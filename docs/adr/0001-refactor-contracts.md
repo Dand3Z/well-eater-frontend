@@ -22,7 +22,7 @@ Migracja: nowe nullable pola → backfill → zapis i odczyt snapshotów → zat
 
 archived jest niezależnym statusem od toDelete (zgłoszenia do moderacji). Zgłoszenie nie niszczy historii. Zachowujemy obecne wykluczanie zgłoszeń z listy dostępnych produktów i ujednolicamy je dla wszystkich filtrów. Administrator może odrzucić zgłoszenie lub zarchiwizować produkt. Archiwizacja jest idempotentna: ponowienie daje 204. Nie usuwamy rekordów produktu ani jego historycznych użyć.
 
-Dotychczasowy DELETE /api/admin/food/delete/{foodId} wykonuje archiwizację i zwraca 204 bez body. Nieistniejący identyfikator daje 404. Nowe dodanie produktu archived lub toDelete do posiłku daje 409 PRODUCT_UNAVAILABLE; stare pozycje pozostają czytelne i edytowalne ilościowo. Kontrola statusu i zapis odbywają się w jednej transakcji; implementacja musi uwzględnić równoległą archiwizację.
+Dotychczasowy DELETE /api/admin/food/delete/{foodId} wykonuje archiwizację i zwraca 204 bez body. Nieistniejący identyfikator daje 404. Nowe dodanie produktu archived lub toDelete do posiłku daje 409 PRODUCT_UNAVAILABLE; stare pozycje pozostają czytelne i edytowalne ilościowo. Zmiana, zgłoszenie lub przywrócenie produktu archived także daje 409 PRODUCT_UNAVAILABLE; nadal można go odczytać po identyfikatorze. Kontrola statusu i zapis odbywają się w jednej transakcji; implementacja musi uwzględnić równoległą archiwizację.
 
 Odpowiedź produktu może otrzymać addytywne archived; nie zmieniamy istniejącej paginacji ani nazw pól. Status moderacji nie jest ujawniany publicznie w tej serii. Przywracanie archiwum pozostaje poza zakresem.
 
