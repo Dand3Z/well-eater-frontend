@@ -3,27 +3,19 @@ import {Form, Link, useActionData, useNavigation, useSearchParams} from "react-r
 import {useEffect, useRef, useState} from "react";
 
 function AuthForm() {
-    const [isSubmitActive, setIsSubmitActive] = useState(false);
     const [popupErrorMessage, setPopupErrorMessage] = useState("");
     const [popupSuccessMessage, setPopupSuccessMessage] = useState("");
     const actionData = useActionData();
     const timerRef = useRef(null);
     const successTimerRef = useRef(null);
-    const [validations, setValidations] = useState({
-        'username': {
-            isValid: false,
-            hiddenMessage: true
-        },
-        'password': {
-            isValid: false,
-            hiddenMessage: true
-        },
-    });
+    const [values, setValues] = useState({username: null, password: null});
 
     const navigation = useNavigation();
     const [searchParams] = useSearchParams();
-    const isLogin = searchParams.get('action') === 'login';
+    const isLogin = searchParams.get('action') !== 'signup';
     const isSubmitting = navigation.state === 'submitting';
+    const errors = isLogin ? validateLogin(values) : validateSignup(values);
+    const isSubmitActive = !errors.username && !errors.password;
 
     useEffect(() => {
         if (actionData?.error) {
@@ -43,28 +35,9 @@ function AuthForm() {
         return () => clearTimeout(successTimerRef.current);
     }, [searchParams]);
 
-    function isValidFormField(type, value) {
-        const result = value !== undefined && value.length > 4;
-        setValidations((prevState) => {
-            const state = {
-                ...prevState,
-                [type]: {
-                    isValid: result,
-                    hiddenMessage: false
-                }
-            };
-            setIsSubmitActive(validateForm(state));
-            return state;
-        });
-    }
-
-    function validateForm(validations) {
-        for (let val in validations) {
-            if(!validations[val].isValid) {
-                return false;
-            }
-        }
-        return true;
+    function handleChange(event) {
+        const {name, value} = event.target;
+        setValues((previous) => ({...previous, [name]: value}));
     }
 
     return (
@@ -83,19 +56,15 @@ function AuthForm() {
                 <h2 className={classes.heading}>Autoryzacja</h2>
                 <p>
                     <label htmlFor="username">Nazwa użytkownika</label>
-                    <input id="username" type="text" name="username" onChange={(e) => {
-                        isValidFormField('username', e.target.value);
-                    }} required/>
-                    {!validations.username.hiddenMessage && !validations.username.isValid && (
-                        <span className={classes.errorDesc}>Pole zawiera nieprawidłową wartość / wpisano za mało znaków!</span>)}
+                    <input id="username" type="text" name="username" onChange={handleChange} required/>
+                    {values.username !== null && errors.username && (
+                        <span className={classes.errorDesc}>{errors.username}</span>)}
                 </p>
                 <p>
                     <label htmlFor="password">Hasło</label>
-                    <input id="password" type="password" name="password" onChange={(e) => {
-                        isValidFormField('password', e.target.value);
-                    }} required/>
-                    {!validations.password.hiddenMessage && !validations.password.isValid && (
-                        <span className={classes.errorDesc}>Pole zawiera nieprawidłową wartość / wpisano za mało znaków!</span>)}
+                    <input id="password" type="password" name="password" onChange={handleChange} required/>
+                    {values.password !== null && errors.password && (
+                        <span className={classes.errorDesc}>{errors.password}</span>)}
                 </p>
                 <div className={classes.actions}>
                     <Link to={`?action=${isLogin ? 'signup' : 'login'}`}>
@@ -111,3 +80,28 @@ function AuthForm() {
 }
 
 export default AuthForm;
+
+const REQUIRED = 'To pole jest wymagane';
+
+/** Older accounts may have shorter names and passwords. */
+function validateLogin({username, password}) {
+    return {
+        username: username?.trim() ? null : REQUIRED,
+        password: password ? null : REQUIRED,
+    };
+}
+
+/** The same rules as in the backend, where the password limit counts bytes. */
+function validateSignup({username, password}) {
+    const usernameLength = username?.trim().length ?? 0;
+    const errors = {username: null, password: null};
+    if (usernameLength < 5 || usernameLength > 50) {
+        errors.username = 'Nazwa musi mieć od 5 do 50 znaków';
+    }
+    if (!password?.trim() || password.length < 8) {
+        errors.password = 'Hasło musi mieć co najmniej 8 znaków';
+    } else if (new TextEncoder().encode(password).length > 72) {
+        errors.password = 'Hasło jest za długie';
+    }
+    return errors;
+}

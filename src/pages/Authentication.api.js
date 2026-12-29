@@ -29,7 +29,9 @@ export async function action({ request }) {
     }
 
     if (response.status === 400 && await isValidationProblem(response)) {
-        return { error: "Wpisz nazwę użytkownika i hasło" };
+        return { error: action === "signup"
+            ? "Nazwa użytkownika musi mieć od 5 do 50 znaków, a hasło co najmniej 8"
+            : "Wpisz nazwę użytkownika i hasło" };
     }
 
     // Backend 1.0 reports a taken username as 400, backend 2.0 as 409.

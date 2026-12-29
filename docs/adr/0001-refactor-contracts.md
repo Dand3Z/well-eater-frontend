@@ -12,7 +12,7 @@ Katalog produktów jest współdzielony. Dzisiejsza edycja i usunięcie produktu
 
 Pozycja posiłku zapisuje snapshot nazwy, kategorii, typu, jednostki i makro na 100 g lub 100 ml w chwili dodania. foodId pozostaje referencją do katalogu, mealFoodId identyfikuje wpis dziennika. DTO zachowuje obecne pola name, category, foodType, unit, amount, macros. Wszystkie te dane opisowe pochodzą ze snapshotu. Edycja katalogu wpływa wyłącznie na przyszłe dodania. Edycja ilości istniejącej pozycji korzysta z jej snapshotu; nie odświeża go z katalogu.
 
-amount musi być dodatnie; makro nieujemne. Brak liczby w request nie oznacza zera. Nazwa po trim ma 1–60 znaków. Wymagane są enumy i data; data mieści się w latach 1000–9999 (zakres typu DATE w MySQL), a enum podany jako numer to MALFORMED_REQUEST. Kody pól: REQUIRED, TOO_LONG, POSITIVE_REQUIRED, NOT_NEGATIVE_REQUIRED, INVALID. Limity dodatkowe można wprowadzić później jako jawne zmiany kontraktu.
+amount musi być dodatnie; makro nieujemne. Brak liczby w request nie oznacza zera. Nazwa po trim ma 1–60 znaków. Wymagane są enumy i data; data mieści się w latach 1000–9999 (zakres typu DATE w MySQL), a enum podany jako numer to MALFORMED_REQUEST. Kody pól: REQUIRED, TOO_SHORT, TOO_LONG, POSITIVE_REQUIRED, NOT_NEGATIVE_REQUIRED, INVALID. Limity dodatkowe można wprowadzić później jako jawne zmiany kontraktu.
 
 Sumujemy niezaokrąglone wartości pozycji, wynik odpowiedzi zaokrąglamy do dwóch miejsc, HALF_UP. Frontend może prezentować podgląd, ale backend jest źródłem sum. Średnia obejmuje utworzone dni, także puste; UI nazywa ją „średnią na aktywny dzień”. Pusty zakres zwraca zera, bez dzielenia przez zero. Nie zmieniamy w tej serii kształtu stats.stats.
 
@@ -38,6 +38,8 @@ Content-Type: application/problem+json. Pola: type (na razie about:blank), title
 - 500 INTERNAL_ERROR: nieoczekiwany błąd, ogólny komunikat i requestId.
 
 Błędne logowanie zawsze daje 401 INVALID_CREDENTIALS bez rozróżniania nieistniejącego konta i hasła. Konflikt rejestracji przechodzi z obecnego 400 na 409; frontend w okresie migracji rozumie oba statusy.
+
+Nowe konto (N11): nazwa po trim ma 5–50 znaków i jest zapisywana małymi literami, hasło ma co najmniej 8 znaków i najwyżej 72 bajty UTF-8. Logowanie nie sprawdza tych limitów, bo starsze konta mogą ich nie spełniać.
 
 ### Sesja
 
