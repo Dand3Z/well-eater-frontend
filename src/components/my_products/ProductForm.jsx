@@ -1,11 +1,10 @@
 import PropTypes from 'prop-types';
 import {productType} from "../../util/propTypes.js";
 import classes from './ProductForm.module.css';
-import {getAuthToken} from "../../util/auth.js";
-import {Form, json} from "react-router-dom";
+import {Form} from "react-router-dom";
 import {useState} from "react";
 import {categoryMapper, typeMapper, unitMapperForDescription, unitMapperForProductForm} from "../../util/nameMappers.js";
-import {getServerUrl} from "../../util/url.js";
+import {keepReportedProduct, saveProduct} from "../../api/products.js";
 
 function ProductForm({ product, onCancel, action }) {
     const [name, setName] = useState(product ? product.name : '');
@@ -41,8 +40,8 @@ function ProductForm({ product, onCancel, action }) {
     });
 
     const actionMap = {
-        'KEEP': keepAndEditFood,
-        'ADD_EDIT': addEditFood
+        'KEEP': keepReportedProduct,
+        'ADD_EDIT': saveProduct
     };
 
     const categories = [
@@ -194,50 +193,6 @@ function ProductForm({ product, onCancel, action }) {
 
 export default ProductForm;
 
-async function addEditFood(foodData, foodId = undefined) {
-    const token = getAuthToken();
-    const requestPath = foodId ? `update/${foodId}` : "create";
-
-    const response = await fetch(`${getServerUrl()}/api/user/food/${requestPath}`, {
-        method: foodId ? "PUT" : "POST",
-        headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(foodData),
-    });
-
-    if (!response.ok) {
-        throw json(
-            {message: "Error during adding / editing food"},
-            {status: 500}
-        );
-    } else {
-        return await response.json();
-    }
-}
-
-async function keepAndEditFood(foodData, foodId) {
-    const token = getAuthToken();
-
-    const response = await fetch(`${getServerUrl()}/api/admin/food/to-delete/unmark/${foodId}`, {
-        method: 'PUT',
-        headers: {
-            Authorization: `Bearer ${token}`,
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(foodData),
-    });
-
-    if (!response.ok) {
-        throw json(
-            {message: "Error during unmarking food"},
-            {status: 500}
-        );
-    } else {
-        return response.ok;
-    }
-}
 ProductForm.propTypes = {
     product: productType,
     onCancel: PropTypes.func.isRequired,

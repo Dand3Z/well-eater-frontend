@@ -1,34 +1,14 @@
-import {checkAuthLoader, checkRole, getAuthToken} from "../util/auth.js";
-import {json, redirect} from "react-router-dom";
-import {getServerUrl} from "../util/url.js";
+import {redirect} from "react-router-dom";
+import {getReportedProducts} from "../api/products.js";
+import {checkAuthLoader, checkRole} from "../util/auth.js";
 
-export async function loader() {
+export async function loader({ request }) {
     const authResult = checkAuthLoader();
-    if (authResult instanceof Response) {
+    if (authResult) {
         return authResult;
     }
-
     if (!checkRole('ROLE_ADMIN')) {
         return redirect('/');
     }
-    return await loadToDeleteProducts();
-}
-
-export async function loadToDeleteProducts(page = 0, size = 9) {
-    const token = getAuthToken();
-    const response = await fetch(`${getServerUrl()}/api/admin/food/get-all-to-delete?page=${page}&size=${size}`, {
-        method: 'GET',
-        headers: {
-            Authorization: `Bearer ${token}`,
-        }
-    });
-
-    if (!response.ok) {
-        throw json(
-            {message: "Error during searching foods"},
-            {status: 500}
-        );
-    } else {
-        return await response.json();
-    }
+    return getReportedProducts(undefined, undefined, request.signal);
 }

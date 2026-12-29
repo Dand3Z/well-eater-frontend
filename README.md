@@ -36,6 +36,10 @@ Aby otworzyć aplikację na telefonie w tej samej sieci, ustaw w `.env.developme
 
 Zmienne `VITE_*` są publiczne i trafiają do przeglądarki — nie umieszczaj tu haseł bazy ani prywatnych kluczy.
 
+### Zapytania do backendu
+
+Funkcje dla poszczególnych endpointów są w `src/api`, a wysyła je wyłącznie `request()` z `src/util/http.js`. Dodaje adres, token i kodowanie parametrów, obsługuje anulowanie przez `signal`, a każdą porażkę zamienia na `ApiError` z polskim komunikatem, statusem i kodem z ADR 0001. ESLint nie pozwala użyć `fetch` gdzie indziej.
+
 ## Sprawdzanie i build
 
 ```sh

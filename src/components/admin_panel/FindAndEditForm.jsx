@@ -1,6 +1,6 @@
 import classes from './FindAndEditForm.module.css';
 import {useEffect, useState} from "react";
-import {searchFoodBySubstring} from "../product_base/ProductsView.api.js";
+import {searchProducts} from "../../api/products.js";
 import {Form} from "react-router-dom";
 import ProductForm from "../my_products/ProductForm.jsx";
 import ActionModal from "./ActionModal.jsx";
@@ -18,7 +18,7 @@ function FindAndEditForm() {
 
     useEffect(() => {
         if (searchText.length > 2) {
-            searchFoodBySubstring(searchText, currentPage, 4)
+            searchProducts(searchText, currentPage, 4)
                 .then(results => {
                     setSearchResults(results.content);
                     setIsFirstPage(results.first);

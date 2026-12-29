@@ -5,12 +5,10 @@ import {Link} from "react-router-dom";
 import {categoryMapper, mealTypeMapper} from "../../../../util/nameMappers.js";
 import {useState} from "react";
 import EditFoodForm from "./EditFoodForm.jsx";
-import {editFoodAction} from "./EditFoodForm.api.js";
 import {calculateMacro} from "../../../../util/food.js";
 import DeleteFoodForm from "./DeleteFoodForm.jsx";
-import {deleteFoodAction} from "./DeleteFoodForm.api.js";
 import AddFoodForm from "./AddFoodForm.jsx";
-import {addFoodAction} from "./AddFoodForm.api.js";
+import {addFoodToMeal, changeFoodAmount, removeFoodFromMeal} from "../../../../api/diet.js";
 import Icon from "../../../general/ImportIcons.jsx";
 
 function MealContent( {...props } ) {
@@ -31,7 +29,7 @@ function MealContent( {...props } ) {
 
     async function handleEditSubmit(mealFoodId, newAmount) {
         try {
-            const newMealData = await editFoodAction(mealFoodId, newAmount);
+            const newMealData = await changeFoodAmount(mealFoodId, newAmount);
             sortFoodsInMeal(newMealData);
             setMealData(newMealData);
             setShowEditForm(false);
@@ -47,7 +45,7 @@ function MealContent( {...props } ) {
 
     async function handleDeleteSubmit(mealFoodId) {
         try {
-            const newMealData = await deleteFoodAction(mealFoodId);
+            const newMealData = await removeFoodFromMeal(mealFoodId);
             sortFoodsInMeal(newMealData);
             setMealData(newMealData);
             setShowDeleteForm(false);
@@ -62,7 +60,7 @@ function MealContent( {...props } ) {
 
     async function handleAddSubmit(mealId, foodId, amount) {
         try {
-            const newMealData = await addFoodAction(mealId, foodId, amount);
+            const newMealData = await addFoodToMeal(mealId, foodId, amount);
             sortFoodsInMeal(newMealData);
             setMealData(newMealData);
             setShowAddForm(false);

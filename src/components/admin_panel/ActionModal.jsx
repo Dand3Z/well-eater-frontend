@@ -1,14 +1,13 @@
 import PropTypes from 'prop-types';
 import {productType} from "../../util/propTypes.js";
 import classes from './ActionModal.module.css';
-import {Form, json} from "react-router-dom";
-import {getAuthToken} from "../../util/auth.js";
-import {getServerUrl} from "../../util/url.js";
+import {Form} from "react-router-dom";
+import {archiveProduct} from "../../api/products.js";
 
 function ActionModal({ product, onCancel, action }) {
 
     const actionMap = {
-        'DELETE': deleteFood
+        'DELETE': archiveProduct
     };
 
     const handleSubmit = async (e) => {
@@ -39,24 +38,6 @@ function ActionModal({ product, onCancel, action }) {
 
 export default ActionModal;
 
-async function deleteFood(foodId) {
-    const token = getAuthToken();
-    const response = await fetch(`${getServerUrl()}/api/admin/food/delete/${foodId}`, {
-        method: 'DELETE',
-        headers: {
-            Authorization: `Bearer ${token}`,
-        }
-    });
-
-    if (!response.ok) {
-        throw json(
-            {message: "Error during deleting food"},
-            {status: 500}
-        );
-    } else {
-        return response.ok;
-    }
-}
 ActionModal.propTypes = {
     product: productType.isRequired,
     onCancel: PropTypes.func.isRequired,

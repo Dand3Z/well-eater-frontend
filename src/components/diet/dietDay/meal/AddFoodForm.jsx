@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import {searchFoodBySubstring} from "./AddFoodForm.api.js";
+import {searchProducts} from "../../../../api/products.js";
 import classes from './AddFoodForm.module.css';
 import {Form} from "react-router-dom";
 import {useEffect, useState} from "react";
@@ -18,7 +18,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
 
     useEffect(() => {
         if (searchText.length > 2) {
-            searchFoodBySubstring(searchText, currentPage, 6)
+            searchProducts(searchText, currentPage, 6)
                 .then(results => {
                     setSearchResults(results.content);
                     setIsFirstPage(results.first);

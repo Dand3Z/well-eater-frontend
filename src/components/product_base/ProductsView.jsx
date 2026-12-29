@@ -1,4 +1,4 @@
-import {searchFoodBySubstring} from "./ProductsView.api.js";
+import {searchProducts} from "../../api/products.js";
 import classes from "./ProductsView.module.css";
 import {useEffect, useState} from "react";
 import {Form} from "react-router-dom";
@@ -14,7 +14,7 @@ function ProductsView() {
 
     useEffect(() => {
         if (searchText.length > 2) {
-            searchFoodBySubstring(searchText, currentPage, 6)
+            searchProducts(searchText, currentPage, 6)
                 .then(results => {
                     setSearchResults(results.content);
                     setIsFirstPage(results.first);

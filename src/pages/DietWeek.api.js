@@ -1,36 +1,18 @@
+import {createDay, getDays} from "../api/diet.js";
+import {checkAuthLoader} from "../util/auth.js";
 import {calculateCurrentMonday, calculateCurrentSunday} from "../util/date.js";
-import {json} from "react-router-dom";
-import {checkAuthLoader, getAuthToken} from "../util/auth.js";
-import {getServerUrl} from "../util/url.js";
 
-export async function loadDiet({ params }) {
-  const authResult = checkAuthLoader();
-  if (authResult instanceof Response) {
-    return authResult;
-  }
-
-  const date = params.date || new Date();
-  const currentMonday = calculateCurrentMonday(date);
-  const currentSunday = calculateCurrentSunday(currentMonday);
-  const token = getAuthToken();
-
-  const response = await fetch(`${getServerUrl()}/api/user/diet-day/get/by-date?startDate=${currentMonday}&endDate=${currentSunday}`, {
-    method: 'GET',
-    headers: {
-      Authorization: `Bearer ${token}`,
+export async function loadDiet({ params, request }) {
+    const authResult = checkAuthLoader();
+    if (authResult) {
+        return authResult;
     }
-  });
+    const currentMonday = calculateCurrentMonday(params.date || new Date());
+    const days = await getDays(currentMonday, calculateCurrentSunday(currentMonday), request.signal);
+    return { currentMonday, days };
+}
 
-  if (!response.ok) {
-    throw json(
-        {message: "Error getting diet"},
-        {status: 500}
-    );
-  } else {
-    const responseData = await response.json();
-    return {
-      currentMonday,
-      days: responseData
-    };
-  }
+export async function initDietDayAction({ request }) {
+    const formData = await request.formData();
+    return createDay(formData.get("date"));
 }
