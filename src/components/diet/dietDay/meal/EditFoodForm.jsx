@@ -1,15 +1,17 @@
 import PropTypes from 'prop-types';
+import Dialog from "../../../general/Dialog.jsx";
 import RequestError from "../../../general/RequestError.jsx";
 import {mealFoodType} from "../../../../util/propTypes.js";
 import classes from './EditFoodForm.module.css';
 import {Form} from "react-router-dom";
 import {useSaving} from "../../../../util/useSaving.js";
-import {useState} from "react";
+import {useId, useState} from "react";
 import {calculateMacro} from "../../../../util/food.js";
 import {unitMapperForDescription} from "../../../../util/nameMappers.js";
 
 function EditFoodForm({ food, onSubmit, onCancel }) {
     const [save, isSaving, error] = useSaving(onSubmit);
+    const amountId = useId();
     const [amount, setAmount] = useState(food.amount);
 
     const handleSubmit = (e) => {
@@ -18,12 +20,11 @@ function EditFoodForm({ food, onSubmit, onCancel }) {
     }
 
     return (
-        <div className={classes.modal}>
-            <h4 className={classes.heading}>Edycja produktu: {food.name}</h4>
+        <Dialog title={`Edycja produktu: ${food.name}`} onClose={onCancel} locked={isSaving}>
             <Form onSubmit={handleSubmit} className={classes.form}>
                 <div className={classes.formGroup}>
-                    <label>Ilość w {unitMapperForDescription(food.unit)}</label>
-                    <input type="number" min="0.01" step="any" value={amount} onChange={(e) => setAmount(e.target.value)} required/>
+                    <label htmlFor={amountId}>Ilość w {unitMapperForDescription(food.unit)}</label>
+                    <input id={amountId} type="number" min="0.01" step="any" value={amount} onChange={(e) => setAmount(e.target.value)} required/>
                 </div>
                 <div className={`${classes.stats} ${classes.dynamicStats}`}>
                     <p className={classes.formLabel}>Wartości dla zadanej ilości</p>
@@ -71,7 +72,7 @@ function EditFoodForm({ food, onSubmit, onCancel }) {
                 <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving}>Zapisz</button>
                 <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel} disabled={isSaving}>Anuluj</button>
             </Form>
-        </div>
+        </Dialog>
     )
 }
 

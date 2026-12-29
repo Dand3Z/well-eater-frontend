@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import Dialog from "../../../general/Dialog.jsx";
 import RequestError from "../../../general/RequestError.jsx";
 import {mealFoodType} from "../../../../util/propTypes.js";
 import classes from './DeleteFoodForm.module.css';
@@ -13,14 +14,13 @@ function DeleteFoodForm({ food, onSubmit, onCancel }) {
     }
 
     return (
-        <div className={classes.modal}>
-            <h4 className={classes.heading}>Usuń produkt: {food.name}</h4>
+        <Dialog title={`Usuń produkt: ${food.name}`} onClose={onCancel} locked={isSaving}>
             <Form onSubmit={handleSubmit} className={classes.form}>
                 <RequestError error={error}/>
                 <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving}>Usuń</button>
-                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel} disabled={isSaving}>Anuluj</button>
+                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} data-autofocus onClick={onCancel} disabled={isSaving}>Anuluj</button>
             </Form>
-        </div>
+        </Dialog>
     )
 }
 

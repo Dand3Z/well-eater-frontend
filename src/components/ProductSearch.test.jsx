@@ -33,7 +33,7 @@ const names = () => screen.queryAllByRole('listitem').map((item) => item.textCon
 describe.each([
   ['product base', <ProductsView key="1" />],
   ['adding to a meal', <AddFoodForm key="2" mealId={1} onSubmit={vi.fn()} onCancel={vi.fn()} />],
-  ['admin panel', <FindAndEditForm key="3" />],
+  ['admin panel', <FindAndEditForm key="3" onSaved={vi.fn()} />],
 ])('search in %s', (_, element) => {
   beforeEach(() => { render(<RouterProvider router={createMemoryRouter([{ path: '/', element }])} />); });
 

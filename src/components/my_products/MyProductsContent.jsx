@@ -94,21 +94,17 @@ function MyProductsContent({ initData, loadPageFunc }) {
                     </button>}
             </div>
             {showAddEditForm && (
-                <div className={classes.modalBackdrop}>
-                    <ProductForm
-                        product={currentProduct}
-                        action={'ADD_EDIT'}
-                        onSaved={handleSaved}
-                        onCancel={() => setShowAddEditForm(false)} />
-                </div>
+                <ProductForm
+                    product={currentProduct}
+                    action={'ADD_EDIT'}
+                    onSaved={handleSaved}
+                    onCancel={() => setShowAddEditForm(false)} />
             )}
             {showDeleteForm && (
-                <div className={classes.modalBackdrop}>
-                    <DeleteProductForm
-                        product={currentProduct}
-                        onSaved={handleSaved}
-                        onCancel={() => setShowDeleteForm(false)} />
-                </div>
+                <DeleteProductForm
+                    product={currentProduct}
+                    onSaved={handleSaved}
+                    onCancel={() => setShowDeleteForm(false)} />
             )}
         </>
     );

@@ -133,31 +133,25 @@ function MealContent( {...props } ) {
                 </ul>
             </div>
             {showEditForm && (
-                <div className={classes.modalBackdrop}>
-                    <EditFoodForm
-                        food={currentFood}
-                        onSubmit={handleEditSubmit}
-                        onCancel={() => setShowEditForm(false)}
-                    />
-                </div>
+                <EditFoodForm
+                    food={currentFood}
+                    onSubmit={handleEditSubmit}
+                    onCancel={() => setShowEditForm(false)}
+                />
             )}
             {showDeleteForm && (
-                <div className={classes.modalBackdrop}>
-                    <DeleteFoodForm
-                        food={currentFood}
-                        onSubmit={handleDeleteSubmit}
-                        onCancel={() => setShowDeleteForm(false)}
-                    />
-                </div>
+                <DeleteFoodForm
+                    food={currentFood}
+                    onSubmit={handleDeleteSubmit}
+                    onCancel={() => setShowDeleteForm(false)}
+                />
             )}
             {showAddForm && (
-                <div className={classes.modalBackdrop}>
-                    <AddFoodForm
-                        mealId={data.mealId}
-                        onSubmit={handleAddSubmit}
-                        onCancel={() => setShowAddForm(false)}
-                    />
-                </div>
+                <AddFoodForm
+                    mealId={data.mealId}
+                    onSubmit={handleAddSubmit}
+                    onCancel={() => setShowAddForm(false)}
+                />
             )}
         </>
     )

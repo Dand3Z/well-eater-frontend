@@ -1,15 +1,17 @@
 import PropTypes from 'prop-types';
+import Dialog from "../../../general/Dialog.jsx";
 import RequestError from "../../../general/RequestError.jsx";
 import {useProductSearch} from "../../../../util/useProductSearch.js";
 import classes from './AddFoodForm.module.css';
 import {Form} from "react-router-dom";
 import {useSaving} from "../../../../util/useSaving.js";
-import {useState} from "react";
+import {useId, useState} from "react";
 import {unitMapperForDescription} from "../../../../util/nameMappers.js";
 import {calculateMacro} from "../../../../util/food.js";
 
 function AddFoodForm({ mealId, onSubmit, onCancel }) {
     const [save, isSaving, error] = useSaving(onSubmit);
+    const amountId = useId();
     const [amount, setAmount] = useState(0);
     const search = useProductSearch(6);
     const [selectedFood, setSelectedFood] = useState(null);
@@ -25,8 +27,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
     };
 
     return (
-        <div className={classes.modal}>
-            <h4 className={classes.heading}>Dodaj produkt</h4>
+        <Dialog title="Dodaj produkt" onClose={onCancel} locked={isSaving}>
             <Form onSubmit={handleSubmit} className={classes.form}>
                 <input
                     type="text"
@@ -35,6 +36,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                     onChange={(e) => search.changeText(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
                     placeholder="Wyszukaj produkt"
+                    aria-label="Wyszukaj produkt"
                 />
                 {search.notFound && (
                     <h6>Produkt nie został znaleziony. Może chciałbyś go sam dodać? Możesz to zrobić z poziomu sekcji Moje Produkty</h6>
@@ -44,8 +46,8 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                     <>
                         <ul className={classes.searchResults}>
                             {search.products.map((food) => (
-                                <li key={food.id} onClick={() => handleSelectFood(food)}>
-                                    {food.name}
+                                <li key={food.id}>
+                                    <button type="button" onClick={() => handleSelectFood(food)}>{food.name}</button>
                                 </li>
                             ))}
                         </ul>
@@ -62,8 +64,11 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                         <div className={classes.selectedFood}>
                             <p>Wybrano: {selectedFood.name}</p>
                         </div>
-                        <label>Ilość w {unitMapperForDescription(selectedFood.unit)}</label>
+                        <label htmlFor={amountId}>Ilość w {unitMapperForDescription(selectedFood.unit)}</label>
                         <input
+                            key={selectedFood.id}
+                            id={amountId}
+                            autoFocus
                             type="number"
                             min="0.01"
                             step="any"
@@ -120,7 +125,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                 <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving || !selectedFood}>Zapisz</button>
                 <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel} disabled={isSaving}>Anuluj</button>
             </Form>
-        </div>
+        </Dialog>
     )
 }
 

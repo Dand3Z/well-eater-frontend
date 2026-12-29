@@ -108,7 +108,7 @@ it('refreshes reported products after each decision', async () => {
 it('confirms a change of a found product and refreshes the reported ones', async () => {
   const user = showAdmin();
   await user.type(screen.getByRole('textbox'), 'jogurt');
-  await user.click(await screen.findByText('Jogurt', { selector: 'li' }));
+  await user.click(await screen.findByText('Jogurt', { selector: 'li button' }));
   await user.clear(screen.getByLabelText('Nazwa'));
   await user.type(screen.getByLabelText('Nazwa'), 'Jogurt grecki');
   await user.click(screen.getByRole('button', { name: 'Zapisz' }));

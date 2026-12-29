@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import Dialog from "../general/Dialog.jsx";
 import RequestError from "../general/RequestError.jsx";
 import {productType} from "../../util/propTypes.js";
 import classes from './ProductForm.module.css';
@@ -89,8 +90,7 @@ function ProductForm({ product, onSaved, onCancel, action }) {
     }
 
     return (
-        <div className={classes.modal}>
-            <h4 className={classes.heading}>{product ? 'Edytuj produkt' : 'Dodaj nowy produkt'}</h4>
+        <Dialog title={product ? 'Edytuj produkt' : 'Dodaj nowy produkt'} onClose={onCancel} locked={isSaving}>
             <Form onSubmit={handleSubmit} className={classes.form}>
                 {renderInput('name', 'Nazwa', 'Podaj nazwę produktu', {maxLength: 60})}
                 {renderSelect('category', 'Kategoria', CATEGORIES, categoryMapper)}
@@ -106,7 +106,7 @@ function ProductForm({ product, onSaved, onCancel, action }) {
                         onClick={onCancel} disabled={isSaving}>Anuluj
                 </button>
             </Form>
-        </div>);
+        </Dialog>);
 }
 
 export default ProductForm;

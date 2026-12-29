@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import classes from './FindAndEditForm.module.css';
-import {useState} from "react";
+import {useRef, useState} from "react";
 import {useProductSearch} from "../../util/useProductSearch.js";
 import {Form} from "react-router-dom";
 import ProductForm from "../my_products/ProductForm.jsx";
@@ -8,6 +8,7 @@ import ActionModal from "./ActionModal.jsx";
 
 function FindAndEditForm({ onSaved }) {
     const search = useProductSearch(4);
+    const searchInput = useRef(null);
     const [selectedFood, setSelectedFood] = useState(null);
     const [showEditForm, setShowEditForm] = useState(false);
     const [showDeleteForm, setShowDeleteForm] = useState(false);
@@ -15,6 +16,8 @@ function FindAndEditForm({ onSaved }) {
     const [currentAction, setCurrentAction] = useState('EDIT');
 
     const handleSelectFood = (food) => {
+        // The chosen result disappears, so the dialog gives the focus back to the search.
+        searchInput.current.focus();
         setSelectedFood(food);
         setConfirmation(null);
         search.clear();
@@ -48,7 +51,9 @@ function FindAndEditForm({ onSaved }) {
 
             <Form onSubmit={(e) => e.preventDefault()} className={classes.form}>
                 <input
+                    ref={searchInput}
                     type="text"
+                    aria-label="Nazwa produktu"
                     maxLength={60}
                     value={search.text}
                     onChange={(e) => search.changeText(e.target.value)}
@@ -60,8 +65,8 @@ function FindAndEditForm({ onSaved }) {
                     <>
                         <ul className={classes.searchResults}>
                             {search.products.map((food) => (
-                                <li key={food.id} onClick={() => handleSelectFood(food)}>
-                                    {food.name}
+                                <li key={food.id}>
+                                    <button type="button" onClick={() => handleSelectFood(food)}>{food.name}</button>
                                 </li>
                             ))}
                         </ul>
@@ -76,22 +81,18 @@ function FindAndEditForm({ onSaved }) {
             </Form>
             {confirmation && <p role="status">{confirmation}</p>}
             {showEditForm && (
-                <div className={classes.modalBackdrop}>
-                    <ProductForm
-                        product={selectedFood}
-                        action={'ADD_EDIT'}
-                        onSaved={handleSaved}
-                        onCancel={() => setShowEditForm(false)} />
-                </div>
+                <ProductForm
+                    product={selectedFood}
+                    action={'ADD_EDIT'}
+                    onSaved={handleSaved}
+                    onCancel={() => setShowEditForm(false)} />
             )}
             {showDeleteForm && (
-                <div className={classes.modalBackdrop}>
-                    <ActionModal
-                        product={selectedFood}
-                        onSaved={handleSaved}
-                        onCancel={() => setShowDeleteForm(false)}
-                    />
-                </div>
+                <ActionModal
+                    product={selectedFood}
+                    onSaved={handleSaved}
+                    onCancel={() => setShowDeleteForm(false)}
+                />
             )}
         </div>
     )

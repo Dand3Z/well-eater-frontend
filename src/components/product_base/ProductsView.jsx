@@ -18,6 +18,7 @@ function ProductsView() {
             <Form onSubmit={(e) => e.preventDefault()} className={classes.form}>
                 <input
                     type="text"
+                    aria-label="Nazwa produktu"
                     maxLength={60}
                     value={search.text}
                     onChange={(e) => search.changeText(e.target.value)}
@@ -31,8 +32,8 @@ function ProductsView() {
                     <>
                         <ul className={classes.searchResults}>
                             {search.products.map((food) => (
-                                <li key={food.id} onClick={() => handleSelectFood(food)}>
-                                    {food.name}
+                                <li key={food.id}>
+                                    <button type="button" onClick={() => handleSelectFood(food)}>{food.name}</button>
                                 </li>
                             ))}
                         </ul>

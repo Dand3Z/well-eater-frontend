@@ -80,22 +80,18 @@ function ToDeleteForm({ pages }) {
                     </button>}
             </div>
             {showActionModal && (
-                <div className={classes.modalBackdrop}>
-                    <ActionModal
-                        product={currentProduct}
-                        onSaved={handleSaved}
-                        onCancel={() => setShowActionModal(false)}
-                    />
-                </div>
+                <ActionModal
+                    product={currentProduct}
+                    onSaved={handleSaved}
+                    onCancel={() => setShowActionModal(false)}
+                />
             )}
             {showEditForm && (
-                <div className={classes.modalBackdrop}>
-                    <ProductForm
-                        product={currentProduct}
-                        action={'KEEP'}
-                        onSaved={handleSaved}
-                        onCancel={() => setShowEditForm(false)} />
-                </div>
+                <ProductForm
+                    product={currentProduct}
+                    action={'KEEP'}
+                    onSaved={handleSaved}
+                    onCancel={() => setShowEditForm(false)} />
             )}
         </>
     )

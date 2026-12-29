@@ -55,6 +55,11 @@
   --page-gutter: clamp(0.75rem, 3vw, 2rem);
 }
 
+/* The page behind an open dialog does not scroll. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   overflow-wrap: break-word;
