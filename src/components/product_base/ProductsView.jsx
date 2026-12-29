@@ -56,6 +56,7 @@ function ProductsView() {
             <Form className={classes.form}>
                 <input
                     type="text"
+                    maxLength={60}
                     value={searchText}
                     onChange={handleSearchChange}
                     placeholder="Wpisz co najmniej 3 znaki..."

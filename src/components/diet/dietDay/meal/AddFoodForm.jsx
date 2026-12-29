@@ -68,6 +68,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
             <Form onSubmit={handleSubmit} className={classes.form}>
                 <input
                     type="text"
+                    maxLength={60}
                     value={searchText}
                     onChange={handleSearchChange}
                     placeholder="Wyszukaj produkt"
