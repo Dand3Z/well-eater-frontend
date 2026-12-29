@@ -1,19 +1,22 @@
 .datePicker {
     display: flex;
     align-items: center;
-    font-size: 1.2em;
     justify-content: center;
-    margin: 20px;
+    gap: var(--space-sm);
+    margin-block: var(--space-md);
+    font-size: var(--text-xl);
 }
 
 .arrow {
-    background: none;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
     border: none;
-    font-size: 1.5em;
+    background: none;
+    color: inherit;
+    font-size: var(--text-3xl);
     cursor: pointer;
-    padding: 0 10px;
 }
 
-.week-display {
-    margin: 0 15px;
+.weekDisplay {
+    text-align: center;
 }

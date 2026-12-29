@@ -1,14 +1,24 @@
-.dietContainer {
-    margin-top: 1.2rem;
-    display: grid;
-    grid-template-columns: repeat(115, 1fr);
-    column-gap: 0.5rem;
-    row-gap: 3rem;
-}
-
-.summaryContainer {
+.days {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
 }
 
+.days li {
+    flex: 0 1 100%;
+    /* Lets the card fill the height of its row. */
+    display: grid;
+}
+
+@media (min-width: 48rem) {
+    .days {
+        gap: var(--space-lg);
+    }
+
+    /* As many days in a row as fit: two on a tablet, four on a wide screen. */
+    .days li {
+        flex-basis: 17rem;
+    }
+}

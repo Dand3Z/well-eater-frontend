@@ -1,4 +1,12 @@
+/* Has its own size, so that the chart can also shrink. */
 .chartContainer {
-    width: min(25rem, 100%);
+    position: relative;
+    width: min(25rem, 100vw - 2 * var(--page-gutter));
     aspect-ratio: 1;
+}
+
+@media (min-width: 48rem) {
+    .chartContainer {
+        width: 22rem;
+    }
 }

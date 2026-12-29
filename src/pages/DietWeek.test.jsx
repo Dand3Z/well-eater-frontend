@@ -57,11 +57,11 @@ const PREVIOUS = ['/diet/2026-12-21', '21.12.2026 - 27.12.2026', 21];
 it('shows the week from the address after arrows, browser history and the menu', async () => {
   const user = open('/diet/2026-12-28');
   await expectWeek(...LAST);
-  await user.click(screen.getByRole('button', { name: '→' }));
+  await user.click(screen.getByRole('button', { name: 'Następny tydzień' }));
   await expectWeek(...NEXT);
   await router.navigate(-1);
   await expectWeek(...LAST);
-  await user.click(screen.getByRole('button', { name: '←' }));
+  await user.click(screen.getByRole('button', { name: 'Poprzedni tydzień' }));
   await expectWeek(...PREVIOUS);
   await router.navigate(-1);
   await expectWeek(...LAST);
@@ -74,7 +74,7 @@ it('shows the week from the address after arrows, browser history and the menu',
 it('moves by every click, also before the previous week is loaded', async () => {
   const user = open('/diet/2026-12-21');
   await expectWeek(...PREVIOUS);
-  await user.dblClick(screen.getByRole('button', { name: '→' }));
+  await user.dblClick(screen.getByRole('button', { name: 'Następny tydzień' }));
   await expectWeek(...NEXT);
 });
 

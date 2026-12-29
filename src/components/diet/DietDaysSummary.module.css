@@ -1,56 +1,43 @@
-.summaryContainer {
-    margin-top: 2.5rem;
-    margin-bottom: 3rem;
+.summary {
+    margin-block: var(--space-xl) var(--space-2xl);
 }
 
-.summaryHeader {
+.header {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: var(--space-sm);
 }
 
-.summaryHeader p {
+.header h2 {
     font-size: var(--text-2xl);
 }
 
-.summaryBody {
-    display: flex;
-    gap: 2rem;
-}
-
-.chart {
-    display: flex;
-    align-items: center;
+.body {
+    display: grid;
     justify-content: center;
+    gap: var(--space-xl);
 }
 
-.details {
-    display: flex;
-    flex-direction: column;
-    margin-top: 2rem;
-}
-
+.details h3,
 .details p {
-    margin: 0;
+    margin: var(--space-md) 0 0;
+    font-size: var(--text-xl);
+    font-weight: normal;
 }
 
 .details ul {
     list-style: disc;
-    padding-top: 0.4rem;
-    padding-left: 2rem;
+    padding-left: var(--space-xl);
 }
 
 .details li {
-    padding-top: 0.4rem;
+    padding-top: var(--space-sm);
     font-size: var(--text-lg);
 }
 
-.activeDays {
-    font-size: var(--text-xl);
-    padding-top: 1rem;
-}
-
-.meanHeading {
-    font-size: var(--text-xl);
-    padding-top: 1rem;
+@media (min-width: 48rem) {
+    .body {
+        grid-template-columns: repeat(2, auto);
+    }
 }

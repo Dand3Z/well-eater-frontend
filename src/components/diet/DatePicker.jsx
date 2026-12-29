@@ -10,9 +10,9 @@ function DatePicker({ currentMonday, currentSunday, onClick }) {
 
     return (
         <div className={classes.datePicker}>
-            <button className={classes.arrow} onClick={() => onClick('previous')}>&larr;</button>
+            <button type="button" className={classes.arrow} aria-label="Poprzedni tydzień" onClick={() => onClick('previous')}>&larr;</button>
             <span className={classes.weekDisplay}>{updateWeekDisplay()}</span>
-            <button className={classes.arrow} onClick={() => onClick('next')}>&rarr;</button>
+            <button type="button" className={classes.arrow} aria-label="Następny tydzień" onClick={() => onClick('next')}>&rarr;</button>
         </div>
     );
 }

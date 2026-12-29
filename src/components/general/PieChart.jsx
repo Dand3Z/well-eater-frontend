@@ -36,7 +36,7 @@ function PieChart({pieData = [100, 200, 300]}) {
 
     return (
         <div className={classes.chartContainer}>
-            <Pie data={data} options={options} />
+            <Pie data={data} options={options} aria-label="Udział makroskładników" />
         </div>
     );
 }
