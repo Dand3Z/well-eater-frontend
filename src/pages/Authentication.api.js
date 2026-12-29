@@ -1,15 +1,10 @@
-import {json, redirect} from "react-router-dom";
+import {redirect} from "react-router-dom";
 import {logIn, signUp} from "../api/auth.js";
+import {isSignupMode, saveSession} from "../util/auth.js";
 import {calculateCurrentMonday} from "../util/date.js";
 
 export async function action({ request }) {
-    const searchParams = new URL(request.url).searchParams;
-    const action = searchParams.get("action") || "login";
-
-    if (action !== "login" && action !== "signup") {
-        throw json({ message: `Invalid action: ${action}` }, { status: 422 });
-    }
-
+    const isSignup = isSignupMode(new URL(request.url).searchParams);
     const formData = await request.formData();
     const authData = {
         username: formData.get("username"),
@@ -17,14 +12,14 @@ export async function action({ request }) {
     };
 
     try {
-        if (action === "signup") {
+        if (isSignup) {
             await signUp(authData);
             return redirect("/auth?action=login&signup=success");
         }
         saveSession(await logIn(authData));
         return redirect(`/diet/${calculateCurrentMonday()}`);
     } catch (error) {
-        const message = explain(error, action);
+        const message = explain(error, isSignup);
         if (!message) {
             throw error;
         }
@@ -32,7 +27,7 @@ export async function action({ request }) {
     }
 }
 
-function explain({ status, code, retryAfter }, action) {
+function explain({ status, code, retryAfter }, isSignup) {
     if (status === 401) {
         return "Wpisane dane są nieprawidłowe. Popraw je i spróbuj ponownie";
     }
@@ -41,7 +36,7 @@ function explain({ status, code, retryAfter }, action) {
         return `Zbyt wiele nieudanych prób logowania. Spróbuj ponownie ${time}`;
     }
     if (code === "VALIDATION_FAILED") {
-        return action === "signup"
+        return isSignup
             ? "Nazwa użytkownika musi mieć od 5 do 50 znaków, a hasło co najmniej 8"
             : "Wpisz nazwę użytkownika i hasło";
     }
@@ -50,12 +45,4 @@ function explain({ status, code, retryAfter }, action) {
         return "Ta nazwa użytkownika jest niedostępna. Spróbuj innej";
     }
     return null;
-}
-
-function saveSession({ token, roles }) {
-    localStorage.setItem('token', token);
-    localStorage.setItem('roles', JSON.stringify(roles));
-    const expiration = new Date();
-    expiration.setHours(expiration.getHours() + 12);
-    localStorage.setItem('expiration', expiration.toISOString());
 }

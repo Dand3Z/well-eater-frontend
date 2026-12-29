@@ -1,10 +1,10 @@
 import classes from "./MainNavigation.module.css";
 import {Form, NavLink, useMatch} from "react-router-dom";
-import {checkRole} from "../util/auth.js";
+import {checkRole, getAuthToken} from "../util/auth.js";
 import {calculateCurrentMonday} from "../util/date.js";
 
 function MainNavigation() {
-    const token = localStorage.getItem("token");
+    const token = getAuthToken();
     const dietMatch = useMatch('/diet/:date?');
     const dietRootMatch = useMatch('/diet');
 

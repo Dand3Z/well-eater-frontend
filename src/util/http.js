@@ -1,4 +1,4 @@
-import {getAuthToken} from "./auth.js";
+import {getAuthToken, rejectSession} from "./auth.js";
 import {getServerUrl} from "./url.js";
 
 const MESSAGES = {
@@ -51,6 +51,7 @@ export async function request(path, {method = "GET", query = {}, body, auth = tr
         throw new ApiError({code: "NETWORK_ERROR", cause});
     }
 
+    if (response.status === 401 && token) rejectSession(token);
     if (!response.ok) {
         // A proxy may answer with HTML instead of the problem described in ADR 0001.
         const problem = parse(text) ?? {};

@@ -1,39 +1,24 @@
 import classes from "./AuthForm.module.css";
 import {Form, Link, useActionData, useNavigation, useSearchParams} from "react-router-dom";
-import {useEffect, useRef, useState} from "react";
+import {useEffect, useState} from "react";
+import {isSignupMode} from "../util/auth.js";
 
 function AuthForm() {
-    const [popupErrorMessage, setPopupErrorMessage] = useState("");
-    const [popupSuccessMessage, setPopupSuccessMessage] = useState("");
     const actionData = useActionData();
-    const timerRef = useRef(null);
-    const successTimerRef = useRef(null);
     const [values, setValues] = useState({username: null, password: null});
 
     const navigation = useNavigation();
     const [searchParams] = useSearchParams();
-    const isLogin = searchParams.get('action') !== 'signup';
+    const isLogin = !isSignupMode(searchParams);
     const isSubmitting = navigation.state === 'submitting';
     const errors = isLogin ? validateLogin(values) : validateSignup(values);
     const isSubmitActive = !errors.username && !errors.password;
 
-    useEffect(() => {
-        if (actionData?.error) {
-            setPopupErrorMessage(actionData.error);
-            timerRef.current = setTimeout(() => setPopupErrorMessage(""), 5000);
-        }
+    const errorVisible = useVisibleForFiveSeconds(actionData);
+    const infoVisible = useVisibleForFiveSeconds(searchParams);
+    const success = searchParams.get('signup') === 'success';
+    const expired = searchParams.get('session') === 'expired';
 
-        return () => clearTimeout(timerRef.current);
-    }, [actionData]);
-
-    useEffect(() => {
-        if (searchParams.get('signup') === 'success') {
-            setPopupSuccessMessage("Rejestracja zakończona sukcesem! Możesz teraz zalogować się do systemu");
-            successTimerRef.current = setTimeout(() => setPopupSuccessMessage(""), 5000);
-        }
-
-        return () => clearTimeout(successTimerRef.current);
-    }, [searchParams]);
 
     function handleChange(event) {
         const {name, value} = event.target;
@@ -42,14 +27,19 @@ function AuthForm() {
 
     return (
         <>
-            {popupSuccessMessage && (
+            {infoVisible && success && (
                 <div className={`${classes.popup} ${classes.successPopup}`}>
-                    {popupSuccessMessage}
+                    Rejestracja zakończona sukcesem! Możesz teraz zalogować się do systemu
                 </div>
             )}
-            {popupErrorMessage && (
+            {infoVisible && expired && !actionData?.error && (
                 <div className={`${classes.popup} ${classes.errorPopup}`}>
-                    {popupErrorMessage}
+                    Twoja sesja wygasła. Zaloguj się ponownie
+                </div>
+            )}
+            {errorVisible && actionData?.error && (
+                <div className={`${classes.popup} ${classes.errorPopup}`}>
+                    {actionData.error}
                 </div>
             )}
             <Form method="post" className={classes.form}>
@@ -80,6 +70,16 @@ function AuthForm() {
 }
 
 export default AuthForm;
+
+/** Starts again whenever the source of the message changes. */
+function useVisibleForFiveSeconds(source) {
+    const [hidden, setHidden] = useState(null);
+    useEffect(() => {
+        const timer = setTimeout(() => setHidden(source), 5000);
+        return () => clearTimeout(timer);
+    }, [source]);
+    return hidden !== source;
+}
 
 const REQUIRED = 'To pole jest wymagane';
 

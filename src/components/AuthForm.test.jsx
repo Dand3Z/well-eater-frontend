@@ -60,3 +60,10 @@ test('lets older accounts with short data log in and applies rules after switchi
   expect(screen.getByRole('button', { name: 'Zarejestruj się' })).toBeDisabled();
   expect(screen.getByText('Hasło musi mieć co najmniej 8 znaków')).toBeVisible();
 });
+
+test('hides messages after switching between login and signup', async () => {
+  const user = show('/auth?action=login&signup=success');
+  expect(screen.getByText(/Rejestracja zakończona sukcesem!/)).toBeVisible();
+  await user.click(screen.getByRole('link', { name: /Zarejestruj się/ }));
+  expect(screen.queryByText(/Rejestracja zakończona sukcesem!/)).not.toBeInTheDocument();
+});
