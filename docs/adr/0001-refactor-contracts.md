@@ -1,6 +1,6 @@
 # ADR 0001: kontrakty pierwszego etapu refaktoryzacji
 
-Data: 2026-10-21. Status: przyjęty do realizacji w T06–T27. W kodzie backendu 2.0 działa część „Błędy HTTP” (T06); pozostałe opisują stan docelowy.
+Data: 2026-10-21. Status: przyjęty do realizacji w T06–T27. W kodzie backendu 2.0 działają część „Błędy HTTP” (T06) oraz reguły danych wejściowych (T07, T08); pozostałe opisują stan docelowy.
 
 ## Kontekst
 
@@ -12,7 +12,7 @@ Katalog produktów jest współdzielony. Dzisiejsza edycja i usunięcie produktu
 
 Pozycja posiłku zapisuje snapshot nazwy, kategorii, typu, jednostki i makro na 100 g lub 100 ml w chwili dodania. foodId pozostaje referencją do katalogu, mealFoodId identyfikuje wpis dziennika. DTO zachowuje obecne pola name, category, foodType, unit, amount, macros. Wszystkie te dane opisowe pochodzą ze snapshotu. Edycja katalogu wpływa wyłącznie na przyszłe dodania. Edycja ilości istniejącej pozycji korzysta z jej snapshotu; nie odświeża go z katalogu.
 
-amount musi być dodatnie; makro nieujemne. Brak liczby w request nie oznacza zera. Nazwa po trim ma 1–60 znaków. Wymagane są enumy i data. Limity dodatkowe można wprowadzić później jako jawne zmiany kontraktu.
+amount musi być dodatnie; makro nieujemne. Brak liczby w request nie oznacza zera. Nazwa po trim ma 1–60 znaków. Wymagane są enumy i data; data mieści się w latach 1000–9999 (zakres typu DATE w MySQL), a enum podany jako numer to MALFORMED_REQUEST. Kody pól: REQUIRED, TOO_LONG, POSITIVE_REQUIRED, NOT_NEGATIVE_REQUIRED, INVALID. Limity dodatkowe można wprowadzić później jako jawne zmiany kontraktu.
 
 Sumujemy niezaokrąglone wartości pozycji, wynik odpowiedzi zaokrąglamy do dwóch miejsc, HALF_UP. Frontend może prezentować podgląd, ale backend jest źródłem sum. Średnia obejmuje utworzone dni, także puste; UI nazywa ją „średnią na aktywny dzień”. Pusty zakres zwraca zera, bez dzielenia przez zero. Nie zmieniamy w tej serii kształtu stats.stats.
 

@@ -68,7 +68,7 @@ function ProductForm({ product, onCancel, action }) {
     }
 
     function isValidName(name) {
-        const result = name.length > 0;
+        const result = name.trim().length > 0;
         setValidations((prevState) => ({
             ...prevState,
             name: {
@@ -81,7 +81,7 @@ function ProductForm({ product, onCancel, action }) {
 
     function isValidMacroValue(type, value) {
         const num = Number(value);
-        const result = value !== undefined && !isNaN(num) && num >= 0;
+        const result = value.trim() !== '' && Number.isFinite(num) && num >= 0;
         setValidations((prevState) => ({
             ...prevState,
             [type]: {
@@ -107,7 +107,7 @@ function ProductForm({ product, onCancel, action }) {
             <Form onSubmit={handleSubmit} className={classes.form}>
                 <div className={classes.formGroup}>
                     <label>Nazwa</label>
-                    <input className={classes.formInput} value={name} onChange={(e) => {
+                    <input className={classes.formInput} maxLength={60} value={name} onChange={(e) => {
                         setName(e.target.value);
                         isValidName(e.target.value);
                         validateForm();

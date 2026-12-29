@@ -103,6 +103,9 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                         <label>Ilość w {unitMapperForDescription(selectedFood.unit)}</label>
                         <input
                             type="number"
+                            min="0.01"
+                            step="any"
+                            required
                             value={amount}
                             onChange={(e) => setAmount(e.target.value)}
                             placeholder={`Ilość w ${unitMapperForDescription(selectedFood.unit)}`}
@@ -152,7 +155,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                     </>
                 )}
                 <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"}>Zapisz</button>
-                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} onClick={onCancel}>Anuluj</button>
+                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel}>Anuluj</button>
             </Form>
         </div>
     )

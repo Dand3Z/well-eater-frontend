@@ -20,7 +20,7 @@ function EditFoodForm({ food, onSubmit, onCancel }) {
             <Form onSubmit={handleSubmit} className={classes.form}>
                 <div className={classes.formGroup}>
                     <label>Ilość w {unitMapperForDescription(food.unit)}</label>
-                    <input value={amount} onChange={(e) => setAmount(e.target.value)} required/>
+                    <input type="number" min="0.01" step="any" value={amount} onChange={(e) => setAmount(e.target.value)} required/>
                 </div>
                 <div className={`${classes.stats} ${classes.dynamicStats}`}>
                     <p className={classes.formLabel}>Wartości dla zadanej ilości</p>
