@@ -32,7 +32,7 @@ export default defineConfig({
     },
     {
       name: 'frontend',
-      command: `npx vite build --outDir dist-e2e && npx vite preview --outDir dist-e2e --host localhost --port ${FRONTEND_PORT} --strictPort`,
+      command: `npx vite build --mode development --outDir dist-e2e && npx vite preview --outDir dist-e2e --host localhost --port ${FRONTEND_PORT} --strictPort`,
       url: FRONTEND_URL,
       timeout: 120_000,
       reuseExistingServer: false,

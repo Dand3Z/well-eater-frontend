@@ -18,5 +18,5 @@ module.exports = {
       { allowConstantExport: true },
     ],
   },
-  overrides: [{ files: ['e2e/**/*.js', 'playwright.config.js'], env: { node: true, browser: false, es2022: true } }],
+  overrides: [{ files: ['e2e/**/*.js', 'config/**/*.js', '*.config.js'], env: { node: true, browser: false, es2022: true } }],
 }

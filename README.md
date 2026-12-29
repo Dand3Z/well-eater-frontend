@@ -8,36 +8,48 @@ Najpierw uruchom bazę i backend zgodnie z README repozytorium `well-eater-backe
 
 ```sh
 npm ci
-cp .env.example .env.local
-npm run dev -- --host localhost --port 5173 --strictPort
+npm run dev
 ```
 
-Na Windowsie uruchom te same komendy w PowerShellu; zamiast `cp .env.example .env.local` możesz użyć `Copy-Item .env.example .env.local`. Wymagany jest Node.js i Docker Desktop dla backendu; jego README zawiera osobne skrypty `.ps1`.
+Na Windowsie uruchom te same komendy w PowerShellu. Wymagany jest Node.js i Docker Desktop dla backendu; jego README zawiera osobne skrypty `.ps1`.
 
-Jeżeli masz już `.env.local`, zachowaj go i sprawdź tylko adres backendu. Otwórz `http://localhost:5173`. Domyślnie API działa na `http://localhost:8080`. Zarejestruj konto, zaloguj się i dodaj produkt. Pusta baza produktów na świeżej bazie jest poprawna.
+Otwórz `http://localhost:5173`. Domyślnie API działa na `http://localhost:8080`. Zarejestruj konto, zaloguj się i dodaj produkt. Pusta baza produktów na świeżej bazie jest poprawna.
 
-`npm ci` instaluje zależności z lockfile. Kolejne uruchomienia wymagają tylko `npm run dev -- --host localhost --port 5173 --strictPort`. Zatrzymanie: Ctrl+C. Zajęty port 5173 zgłosi błąd zamiast uruchamiać aplikację pod innym adresem.
+`npm ci` instaluje zależności z lockfile. Kolejne uruchomienia wymagają tylko `npm run dev`. Zatrzymanie: Ctrl+C. Zajęty port 5173 zgłosi błąd zamiast uruchamiać aplikację pod innym adresem.
 
 ## Konfiguracja API
 
-`VITE_WELL_EATER_BACKEND_URL` to adres backendu bez `/api`, np. `http://localhost:8080`. Własne nadpisanie ustaw w ignorowanym `.env.local`. Zachowane pliki `.env.development` i `.env.production` dostarczają ustawienia poszczególnych trybów. Po zmianie env zrestartuj Vite.
+`VITE_WELL_EATER_BACKEND_URL` to adres backendu bez `/api`, np. `http://localhost:8080`. Po zmianie zrestartuj Vite.
 
-Zmienne `VITE_*` są publiczne i trafiają do przeglądarki — nie umieszczaj tu haseł bazy ani prywatnych kluczy. Przy buildzie ustaw jawnie adres docelowego API; `.env.local` może nadpisać domyślną konfigurację produkcyjną, więc sprawdź środowisko budowania.
+| Polecenie | Tryb | Skąd adres | Dozwolony adres |
+|---|---|---|---|
+| `npm run dev` | development | `.env.development` | tylko lokalny |
+| `npm run build:local` | development | `.env.development` | tylko lokalny |
+| `npm run build:staging` | staging | zmienna środowiskowa lub `.env.staging` | publiczny `https` |
+| `npm run build` | production | `.env.production` | publiczny `https` |
+
+Zły lub brakujący adres zatrzymuje start i build z wyjaśnieniem ([config/backendUrl.js](config/backendUrl.js)). Środowisko staging jeszcze nie istnieje, więc jego build wymaga podania adresu.
+
+Inny lokalny backend ustaw w ignorowanym `.env.development.local` (wzór: `.env.example`). Zwykły `.env.local` nie zadziała, bo Vite daje pierwszeństwo plikowi trybu. Zmienna środowiskowa ma pierwszeństwo przed plikami. Adres frontendu musi być na liście `WELL_EATER_CORS_ALLOWED_ORIGINS` backendu.
+
+Aby otworzyć aplikację na telefonie w tej samej sieci, ustaw w `.env.development.local` adres IP komputera, np. `http://192.168.1.20:8080`, dopisz `http://192.168.1.20:5173` do listy w backendzie i uruchom `npm run dev -- --host`.
+
+Zmienne `VITE_*` są publiczne i trafiają do przeglądarki — nie umieszczaj tu haseł bazy ani prywatnych kluczy.
 
 ## Sprawdzanie i build
 
 ```sh
 npm run lint
 npm test
-npm run build
-npm run preview -- --host localhost --port 4173 --strictPort
+npm run build:local
+npm run preview
 ```
 
-Preview udostępnia wynik builda pod `http://localhost:4173`; zmiana adresu API wymaga ponownego builda. Hosting SPA musi kierować nieznane ścieżki, np. `/diet/...`, do `index.html`. Lint sprawdza cały frontend i wymaga zera błędów oraz ostrzeżeń. Testy komponentów uruchomisz przez `npm test` (opis poniżej).
+Preview udostępnia ostatni build pod `http://localhost:4173`. Po `npm run build` byłaby to wersja łącząca się z produkcją, dlatego lokalnie używaj `build:local`. Zmiana adresu API wymaga ponownego builda. Hosting SPA musi kierować nieznane ścieżki, np. `/diet/...`, do `index.html`. Lint sprawdza cały frontend i wymaga zera błędów oraz ostrzeżeń. Testy komponentów uruchomisz przez `npm test` (opis poniżej).
 
 ## Problemy
 
-- Brak konfiguracji API: sprawdź `.env.local` i zrestartuj Vite.
+- Błąd `VITE_WELL_EATER_BACKEND_URL` przy starcie lub buildzie: popraw adres według komunikatu i tabeli w „Konfiguracja API”.
 - Błąd sieci: sprawdź backend na porcie 8080 i zakładkę Network przeglądarki.
 - Po zmianie portu backendu zmień również `VITE_WELL_EATER_BACKEND_URL`.
 - Po zmianie kluczy JWT wyloguj się i zaloguj ponownie.
@@ -51,7 +63,7 @@ npm test
 npm run test:watch
 ```
 
-`npm test` wykonuje testy raz i kończy proces (również w CI). Tryb watch uruchamiaj jawnie podczas pracy. Po pobraniu zmian wykonaj `npm ci`. Testy nie potrzebują backendu, Dockera ani prywatnego `.env.local`.
+`npm test` wykonuje testy raz i kończy proces (również w CI). Tryb watch uruchamiaj jawnie podczas pracy. Po pobraniu zmian wykonaj `npm ci`. Testy nie potrzebują backendu, Dockera ani prywatnych plików env.
 
 Vitest korzysta z konfiguracji Vite/React i środowiska jsdom, które udostępnia DOM w Node. Testing Library renderuje komponenty, a user-event symuluje interakcje. Testy `*.test.jsx` leżą obok komponentów. jsdom nie sprawdza rzeczywistego layoutu ani responsywności — do tego potrzebne będą E2E.
 
@@ -95,7 +107,7 @@ Workflow [frontend-ci.yml](.github/workflows/frontend-ci.yml) uruchamia się na 
 3. `npm test` — jednorazowe testy komponentów.
 4. `npm run build` — kompilacja aplikacji.
 
-Błąd któregokolwiek kroku oznacza niepowodzenie checka. Nowszy push anuluje wcześniejszy przebieg dla tego samego PR/brancha. CI nie wymaga backendu, Dockera ani sekretów; jawnie ustawia `VITE_WELL_EATER_BACKEND_URL=http://localhost:8080`. Jest to build kontrolny, nie wdrożenie. Build przeznaczony do publikacji musi mieć adres właściwego API.
+Błąd któregokolwiek kroku oznacza niepowodzenie checka. Nowszy push anuluje wcześniejszy przebieg dla tego samego PR/brancha. CI nie wymaga backendu, Dockera ani sekretów; build używa adresu z `.env.production`. Jest to build kontrolny, nie wdrożenie.
 
 Po wypchnięciu zmian sprawdź pierwszy przebieg **Frontend CI** w zakładce Actions. Aby nieudany lint, test lub build rzeczywiście blokował merge, w ustawieniach repozytorium GitHub dodaj regułę ochrony głównej gałęzi (branch protection albo ruleset), włącz **Require status checks to pass before merging** i wybierz check **Lint, test and build (Node 22)**. Check będzie dostępny po pierwszym przebiegu. Sam plik workflow nie włącza ochrony gałęzi; uprawnienia bypass również mogą pozwalać ją ominąć.
 

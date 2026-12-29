@@ -17,9 +17,6 @@ jobs:
     name: Lint, test and build (Node 22)
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    env:
-      # Validation build only; this workflow does not deploy the application.
-      VITE_WELL_EATER_BACKEND_URL: http://localhost:8080
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -37,5 +34,6 @@ jobs:
         run: npm run lint
       - name: Component tests
         run: npm test
+      # Uses .env.production; this workflow does not deploy the application.
       - name: Production build
         run: npm run build

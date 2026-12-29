@@ -15,9 +15,8 @@ test-results
 playwright-report
 *.local
 
-# Local env overrides (mode defaults are in .env.development / .env.production)
+# Personal env overrides are covered by *.local (mode defaults are in .env.development / .env.production)
 .env
-.env.local
 
 # Editor directories and files
 .vscode/*

@@ -8,7 +8,8 @@ afterEach(() => {
   cleanup();
   server.resetHandlers();
   vi.useRealTimers();
-  localStorage.clear();
-  sessionStorage.clear();
+  // Tests of build configuration run in Node, without browser storage.
+  globalThis.localStorage?.clear();
+  globalThis.sessionStorage?.clear();
 });
 afterAll(() => server.close());

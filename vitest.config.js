@@ -5,7 +5,7 @@ export default mergeConfig(viteConfig, defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.js'],
-    include: ['src/**/*.test.{js,jsx}'],
+    include: ['{src,config}/**/*.test.{js,jsx}'],
     clearMocks: true,
     restoreMocks: true,
     unstubGlobals: true,
