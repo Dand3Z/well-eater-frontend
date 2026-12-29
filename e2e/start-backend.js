@@ -5,7 +5,7 @@ import { existsSync, readdirSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
-import { DATABASE } from './environment.js';
+import { DATABASE, FRONTEND_URL } from './environment.js';
 
 const projectDir = dirname(dirname(fileURLToPath(import.meta.url)));
 const backendDir = resolve(projectDir, process.env.E2E_BACKEND_DIR || '../well-eater-backend');
@@ -83,6 +83,7 @@ try {
       WELL_EATER_DATABASE: DATABASE.name,
       WELL_EATER_DATABASE_USER: DATABASE.user,
       WELL_EATER_DATABASE_PASSWORD: DATABASE.password,
+      WELL_EATER_CORS_ALLOWED_ORIGINS: FRONTEND_URL,
       WELL_EATER_JWT_PRIVATE_KEY: keys.privateKey.toString('base64'),
       WELL_EATER_JWT_PUBLIC_KEY: keys.publicKey.toString('base64'),
     },
