@@ -53,7 +53,7 @@ function ProductsView() {
     return (
         <div className={classes.modal}>
             <h4 className={classes.heading}>Sprawdź czy mamy szukany przez Ciebie produkt w naszej bazie</h4>
-            <Form className={classes.form}>
+            <Form onSubmit={(e) => e.preventDefault()} className={classes.form}>
                 <input
                     type="text"
                     maxLength={60}

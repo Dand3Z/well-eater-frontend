@@ -70,7 +70,7 @@ function FindAndEditForm() {
 
             </div>
 
-            <Form className={classes.form}>
+            <Form onSubmit={(e) => e.preventDefault()} className={classes.form}>
                 <input
                     type="text"
                     maxLength={60}
@@ -112,7 +112,6 @@ function FindAndEditForm() {
                     <ActionModal
                         product={selectedFood}
                         onCancel={() => setShowDeleteForm(false)}
-                        action={currentAction}
                     />
                 </div>
             )}

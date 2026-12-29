@@ -2,12 +2,13 @@ import PropTypes from 'prop-types';
 import {dietDayType} from "../../util/propTypes.js";
 import classes from './DietDayGeneral.module.css';
 import {dayWeekMapper} from '../../util/nameMappers.js';
-import {Form, Link, useOutletContext, useSubmit} from "react-router-dom";
+import {Form, Link, useNavigation, useOutletContext, useSubmit} from "react-router-dom";
 
 // date, dietDayId, dietDay[], stats: date, stats: carbs, fats, kcal, proteins
 function DietDayGeneral({ day, data, date }) {
     const { currentMonday } = useOutletContext();
     const submit = useSubmit();
+    const isBusy = useNavigation().state !== 'idle';
     return (
         <div className={`${classes[day]} ${classes.day} ${data === undefined ? classes.unused : classes.used}`}>
             <div className={classes.title}>
@@ -27,7 +28,7 @@ function DietDayGeneral({ day, data, date }) {
                     submit(e.currentTarget, { replace: true });
                 }}>
                     <input type="hidden" name={"date"} value={date} />
-                    <button className={classes.btnInitMe} type="submit">
+                    <button className={classes.btnInitMe} type="submit" disabled={isBusy}>
                         Kliknij by zainicjalizować :)
                     </button>
                 </Form>

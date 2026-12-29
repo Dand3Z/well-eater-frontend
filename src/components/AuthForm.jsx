@@ -10,7 +10,7 @@ function AuthForm() {
     const navigation = useNavigation();
     const [searchParams] = useSearchParams();
     const isLogin = !isSignupMode(searchParams);
-    const isSubmitting = navigation.state === 'submitting';
+    const isSubmitting = navigation.state !== 'idle';
     const errors = isLogin ? validateLogin(values) : validateSignup(values);
     const isSubmitActive = !errors.username && !errors.password;
 

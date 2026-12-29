@@ -2,34 +2,27 @@ import PropTypes from 'prop-types';
 import {productType} from "../../util/propTypes.js";
 import classes from './ActionModal.module.css';
 import {Form} from "react-router-dom";
+import {useSaving} from "../../util/useSaving.js";
 import {archiveProduct} from "../../api/products.js";
 
-function ActionModal({ product, onCancel, action }) {
+function ActionModal({ product, onCancel }) {
+    const [save, isSaving] = useSaving(async () => {
+        await archiveProduct(product.id);
+        window.location.reload();
+    });
 
-    const actionMap = {
-        'DELETE': archiveProduct
-    };
-
-    const handleSubmit = async (e) => {
+    const handleSubmit = (e) => {
         e.preventDefault();
-        try {
-
-            const func = actionMap[action];
-            await func(product.id);
-            window.location.reload();
-        } catch (e) {
-            console.error("Error occurred during keeping / deleting food")
-        }
+        save();
     }
 
     return (
         <div className={classes.modal}>
-            <h4 className={classes.heading}>{action==='KEEP' ? 'Zachowaj produkt' : 'Usuń produkt'} {product.name}</h4>
-            <Form className={classes.form}>
+            <h4 className={classes.heading}>Usuń produkt {product.name}</h4>
+            <Form onSubmit={handleSubmit} className={classes.form}>
                 <div className={classes.actionBtns}>
-                    <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"}
-                            onClick={(e) => handleSubmit(e)}>{action === 'KEEP' ? 'Zachowaj' : 'Usuń'}</button>
-                    <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel}>Anuluj</button>
+                    <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving}>Usuń</button>
+                    <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel} disabled={isSaving}>Anuluj</button>
                 </div>
             </Form>
         </div>
@@ -40,6 +33,5 @@ export default ActionModal;
 
 ActionModal.propTypes = {
     product: productType.isRequired,
-    onCancel: PropTypes.func.isRequired,
-    action: PropTypes.oneOf(['DELETE']).isRequired
+    onCancel: PropTypes.func.isRequired
 };

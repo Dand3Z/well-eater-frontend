@@ -14,7 +14,6 @@ function ToDeleteForm({ initData, loadPageFunc }) {
     const [currentProduct, setCurrentProduct] = useState(null);
     const [showActionModal, setShowActionModal] = useState(false);
     const [showEditForm, setShowEditForm] = useState(false);
-    const [currentAction, setCurrentAction] = useState('');
 
     useEffect(() => {
         if (currentPage === null) {
@@ -39,13 +38,11 @@ function ToDeleteForm({ initData, loadPageFunc }) {
 
     function handleKeepActionClick(product) {
         setCurrentProduct(product);
-        setCurrentAction('KEEP');
         setShowEditForm(true);
     }
 
     function handleDeleteActionClick(product) {
         setCurrentProduct(product);
-        setCurrentAction('DELETE');
         setShowActionModal(true);
     }
 
@@ -103,7 +100,6 @@ function ToDeleteForm({ initData, loadPageFunc }) {
                 <div className={classes.modalBackdrop}>
                     <ActionModal
                         product={currentProduct}
-                        action={currentAction}
                         onCancel={() => setShowActionModal(false)}
                     />
                 </div>

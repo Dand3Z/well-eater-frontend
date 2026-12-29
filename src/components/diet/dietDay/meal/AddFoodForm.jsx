@@ -2,11 +2,13 @@ import PropTypes from 'prop-types';
 import {searchProducts} from "../../../../api/products.js";
 import classes from './AddFoodForm.module.css';
 import {Form} from "react-router-dom";
+import {useSaving} from "../../../../util/useSaving.js";
 import {useEffect, useState} from "react";
 import {unitMapperForDescription} from "../../../../util/nameMappers.js";
 import {calculateMacro} from "../../../../util/food.js";
 
 function AddFoodForm({ mealId, onSubmit, onCancel }) {
+    const [save, isSaving] = useSaving(onSubmit);
     const [amount, setAmount] = useState(0);
     const [searchText, setSearchText] = useState("");
     const [searchResults, setSearchResults] = useState([]);
@@ -38,7 +40,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        onSubmit(mealId, selectedFood.id, amount);
+        save(mealId, selectedFood.id, amount);
     }
 
     const handleSearchChange = (e) => {
@@ -71,6 +73,7 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                     maxLength={60}
                     value={searchText}
                     onChange={handleSearchChange}
+                    onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
                     placeholder="Wyszukaj produkt"
                 />
                 {notFound && (
@@ -155,8 +158,8 @@ function AddFoodForm({ mealId, onSubmit, onCancel }) {
                         </div>
                     </>
                 )}
-                <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"}>Zapisz</button>
-                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel}>Anuluj</button>
+                <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving || !selectedFood}>Zapisz</button>
+                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel} disabled={isSaving}>Anuluj</button>
             </Form>
         </div>
     )

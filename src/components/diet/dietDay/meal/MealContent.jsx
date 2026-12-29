@@ -28,14 +28,10 @@ function MealContent( {...props } ) {
     }
 
     async function handleEditSubmit(mealFoodId, newAmount) {
-        try {
-            const newMealData = await changeFoodAmount(mealFoodId, newAmount);
-            sortFoodsInMeal(newMealData);
-            setMealData(newMealData);
-            setShowEditForm(false);
-        } catch (error) {
-            console.error(error);
-        }
+        const newMealData = await changeFoodAmount(mealFoodId, newAmount);
+        sortFoodsInMeal(newMealData);
+        setMealData(newMealData);
+        setShowEditForm(false);
     }
 
     function handleDeleteClick(food) {
@@ -44,14 +40,10 @@ function MealContent( {...props } ) {
     }
 
     async function handleDeleteSubmit(mealFoodId) {
-        try {
-            const newMealData = await removeFoodFromMeal(mealFoodId);
-            sortFoodsInMeal(newMealData);
-            setMealData(newMealData);
-            setShowDeleteForm(false);
-        } catch (error) {
-            console.error(error);
-        }
+        const newMealData = await removeFoodFromMeal(mealFoodId);
+        sortFoodsInMeal(newMealData);
+        setMealData(newMealData);
+        setShowDeleteForm(false);
     }
 
     function handleAddClick() {
@@ -59,14 +51,10 @@ function MealContent( {...props } ) {
     }
 
     async function handleAddSubmit(mealId, foodId, amount) {
-        try {
-            const newMealData = await addFoodToMeal(mealId, foodId, amount);
-            sortFoodsInMeal(newMealData);
-            setMealData(newMealData);
-            setShowAddForm(false);
-        } catch (error) {
-            console.error(error);
-        }
+        const newMealData = await addFoodToMeal(mealId, foodId, amount);
+        sortFoodsInMeal(newMealData);
+        setMealData(newMealData);
+        setShowAddForm(false);
     }
 
     return (

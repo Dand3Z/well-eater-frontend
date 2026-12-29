@@ -2,16 +2,18 @@ import PropTypes from 'prop-types';
 import {mealFoodType} from "../../../../util/propTypes.js";
 import classes from './EditFoodForm.module.css';
 import {Form} from "react-router-dom";
+import {useSaving} from "../../../../util/useSaving.js";
 import {useState} from "react";
 import {calculateMacro} from "../../../../util/food.js";
 import {unitMapperForDescription} from "../../../../util/nameMappers.js";
 
 function EditFoodForm({ food, onSubmit, onCancel }) {
+    const [save, isSaving] = useSaving(onSubmit);
     const [amount, setAmount] = useState(food.amount);
 
     const handleSubmit = (e) => {
         e.preventDefault();
-        onSubmit(food.mealFoodId, amount);
+        save(food.mealFoodId, amount);
     }
 
     return (
@@ -64,8 +66,8 @@ function EditFoodForm({ food, onSubmit, onCancel }) {
                         </div>
                     </div>
                 </div>
-                <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"}>Zapisz</button>
-                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel}>Anuluj</button>
+                <button className={`${classes.actionBtn} ${classes.saveBtn}`} type={"submit"} disabled={isSaving}>Zapisz</button>
+                <button className={`${classes.actionBtn} ${classes.cancelBtn}`} type={"button"} onClick={onCancel} disabled={isSaving}>Anuluj</button>
             </Form>
         </div>
     )
