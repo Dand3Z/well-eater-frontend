@@ -7,8 +7,13 @@ const TAKEN = 'Ta nazwa użytkownika jest niedostępna. Spróbuj innej';
 
 function submit(mode, response) {
   server.use(http.post(`http://localhost:8080/api/auth/${mode}`, () => response));
-  const body = new URLSearchParams({ username: 'anna', password: 'test-password' });
-  return action({ request: new Request(`http://localhost/auth?action=${mode}`, { method: 'POST', body }) });
+  // Plain text, because Node 22 does not accept URLSearchParams created by jsdom.
+  const request = new Request(`http://localhost/auth?action=${mode}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: 'username=anna&password=test-password',
+  });
+  return action({ request });
 }
 
 const problem = (status, code) => HttpResponse.json({ status, code, fieldErrors: [] }, { status });
