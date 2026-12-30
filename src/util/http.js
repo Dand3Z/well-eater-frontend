@@ -10,6 +10,7 @@ const MESSAGES = {
     RESOURCE_CONFLICT: "Taki element już istnieje.",
     CONCURRENT_CHANGE: "Te dane właśnie się zmieniły. Odśwież stronę i spróbuj ponownie.",
     PRODUCT_UNAVAILABLE: "Ten produkt jest już niedostępny. Wybierz inny.",
+    TOO_MANY_ATTEMPTS: "Zbyt wiele nieudanych prób. Spróbuj ponownie za kilka minut.",
     401: "Zaloguj się ponownie.",
     403: "Nie masz uprawnień do tej operacji.",
     404: "Nie znaleziono tych danych.",

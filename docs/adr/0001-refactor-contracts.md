@@ -48,7 +48,16 @@ Nowe konto (N11): nazwa po trim ma 5–50 znaków i jest zapisywana małymi lite
 
 Pozostaje Authorization: Bearer, bez sesji cookie i bez HTTP Basic. Rola z localStorage steruje prezentacją, a uprawnienia weryfikuje backend. Login zachowuje token i roles; dodaje expiresAt jako string ISO 8601 UTC odpowiadający dokładnie claimowi exp JWT. Backend nie przyjmuje terminu sesji od klienta. Nie dodajemy refresh tokenów.
 
-Frontend traktuje wygasłą sesję jako brak tokenu, usuwa timer poprzedniej sesji i centralnie obsługuje 401. Publiczne odczyty nie muszą wysyłać Authorization. Wylogowanie usuwa lokalną sesję; wydany JWT pozostaje ważny do exp — unieważnianie tokenów jest poza tą serią.
+Frontend traktuje wygasłą sesję jako brak tokenu, usuwa timer poprzedniej sesji i centralnie obsługuje 401. Publiczne odczyty nie muszą wysyłać Authorization. Wylogowanie usuwa lokalną sesję; wydany JWT pozostaje ważny do exp.
+
+Zmiana hasła i usunięcie konta (N19) unieważniają wszystkie wcześniejsze tokeny konta: claim key musi być równy users.session_key, a konta i tokeny sprzed wersji 2.0 nie mają żadnego z nich. Dzięki temu stary token nie otworzy też nowego konta o tej samej nazwie.
+
+### Konto
+
+Obie operacje wymagają currentPassword. Błędne hasło to 400 VALIDATION_FAILED z polem currentPassword i kodem INVALID, a nie 401, które oznacza koniec sesji. Próby liczą się do limitu logowań (429).
+
+- POST /api/user/account/change-password {currentPassword, newPassword}: 200 z tym samym kształtem co logowanie; nowe hasło podlega regułom rejestracji.
+- POST /api/user/account/delete {currentPassword}: 204. Usuwa konto, dni, posiłki i pozycje. Dodane produkty zostają we wspólnej bazie z autorem system. Konto administratora: 403 ACCESS_DENIED.
 
 ### Kompatybilność i kolejność
 

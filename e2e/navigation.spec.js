@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { logInAsNewUser } from './users.js';
 
-const LINKS = ['Baza Produktów', 'Moja Dieta', 'Moje Produkty', 'Panel Admina'];
+const LINKS = ['Baza Produktów', 'Moja Dieta', 'Moje Produkty', 'Moje Konto', 'Panel Admina'];
 
 test('the whole admin menu fits a 320 px screen and closes after a choice', async ({ page }) => {
   await logInAsNewUser(page, { admin: true });

@@ -34,6 +34,8 @@ Inny lokalny backend ustaw w ignorowanym `.env.development.local` (wzór: `.env.
 
 Aby otworzyć aplikację na telefonie w tej samej sieci, ustaw w `.env.development.local` adres IP komputera, np. `http://192.168.1.20:8080`, dopisz `http://192.168.1.20:5173` do listy w backendzie i uruchom `npm run dev -- --host`.
 
+`VITE_WELL_EATER_ADMINISTRATOR` to imię i nazwisko lub nazwa oraz kontakt administratora danych, pokazywane w polityce prywatności (`/privacy`). Wpisz je w ignorowanym `.env.production.local`, np. `VITE_WELL_EATER_ADMINISTRATOR=Jan Kowalski, kontakt@example.com`. Bez niego strona przedstawia się jako kopia testowa, a skrypt wdrożenia odmawia pracy. Treść polityki jest w `src/pages/Privacy.jsx`; popraw ją, gdy zmienisz zakres danych, dostawcę serwera albo czas przechowywania logów i kopii.
+
 Zmienne `VITE_*` są publiczne i trafiają do przeglądarki — nie umieszczaj tu haseł bazy ani prywatnych kluczy.
 
 ### Zapytania do backendu

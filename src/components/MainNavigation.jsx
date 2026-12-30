@@ -42,6 +42,7 @@ function MainNavigation() {
                                 </Link>
                             </li>
                             <li><NavLink to="/my-products">Moje Produkty</NavLink></li>
+                            <li><NavLink to="/account">Moje Konto</NavLink></li>
                         </>
                     )}
                     {checkRole('ROLE_ADMIN') && <li><NavLink to="/admin-panel">Panel Admina</NavLink></li>}

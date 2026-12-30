@@ -19,8 +19,8 @@ const links = () => screen.getAllByRole('link').map((link) => link.textContent);
 
 it.each([
   [null, ['Strona Główna', 'Baza Produktów', 'Logowanie']],
-  [['ROLE_USER'], ['Baza Produktów', 'Moja Dieta', 'Moje Produkty']],
-  [['ROLE_USER', 'ROLE_ADMIN'], ['Baza Produktów', 'Moja Dieta', 'Moje Produkty', 'Panel Admina']],
+  [['ROLE_USER'], ['Baza Produktów', 'Moja Dieta', 'Moje Produkty', 'Moje Konto']],
+  [['ROLE_USER', 'ROLE_ADMIN'], ['Baza Produktów', 'Moja Dieta', 'Moje Produkty', 'Moje Konto', 'Panel Admina']],
 ])('shows links for %s', (roles, expected) => {
   show(roles);
   expect(links()).toEqual(expected);

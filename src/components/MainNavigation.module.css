@@ -84,12 +84,11 @@
 
     .list {
         display: flex;
-        gap: var(--space-lg);
+        gap: var(--space-md);
     }
 
     .list a {
         border-left: none;
         border-bottom: 0.25rem solid transparent;
-        font-size: var(--text-2xl);
     }
 }

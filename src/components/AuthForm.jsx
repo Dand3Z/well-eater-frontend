@@ -2,6 +2,7 @@ import classes from "./AuthForm.module.css";
 import {Form, Link, useActionData, useNavigation, useSearchParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import {isSignupMode} from "../util/auth.js";
+import {explainNewPassword} from "../util/password.js";
 
 function AuthForm() {
     const actionData = useActionData();
@@ -17,6 +18,7 @@ function AuthForm() {
     const errorVisible = useVisibleForFiveSeconds(actionData);
     const infoVisible = useVisibleForFiveSeconds(searchParams);
     const success = searchParams.get('signup') === 'success';
+    const deleted = searchParams.get('account') === 'deleted';
     const expired = searchParams.get('session') === 'expired';
 
 
@@ -30,6 +32,11 @@ function AuthForm() {
             {infoVisible && success && (
                 <div role="status" className={`${classes.popup} ${classes.successPopup}`}>
                     Rejestracja zakończona sukcesem! Możesz teraz zalogować się do systemu
+                </div>
+            )}
+            {infoVisible && deleted && (
+                <div role="status" className={`${classes.popup} ${classes.successPopup}`}>
+                    Twoje konto zostało usunięte
                 </div>
             )}
             {infoVisible && expired && !actionData?.error && (
@@ -93,17 +100,11 @@ function validateLogin({username, password}) {
     };
 }
 
-/** The same rules as in the backend, where the password limit counts bytes. */
+/** The same rules as in the backend. */
 function validateSignup({username, password}) {
     const usernameLength = username?.trim().length ?? 0;
-    const errors = {username: null, password: null};
-    if (usernameLength < 5 || usernameLength > 50) {
-        errors.username = 'Nazwa musi mieć od 5 do 50 znaków';
-    }
-    if (!password?.trim() || password.length < 8) {
-        errors.password = 'Hasło musi mieć co najmniej 8 znaków';
-    } else if (new TextEncoder().encode(password).length > 72) {
-        errors.password = 'Hasło jest za długie';
-    }
-    return errors;
+    return {
+        username: usernameLength < 5 || usernameLength > 50 ? 'Nazwa musi mieć od 5 do 50 znaków' : null,
+        password: explainNewPassword(password),
+    };
 }

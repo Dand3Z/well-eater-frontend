@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-for (const address of ['/', '/auth?action=signup', '/products']) {
+for (const address of ['/', '/auth?action=signup', '/products', '/privacy']) {
   test(`${address} fits the screen from 320 px`, async ({ page }) => {
     await page.goto(address);
     await expect(page.getByRole('main')).toBeVisible();

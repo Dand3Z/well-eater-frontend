@@ -1,6 +1,7 @@
-import {Outlet, useLoaderData, useRevalidator} from "react-router-dom";
+import {Link, Outlet, useLoaderData, useRevalidator} from "react-router-dom";
 import MainNavigation from "../components/MainNavigation.jsx";
 import {useEffect} from "react";
+import classes from "./Root.module.css";
 import {getSessionTimeLeft, SESSION_REJECTED} from "../util/auth.js";
 
 /** Browsers run a longer timer immediately. */
@@ -49,6 +50,9 @@ function RootLayout() {
             <main>
                 <Outlet />
             </main>
+            <footer className={classes.footer}>
+                <Link to="/privacy">Polityka prywatności</Link>
+            </footer>
         </>
     );
 }

@@ -6,7 +6,7 @@ import {initDietDayAction, loadDiet} from "./pages/DietWeek.api.js";
 import {action as authAction} from "./pages/Authentication.api.js";
 import {action as logoutAction} from "./pages/Logout.jsx";
 import {lazyPage} from "./util/lazyPage.js";
-import {tokenLoader} from "./util/auth.js";
+import {checkAuthLoader, tokenLoader} from "./util/auth.js";
 import {loader as dietDayLoader} from "./pages/DietDay.api.js";
 import {loader as mealLoader} from "./pages/Meal.api.js";
 import {loader as myProductsLoader} from "./pages/MyProducts.api.js";
@@ -72,6 +72,15 @@ const router = createBrowserRouter([
         path: "admin-panel",
         lazy: lazyPage(() => import("./pages/Admin.jsx")),
         loader: adminPageLoader,
+      },
+      {
+        path: "account",
+        lazy: lazyPage(() => import("./pages/Account.jsx")),
+        loader: checkAuthLoader,
+      },
+      {
+        path: "privacy",
+        lazy: lazyPage(() => import("./pages/Privacy.jsx")),
       },
       {
         path: "logout",

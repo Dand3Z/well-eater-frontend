@@ -4,6 +4,7 @@ import {ApiError} from "../../util/http.js";
 
 const FIELDS = {
     name: 'Nazwa', kcal: 'Kalorie', proteins: 'Białka', fats: 'Tłuszcze', carbs: 'Węglowodany', amount: 'Ilość',
+    currentPassword: 'Obecne hasło', newPassword: 'Nowe hasło',
 };
 
 /** Explains a failed request; `messages` replace the general text for the given error codes. */

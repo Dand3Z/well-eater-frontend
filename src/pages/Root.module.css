@@ -1,0 +1,15 @@
+.footer {
+    margin-top: var(--space-xl);
+    padding-block: var(--space-sm);
+    border-top: 1px solid var(--color-gray-300);
+    text-align: center;
+    font-size: var(--text-sm);
+}
+
+.footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    padding-inline: var(--space-sm);
+    color: inherit;
+}
