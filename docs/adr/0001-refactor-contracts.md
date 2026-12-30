@@ -12,7 +12,7 @@ Katalog produktów jest współdzielony. Dzisiejsza edycja i usunięcie produktu
 
 Pozycja posiłku zapisuje snapshot nazwy, kategorii, typu, jednostki i makro na 100 g lub 100 ml w chwili dodania. foodId pozostaje referencją do katalogu, mealFoodId identyfikuje wpis dziennika. DTO zachowuje obecne pola name, category, foodType, unit, amount, macros. Wszystkie te dane opisowe pochodzą ze snapshotu. Edycja katalogu wpływa wyłącznie na przyszłe dodania. Edycja ilości istniejącej pozycji korzysta z jej snapshotu; nie odświeża go z katalogu.
 
-amount musi być dodatnie; makro nieujemne. Brak liczby w request nie oznacza zera. Nazwa po trim ma 1–60 znaków. Wymagane są enumy i data; data mieści się w latach 1000–9999 (zakres typu DATE w MySQL), a enum podany jako numer to MALFORMED_REQUEST. Kody pól: REQUIRED, TOO_SHORT, TOO_LONG, TOO_LARGE, POSITIVE_REQUIRED, NOT_NEGATIVE_REQUIRED, INVALID. Limity dodatkowe można wprowadzić później jako jawne zmiany kontraktu.
+amount musi być dodatnie; makro nieujemne. Brak liczby w request nie oznacza zera. Nazwa po trim ma 1–60 znaków. Wymagane są enumy i data; data mieści się w latach 1000–9999 (zakres typu DATE w bazie), a enum podany jako numer to MALFORMED_REQUEST. Kody pól: REQUIRED, TOO_SHORT, TOO_LONG, TOO_LARGE, POSITIVE_REQUIRED, NOT_NEGATIVE_REQUIRED, INVALID. Limity dodatkowe można wprowadzić później jako jawne zmiany kontraktu.
 
 Sumujemy niezaokrąglone wartości pozycji, wynik odpowiedzi zaokrąglamy do dwóch miejsc, HALF_UP. Frontend może prezentować podgląd, ale backend jest źródłem sum. Średnia obejmuje utworzone dni, także puste; UI nazywa ją „średnią na aktywny dzień”. Pusty zakres zwraca zera, bez dzielenia przez zero. Nie zmieniamy w tej serii kształtu stats.stats.
 
@@ -34,7 +34,7 @@ Content-Type: application/problem+json. Pola: type (na razie about:blank), title
 - 401 AUTHENTICATION_REQUIRED: brak sesji; INVALID_TOKEN: nieważny, wygasły lub uszkodzony bearer. Bez ujawniania przyczyny kryptograficznej. Nagłówek WWW-Authenticate: Bearer.
 - 403 ACCESS_DENIED: brak roli do operacji administracyjnej.
 - 404 RESOURCE_NOT_FOUND: brak zasobu albo cudzy dzień/posiłek/produkt przy próbie niedozwolonej modyfikacji. Nie ujawniamy jego istnienia.
-- 409 RESOURCE_CONFLICT: duplikat dnia lub produktu w posiłku; USERNAME_TAKEN: zajęty lub zastrzeżony login; PRODUCT_UNAVAILABLE: archiwalny/zgłoszony produkt.
+- 409 RESOURCE_CONFLICT: duplikat dnia lub produktu w posiłku; CONCURRENT_CHANGE: ten sam wpis zmieniło lub usunęło równoczesne żądanie; USERNAME_TAKEN: zajęty lub zastrzeżony login; PRODUCT_UNAVAILABLE: archiwalny/zgłoszony produkt.
 - 429 TOO_MANY_ATTEMPTS: zbyt wiele nieudanych logowań (N12); czas oczekiwania w sekundach podaje nagłówek Retry-After.
 - 500 INTERNAL_ERROR: nieoczekiwany błąd, ogólny komunikat i requestId.
 

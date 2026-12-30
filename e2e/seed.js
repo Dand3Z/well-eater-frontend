@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { DATABASE } from './environment.js';
 
 export default function seed() {
-  execFileSync('docker', ['exec', '-i', DATABASE.container, 'mysql', '--default-character-set=utf8mb4', '-h127.0.0.1',
+  execFileSync('docker', ['exec', '-i', DATABASE.container, 'mariadb', '--default-character-set=utf8mb4', '-h127.0.0.1',
     `-u${DATABASE.user}`, `-p${DATABASE.password}`, DATABASE.name], {
     input: readFileSync(new URL('./seed.sql', import.meta.url)),
     stdio: ['pipe', 'inherit', 'pipe'],

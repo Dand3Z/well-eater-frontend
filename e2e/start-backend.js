@@ -1,4 +1,4 @@
-// Starts a disposable MySQL and the real backend, and removes the database on exit.
+// Starts a disposable MariaDB, the same version as production, and the real backend, and removes the database on exit.
 import { execFileSync, spawn } from 'node:child_process';
 import { generateKeyPairSync } from 'node:crypto';
 import { existsSync, readdirSync } from 'node:fs';
@@ -24,12 +24,12 @@ function removeDatabase() {
 async function startDatabase() {
   removeDatabase();
   docker('run', '-d', '--name', DATABASE.container, '--tmpfs', '/var/lib/mysql', '-p', '127.0.0.1::3306',
-    '-e', `MYSQL_DATABASE=${DATABASE.name}`, '-e', `MYSQL_USER=${DATABASE.user}`,
-    '-e', `MYSQL_PASSWORD=${DATABASE.password}`, '-e', 'MYSQL_RANDOM_ROOT_PASSWORD=yes', 'mysql:8.4');
+    '-e', `MARIADB_DATABASE=${DATABASE.name}`, '-e', `MARIADB_USER=${DATABASE.user}`,
+    '-e', `MARIADB_PASSWORD=${DATABASE.password}`, '-e', 'MARIADB_RANDOM_ROOT_PASSWORD=yes', 'mariadb:12.3');
   for (let attempt = 0; attempt < 120; attempt++) {
     try {
       // TCP, because the temporary server used during initialisation listens only on a socket.
-      docker('exec', DATABASE.container, 'mysql', '-h127.0.0.1', `-u${DATABASE.user}`, `-p${DATABASE.password}`, DATABASE.name, '-e', 'select 1');
+      docker('exec', DATABASE.container, 'mariadb', '-h127.0.0.1', `-u${DATABASE.user}`, `-p${DATABASE.password}`, DATABASE.name, '-e', 'select 1');
       return docker('port', DATABASE.container, '3306').split(':').pop();
     } catch {
       await sleep(500);

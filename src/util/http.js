@@ -8,6 +8,7 @@ const MESSAGES = {
     INVALID_TOKEN: "Zaloguj się ponownie.",
     ACCESS_DENIED: "Nie masz uprawnień do tej operacji.",
     RESOURCE_CONFLICT: "Taki element już istnieje.",
+    CONCURRENT_CHANGE: "Te dane właśnie się zmieniły. Odśwież stronę i spróbuj ponownie.",
     PRODUCT_UNAVAILABLE: "Ten produkt jest już niedostępny. Wybierz inny.",
     401: "Zaloguj się ponownie.",
     403: "Nie masz uprawnień do tej operacji.",

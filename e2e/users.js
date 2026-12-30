@@ -14,7 +14,7 @@ export async function logInAsNewUser(page, { admin = false } = {}) {
   await send('Zarejestruj się');
   await expect(page.getByText('Rejestracja zakończona sukcesem!')).toBeVisible();
   if (admin) {
-    execFileSync('docker', ['exec', DATABASE.container, 'mysql', '-h127.0.0.1', `-u${DATABASE.user}`, `-p${DATABASE.password}`,
+    execFileSync('docker', ['exec', DATABASE.container, 'mariadb', '-h127.0.0.1', `-u${DATABASE.user}`, `-p${DATABASE.password}`,
       DATABASE.name, '-e', `update users set roles = 'ROLE_USER,ROLE_ADMIN' where username = '${username}'`], { stdio: 'ignore' });
   }
   await send('Zaloguj się');
