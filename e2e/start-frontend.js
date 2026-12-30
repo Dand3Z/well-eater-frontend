@@ -38,7 +38,7 @@ function startServer() {
   writeFileSync(CONFIG, configuration());
   docker('run', '-d', '--name', NGINX.container, '--add-host', 'host.docker.internal:host-gateway',
     '-p', `127.0.0.1:${FRONTEND_PORT}:3360`, '-v', `${CONFIG}:/etc/nginx/conf.d/default.conf:ro`,
-    '-v', `${outDir}:/var/www/well-eater-frontend:ro`, 'nginx:1.24');
+    '-v', `${outDir}:/srv/well-eater/current/frontend:ro`, 'nginx:1.24');
 }
 
 function stop(code) {
