@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { BACKEND_PORT, BACKEND_URL, FRONTEND_PORT, FRONTEND_URL } from './e2e/environment.js';
+import { BACKEND_PORT, BACKEND_URL, FRONTEND_URL } from './e2e/environment.js';
 
 const gracefulShutdown = { signal: 'SIGTERM', timeout: 15_000 };
 
@@ -36,12 +36,12 @@ export default defineConfig({
     },
     {
       name: 'frontend',
-      command: `npx vite build --mode development --outDir dist-e2e && npx vite preview --outDir dist-e2e --host localhost --port ${FRONTEND_PORT} --strictPort`,
+      command: 'node e2e/start-frontend.js',
       url: FRONTEND_URL,
       timeout: 120_000,
+      stdout: 'pipe',
       reuseExistingServer: false,
       gracefulShutdown,
-      env: { VITE_WELL_EATER_BACKEND_URL: BACKEND_URL },
     },
   ],
 });

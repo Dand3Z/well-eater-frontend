@@ -84,6 +84,7 @@ try {
       WELL_EATER_DATABASE_USER: DATABASE.user,
       WELL_EATER_DATABASE_PASSWORD: DATABASE.password,
       WELL_EATER_CORS_ALLOWED_ORIGINS: FRONTEND_URL,
+      WELL_EATER_CLIENT_IP_HEADER: 'X-Real-IP',
       WELL_EATER_JWT_PRIVATE_KEY: keys.privateKey.toString('base64'),
       WELL_EATER_JWT_PUBLIC_KEY: keys.publicKey.toString('base64'),
     },

@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { expectToFit, tooSmall } from './fit.js';
+import { blockedByPolicy } from './policy.js';
 
 // The whole path of a user, clicked on a computer and tapped on a phone.
 test('a new user plans meals and sees them in the statistics', async ({ page, isMobile }) => {
   test.setTimeout(60_000);
+  const blocked = blockedByPolicy(page);
   const user = { name: `journey${Date.now()}`, password: 'test-password' };
   const main = page.getByRole('main');
   const dialog = page.getByRole('dialog');
@@ -99,4 +101,5 @@ test('a new user plans meals and sees them in the statistics', async ({ page, is
     await sendCredentials('Zaloguj się');
     await expectWeek();
   });
+  expect(blocked).toEqual([]);
 });

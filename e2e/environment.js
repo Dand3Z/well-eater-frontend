@@ -10,3 +10,6 @@ export const DATABASE = {
   user: 'e2e',
   password: 'e2e',
 };
+
+/** Disposable web server with the configuration from deploy/nginx. */
+export const NGINX = { container: 'well-eater-e2e-nginx' };

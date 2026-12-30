@@ -88,11 +88,17 @@ npx playwright install chromium   # raz, po instalacji lub aktualizacji Playwrig
 npm run test:e2e
 ```
 
-Wymagany jest działający Docker, JDK 17 i repozytorium `well-eater-backend` obok frontendu (inną lokalizację wskaż w `E2E_BACKEND_DIR`). Nic nie trzeba uruchamiać ręcznie: Playwright startuje jednorazową MariaDB 12.3, buduje i uruchamia backend oraz frontend, wgrywa dane z `e2e/seed.sql`, a na końcu wszystko usuwa. Używa osobnych portów 18090 i 14190, świeżych kluczy JWT i bazy bez wolumenu, więc nie dotyka lokalnej ani produkcyjnej bazy.
+Wymagany jest działający Docker, JDK 17 i repozytorium `well-eater-backend` obok frontendu (inną lokalizację wskaż w `E2E_BACKEND_DIR`). Nic nie trzeba uruchamiać ręcznie: Playwright startuje jednorazową MariaDB 12.3, buduje i uruchamia backend, podaje frontend przez nginx 1.24 w kontenerze, wgrywa dane z `e2e/seed.sql`, a na końcu wszystko usuwa. Używa osobnych portów 18090 i 14190, świeżych kluczy JWT i bazy bez wolumenu, więc nie dotyka lokalnej ani produkcyjnej bazy.
 
 Testy leżą w `e2e/*.spec.js`. Wszystkie działają w projekcie `desktop`, a `journey.spec.js` (cała ścieżka użytkownika od rejestracji do statystyk) i `smoke.spec.js` także w projekcie `phone`, czyli na ekranie dotykowym telefonu. Jeden projekt uruchomisz przez `npm run test:e2e -- --project=phone`. Po błędzie zrzut ekranu i ślad trafiają do `test-results/`; ślad otworzysz przez `npx playwright show-trace <plik trace.zip>`. Jeśli przerwane siłowo testy zostawią kontener `well-eater-e2e-db`, następny przebieg usunie go sam.
 
 W CI testy uruchamia [e2e.yml](.github/workflows/e2e.yml) z backendem z gałęzi `WELL-EATER_2_0_DEV`. Inną gałąź ustaw w zmiennej repozytorium `E2E_BACKEND_REF`. Jeśli repozytorium backendu jest prywatne, checkout wymaga dodatkowo tokenu z prawem odczytu.
+
+### Konfiguracja nginx
+
+[deploy/nginx/well-eater.conf](deploy/nginx/well-eater.conf) to konfiguracja z serwera produkcyjnego. Wszystkie testy E2E przechodzą przez nią, tylko adres backendu i zaufanego proxy są podmienione, a `server.spec.js` sprawdza cache, nagłówki i adres klienta. Strona i API mają w testach jeden adres, tak jak na serwerze.
+
+`Content-Security-Policy` przepuszcza wyłącznie własne pliki. Nowy zewnętrzny zasób, obraz `data:` lub styl wpisany w HTML trzeba tam dopisać, inaczej przeglądarka go zablokuje. Instrukcja wdrożenia: `deploy/README.md` w repozytorium backendu.
 
 ## Lint i kontrakty komponentów
 
