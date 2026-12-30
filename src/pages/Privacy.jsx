@@ -18,7 +18,7 @@ function PrivacyPage() {
             <ul>
                 <li><strong>Konto:</strong> nazwa użytkownika i hasło, zapisane tak, że nie da się go odczytać. Nie prosimy o imię ani adres e-mail.</li>
                 <li><strong>Dziennik diety:</strong> dni, posiłki, produkty i ich ilości. Widzisz go Ty, a dostęp techniczny ma administrator.</li>
-                <li><strong>Produkty, które dodajesz:</strong> trafiają do wspólnej bazy razem z Twoją nazwą użytkownika i są dostępne dla wszystkich.</li>
+                <li><strong>Produkty, które dodajesz:</strong> trafiają do wspólnej bazy i są dostępne dla wszystkich. Zapisujemy, że są Twoje, ale nie pokazujemy tego innym.</li>
                 <li><strong>Dziennik serwera:</strong> adres IP, czas i adres otwieranej strony oraz informacje o przeglądarce.</li>
             </ul>
 
