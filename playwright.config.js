@@ -27,7 +27,7 @@ export default defineConfig({
     {
       name: 'backend',
       command: 'node e2e/start-backend.js',
-      url: `${BACKEND_URL}/api/user/food/search/by-text?text=ready`,
+      url: `${BACKEND_URL}/actuator/health`,
       timeout: 300_000,
       reuseExistingServer: false,
       stdout: 'pipe',

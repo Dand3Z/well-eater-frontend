@@ -44,6 +44,8 @@ test('the API keeps its own headers and errors', async ({ request }) => {
   expect(response.headers()['content-security-policy']).toBeUndefined();
   // An address of the API that looks like a file is still the API.
   expect((await request.get('/api/user/photo.png')).status()).toBe(401);
+  // The state of the backend is available only on the server.
+  expect(await (await request.get('/actuator/health')).text()).toContain('<!doctype html>');
 });
 
 test('the address of the client comes only from the trusted proxy', async ({ request }) => {
